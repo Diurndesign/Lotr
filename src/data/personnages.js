@@ -55,12 +55,18 @@ export const PP=[
 ["Gimli","nain","Ami-des-Elfes, Seigneur des Cavernes Étincelantes","Fils de Glóin. Il reçoit de Galadriel trois cheveux et devient le seul Nain à faire voile vers l'Ouest."],
 ["Balin","nain","Fils de Fundin","Compagnon de Bilbo. Il tente de reprendre la Moria et y meurt ; la Communauté trouve son tombeau."],
 ["Durin le Sans-Mort","nain","Durin Ier","Aîné des Sept Pères des Nains, éveillé seul. Il fonde Khazad-dûm ; son peuple croit qu'il renaît sept fois."],
-["Sylvebarbe","autre","Fangorn","Le plus vieil Ent, et selon Gandalf le plus vieil être vivant marchant sous le Soleil. Il ne dit jamais rien en peu de mots."],
-["Gwaihir","autre","Le Seigneur des Vents","Grand Aigle des Monts Brumeux. Il sauve Gandalf d'Orthanc puis du Zirakzigil, et cueille Frodon et Sam sur la Montagne du Destin."],
-["Arachné","autre","Shelob","Dernière fille d'Ungoliant, tapie au col de Cirith Ungol. Sam la blesse avec Dard et la Fiole."],
-["Glaurung","autre","Le Père des Dragons","Premier des Urulóki, dragons de feu. Son regard ensorcelle Túrin et Nienor."],
-["Smaug","autre","Le Doré, le Terrible","Dernier grand dragon de la Terre du Milieu, couché sur l'or d'Erebor pendant près de deux siècles."],
+["Le Balrog de la Moria","bete","Le Fléau de Durin","Maia de feu et d'ombre rallié à Morgoth, endormi sous les Monts Brumeux jusqu'à ce que les Nains creusent trop profond. Il affronte Gandalf sur le pont de Khazad-dûm et l'entraîne dans l'abîme."],
+["Les Nazgûl","bete","Les Neuf, Spectres de l'Anneau, Cavaliers Noirs","Neuf rois des Hommes asservis par les anneaux que Sauron leur offrit. Ni vivants ni morts, ils traquent l'Anneau de la Comté jusqu'au Gué de Bruinen."],
+["Les Trolls","bete","Trolls de pierre, Olog-hai","Créés par Morgoth à l'imitation des Ents. Ceux des collines se changent en pierre au soleil : Gandalf en piège trois en les faisant discuter jusqu'à l'aube."],
+["Azog le Profanateur","bete","Le Profanateur, l'Orque pâle","Grand orque de la Moria qui tue le roi nain Thrór. Les Nains le vengent à la bataille d'Azanulbizar, où Dáin lui tranche la tête ; les films en font l'ennemi juré de Thorin."],
+["Les Orques","bete","Yrch, Uruk-hai, Gothmog","Créatures de Morgoth, peut-être des Elfes corrompus dans les cachots d'Utumno. Les Uruk-hai de Saroumane supportent le soleil ; Gothmog mène l'armée de Minas Morgul devant Minas Tirith."],
+["L'Armée des Morts","bete","Les Parjures, les Morts de Dunharrow","Hommes des Montagnes Blanches qui trahirent leur serment à Isildur. Maudits, ils hantent le Chemin des Morts jusqu'à ce qu'Aragorn, son héritier, les appelle à tenir parole."],
+["Sylvebarbe","bete","Fangorn","Le plus vieil Ent, et selon Gandalf le plus vieil être vivant marchant sous le Soleil. Il ne dit jamais rien en peu de mots."],
+["Gwaihir","bete","Le Seigneur des Vents","Grand Aigle des Monts Brumeux. Il sauve Gandalf d'Orthanc puis du Zirakzigil, et cueille Frodon et Sam sur la Montagne du Destin."],
+["Arachné","bete","Shelob","Dernière fille d'Ungoliant, tapie au col de Cirith Ungol. Sam la blesse avec Dard et la Fiole."],
+["Glaurung","bete","Le Père des Dragons","Premier des Urulóki, dragons de feu. Son regard ensorcelle Túrin et Nienor."],
+["Smaug","bete","Le Doré, le Terrible","Dernier grand dragon de la Terre du Milieu, couché sur l'or d'Erebor pendant près de deux siècles."],
 ["Le Roi-Sorcier","autre","Seigneur des Nazgûl, Roi d'Angmar","Chef des Neuf. Il poignarde Frodon à Montagne-Venteuse et brise la porte de Minas Tirith."]
 ];
-export const PPK={ainur:"Ainur",elfe:"Elfes",homme:"Hommes",hobbit:"Hobbits",nain:"Nains",autre:"Autres êtres"};
+export const PPK={ainur:"Ainur",elfe:"Elfes",homme:"Hommes",hobbit:"Hobbits",nain:"Nains",bete:"Créatures",autre:"Autres êtres"};
 

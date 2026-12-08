@@ -49,7 +49,7 @@ export const CHARS=PP.map(([name,people,aka,bio])=>({
 export const BYNAME=Object.fromEntries(CHARS.map(c=>[c.name,c]));
 export const charHref=n=>BYNAME[n]?`/personnages/${BYNAME[n].slug}/`:null;
 /* Personnages vedettes de l'accueil */
-export const FEATURED=["Gandalf","Frodon","Aragorn II","Galadriel","Éowyn","Legolas","Sam","Gollum","Sauron","Thorin Écu-de-Chêne","Lúthien Tinúviel","Fëanor"].map(n=>BYNAME[n]).filter(Boolean);
+export const FEATURED=["Gandalf","Frodon","Aragorn II","Galadriel","Éowyn","Legolas","Sam","Gollum","Le Balrog de la Moria","Sauron","Thorin Écu-de-Chêne","Lúthien Tinúviel","Fëanor"].map(n=>BYNAME[n]).filter(Boolean);
 
 
 /* ---------- Histoire ---------- */

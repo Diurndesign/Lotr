@@ -46,6 +46,11 @@ export const FILMP={
 "Sam":{yt:"3H3MQooOLn4",pos:"50% 35%",t:"Sam Goes With Frodo",a:NL,film:"La Communauté de l'Anneau"},
 "Gollum":{yt:"k1U1c5hdKGU",pos:"42% 40%",t:"Sneaky Little Hobbitses",a:NL,film:"Les Deux Tours"},
 "Celebrimbor":{yt:"Y19PbUky0AI",pos:"70% 35%",t:"Celebrimbor Sides with Annatar",a:AM,film:"Les Anneaux de Pouvoir"},
+"Les Nazgûl":{yt:"VhCts2eBJus",pos:"26% 30%",t:"Weathertop",a:NL,film:"La Communauté de l'Anneau"},
+"Les Trolls":{yt:"TeSzBaedb2Y",pos:"35% 35%",t:"Trolls",a:NL,film:"Un voyage inattendu"},
+"Azog le Profanateur":{yt:"IQWtTLEslg8",pos:"45% 35%",t:"Out of the Frying Pan",a:NL,film:"Un voyage inattendu"},
+"Les Orques":{yt:"F2lYEznydXE",pos:"84% 25%",t:"The Siege of Gondor",a:NL,film:"Le Retour du Roi"},
+"L'Armée des Morts":{yt:"lKSKJZ-XdAk",pos:"50% 40%",t:"The King of the Dead",a:NL,film:"Le Retour du Roi"},
 "Radagast le Brun":{yt:"YV-vi9NuyTw",pos:"36% 30%",t:"The Necromancer Has Come",a:NL,film:"Un voyage inattendu"}
 };
 
@@ -73,7 +78,8 @@ Object.assign(PORTRAITS,{
 "Námo Mandos":{f:"mandos",w:960,h:1280,ai:2},
 "Nienna":{f:"nienna",w:960,h:1280,ai:2},
 "Tulkas Astaldo":{f:"tulkas",w:960,h:1280,ai:2},
-"Les Balrogs":{f:"balrog",w:960,h:1280,ai:1,pos:"50% 30%"}});
+"Les Balrogs":{f:"balrog",w:960,h:1280,ai:1,pos:"50% 30%"},
+"Le Balrog de la Moria":{f:"balrog",w:960,h:1280,ai:1,pos:"50% 30%"}});
 
 /* Illustrations libres de Wikimedia Commons, servies par Wikimedia (vignettes aux tailles standard). */
 Object.assign(PORTRAITS,{

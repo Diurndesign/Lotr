@@ -1,6 +1,17 @@
 /* Liens entre personnages : [A, B, ce que B est pour A, ce que A est pour B]
    Les noms doivent correspondre exactement à ceux de personnages.js. */
 export const RELS=[
+["Gandalf","Le Balrog de la Moria","adversaire sur le pont","l'a fait tomber"],
+["Durin le Sans-Mort","Le Balrog de la Moria","fléau de sa maison","a ravagé son royaume"],
+["Les Nazgûl","Le Roi-Sorcier","leur chef","ses Huit compagnons"],
+["Les Nazgûl","Sauron","leur maître","ses serviteurs"],
+["Frodon","Les Nazgûl","traqueurs de l'Anneau","proie"],
+["Bilbo","Les Trolls","ont voulu le manger","cambrioleur"],
+["Gandalf","Les Trolls","pétrifiés à l'aube","les a piégés"],
+["Thorin Écu-de-Chêne","Azog le Profanateur","ennemi juré","ennemi juré"],
+["Azog le Profanateur","Les Orques","ses troupes","leur chef"],
+["Saroumane","Les Orques","ses Uruk-hai","leur créateur"],
+["Aragorn II","L'Armée des Morts","lui rendent leur serment","héritier d'Isildur"],
 ["Eru Ilúvatar","Manwë Súlimo","premier des Valar","créateur"],
 ["Eru Ilúvatar","Melkor / Morgoth","créature rebelle","créateur"],
 ["Manwë Súlimo","Varda Elentári","épouse","époux"],

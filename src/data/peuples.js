@@ -27,12 +27,12 @@ export const PE=[
 
 /* Peuples à l'échelle : [silhouette, nom, taille en mètres (environ), durée de vie, langues, notice, clé de personnages.js] */
 export const LINE=[
-["ent","Ent",4.3,"Plusieurs millénaires","Entique, très lent ; quenya appris des Elfes","Bergers des arbres éveillés à la demande de Yavanna. Ils ressemblent aux arbres qu'ils gardent, et certains finissent par s'endormir et devenir arbres. Ils ont perdu les Ent-femmes et n'ont plus d'enfants.","autre"],
-["troll","Troll",3,"Inconnue","Langue commune très pauvre, Noir Parler","Créés par Morgoth en imitation des Ents. Les trolls des collines se changent en pierre au soleil ; les Olog-hai de Sauron le supportent.","autre"],
+["ent","Ent",4.3,"Plusieurs millénaires","Entique, très lent ; quenya appris des Elfes","Bergers des arbres éveillés à la demande de Yavanna. Ils ressemblent aux arbres qu'ils gardent, et certains finissent par s'endormir et devenir arbres. Ils ont perdu les Ent-femmes et n'ont plus d'enfants.","bete"],
+["troll","Troll",3,"Inconnue","Langue commune très pauvre, Noir Parler","Créés par Morgoth en imitation des Ents. Les trolls des collines se changent en pierre au soleil ; les Olog-hai de Sauron le supportent.","bete"],
 ["dun","Dúnadan",1.95,"Jusqu'à 200 ans et plus","Westron, sindarin","Descendants des Hommes de Númenor, plus grands et plus longévifs que les autres Hommes. Aragorn vécut 210 ans.","homme"],
 ["elf","Elfe",1.9,"Immortels tant que dure Arda","Quenya, sindarin, dialectes sylvains","Premiers-Nés d'Ilúvatar, grands, aux yeux lumineux. Ils ne vieillissent pas, mais peuvent mourir de blessure ou de chagrin ; leur esprit va alors à Mandos.","elfe"],
 ["man","Homme",1.8,"70 à 100 ans","Westron, rohirrique, langues de l'Est et du Sud","Seconds-Nés. Leur mort, le Don d'Ilúvatar, les emmène hors du monde, vers un destin que même les Valar ignorent.","homme"],
-["orc","Orque",1.6,"Inconnue","Noir Parler, argots de bandes","Créatures de Morgoth, sans doute issues d'Elfes capturés et corrompus. Les Uruk-hai sont plus grands et marchent au soleil.","autre"],
+["orc","Orque",1.6,"Inconnue","Noir Parler, argots de bandes","Créatures de Morgoth, sans doute issues d'Elfes capturés et corrompus. Les Uruk-hai sont plus grands et marchent au soleil.","bete"],
 ["dwarf","Nain",1.4,"Environ 250 ans","Khuzdul, langue secrète ; westron","Façonnés par Aulë, endurants et têtus. Sept Pères, sept maisons. Ils pensent retourner à la pierre après la mort.","nain"],
 ["hob","Hobbit",1.05,"Environ 100 ans","Westron, avec des mots bien à eux","Entre 60 cm et 1,20 m selon Tolkien, pieds velus à la plante de cuir, sans chaussures. Ils aiment la paix, le jardin, les repas et les généalogies.","hobbit"]
 ];

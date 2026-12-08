@@ -3,10 +3,10 @@ import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import {PE,LINE} from "../../data/peuples.js";
 import {BYNAME,imgSrc} from "../../lib/site.js";
-const REP={ent:"Sylvebarbe",troll:null,dun:"Aragorn II",elf:"Legolas",man:"Éomer",orc:null,dwarf:"Gimli",hob:"Frodon"};
-const IMG={troll:"/img/lieux/bree-768.webp",orc:"/img/lieux/mordor-768.webp"};
+const REP={ent:"Sylvebarbe",troll:"Les Trolls",dun:"Aragorn II",elf:"Legolas",man:"Éomer",orc:"Les Orques",dwarf:"Gimli",hob:"Frodon"};
+const IMG={};
 const max=Math.max(...LINE.map(l=>l[2]));
-const line=LINE.map(([k,name,h,life,langs,note,people])=>{const c=REP[k]&&BYNAME[REP[k]];return {k,name,h,life,langs,note,people,c,img:c?.pic?imgSrc(c.pic,400):IMG[k]}});
+const line=LINE.map(([k,name,h,life,langs,note,people])=>{const c=REP[k]&&BYNAME[REP[k]];return {k,name,h,life,langs,note,people,c,img:c?.pic?imgSrc(c.pic,c.pic.yt?200:400):IMG[k],film:!!c?.pic?.yt,pos:c?.pic?.pos}});
 ---
 <Base title="Les peuples" description="Les peuples de la Terre du Milieu, à la même échelle : Ents, Elfes, Hommes, Nains, Hobbits, Orques…">
   <PageHero title={`Les <span class="it gold">peuples</span>`} eyebrow="Encyclopédie" img="rohan" lead="Premiers-Nés et Seconds-Nés, enfants d'Aulë, bergers des arbres, créatures de Morgoth : qui peuple la Terre du Milieu, et à quelle hauteur." crumbs={[{label:"Encyclopédie",href:"/encyclopedie/"},{label:"Les peuples"}]}/>
@@ -15,7 +15,7 @@ const line=LINE.map(([k,name,h,life,langs,note,people])=>{const c=REP[k]&&BYNAME
     <div class="sec-head"><div><p class="eyebrow">À la même échelle</p><h2 class="d2">Du Hobbit à l'Ent</h2></div><p class="lead">Taille moyenne d'un adulte. Touchez une colonne pour lire sa notice.</p></div>
     <div class="scale" role="list">
       {line.map((l,i)=><button class="col" type="button" role="listitem" data-i={i} aria-pressed={i===0?"true":"false"} style={`--h:${(l.h/max*100).toFixed(1)}%`}>
-        <span class="bar"><span class="face">{l.img&&<img src={l.img} alt="" loading="lazy">}</span></span>
+        <span class="bar"><span class="face">{l.img&&<img src={l.img} alt="" loading="lazy" style={l.film?`object-position:${l.pos||"50% 35%"};transform:scale(1.35)`:undefined}>}</span></span>
         <span class="lbl"><b>{l.name}</b><span>{l.h.toLocaleString("fr-FR")} m</span></span>
       </button>)}
     </div>
