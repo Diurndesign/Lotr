@@ -4,6 +4,7 @@ import {$,$$,esc,nrm,slug,hashArg,curView,navigate,onShow,addSearch,transition,r
 import {PP,PPK} from "../data/personnages.js";
 import {nbrs,egoGo} from "./peuples.js";
 import {portrait,portraitOf,creditLine,ficheHash} from "../ui.js";
+import {scenesOf,sceneThumbs} from "./films.js";
 
 let grp="tous",q="",openName=null;
 const BY_SLUG=new Map(PP.map(p=>[slug(p[0]),p]));
@@ -14,7 +15,7 @@ function chips(){
   $("#gfilter").innerHTML=["tous",...Object.keys(PPK)].map(k=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${k===grp}">${k==="tous"?"Tous":PPK[k]} <span class="c">${n(k)}</span></button>`).join("");
 }
 function grid(){
-  $("#gallery").innerHTML=PP.map((p,i)=>`<li data-i="${i}"><button class="pc" type="button" data-pp="${esc(p[0])}" aria-haspopup="dialog">${portrait(p[0],{sizes:"(max-width:520px) 50vw, (max-width:1100px) 33vw, 260px"})}<span class="glare"></span><span class="cap"><b>${esc(p[0])}</b><span>${esc(PPK[p[1]])}</span><em>${esc(p[2])}</em></span></button></li>`).join("");
+  $("#gallery").innerHTML=PP.map((p,i)=>`<li data-i="${i}"><button class="pc" type="button" data-pp="${esc(p[0])}" aria-haspopup="dialog">${portrait(p[0],{sizes:"(max-width:520px) 50vw, (max-width:1100px) 33vw, 260px"})}<span class="glare"></span>${(n=>n?`<span class="onfilm" title="${n} scène${n>1?"s":""} des films"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>${n}</span>`:"")(scenesOf(p[0]).length)}<span class="cap"><b>${esc(p[0])}</b><span>${esc(PPK[p[1]])}</span><em>${esc(p[2])}</em></span></button></li>`).join("");
 }
 /* Filtrer : chaque carte visible porte un nom de transition le temps du filtrage, elles glissent à leur nouvelle place. */
 function apply(animate=true){
@@ -35,6 +36,7 @@ function fiche(name){
   const d=$("#dlg");
   d.innerHTML=`<button class="x" type="button" data-close aria-label="Fermer la fiche">×</button><div class="in">${portrait(name,{cls:"big",sizes:"(max-width:760px) 94vw, 480px",eager:true,vt:"fiche-ph"})}<div class="body">
     <p class="eyebrow">${esc(PPK[p[1]])}</p><h3 id="dlgt">${esc(p[0])}</h3><p class="alias">${esc(p[2])}</p><p>${esc(p[3])}</p>
+    ${(()=>{const L=scenesOf(p[0]);return L.length?`<p class="k" style="margin-top:18px">À l'écran · ${L.length} scène${L.length>1?"s":""}</p>${sceneThumbs(L,8)}`:""})()}
     ${rel.length?`<p class="k" style="margin-top:18px">Ses liens (${rel.length})</p><ul class="rels">${rel.map(([n,r])=>`<li><a class="linkp" href="${ficheHash(n)}">${esc(n)}</a> <span class="small">${esc(r)}</span></li>`).join("")}</ul>`:""}
     <div class="btnrow" style="margin-top:18px"><button class="btn" type="button" data-ego="${esc(p[0])}">Voir dans la toile des liens</button></div>
     ${pt?creditLine(pt):`<p class="credit">Pas d'illustration libre de droits trouvée : silhouette de son peuple.</p>`}

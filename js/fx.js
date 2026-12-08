@@ -5,7 +5,7 @@ import {$,$$,reduced} from "./core.js";
 
 /* ---------- Apparitions au défilement ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
-const REVEAL=":is(h2,.lead,.eyebrow,.panel,.pan,.card,.lan,.chap,.stat,.sc,.tl li,.life li,.lang,.feat,.treebox,.gallery li,.intro2 p)";
+const REVEAL=":is(h2,.lead,.eyebrow,.panel,.pan,.card,.lan,.chap,.stat,.sc,.tl li,.life li,.lang,.feat,.treebox,.gallery li,.intro2 p,.reel li,.qlist li,.srow)";
 export function reveal(root=document){
   if(reduced)return;
   const els=$$(".view:not([hidden]) "+REVEAL).filter(el=>!el.classList.contains("rv")&&!el.closest(".screen,.dlg,#res"));
@@ -85,25 +85,6 @@ export function parallax(hero){
   const q=()=>{if(!queued){queued=true;requestAnimationFrame(apply)}};
   hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*-40;py=((e.clientY-r.top)/r.height-.5)*-16;q()},{passive:true});
   addEventListener("scroll",()=>{if(hero.offsetParent===null)return;sy=Math.min(scrollY,innerHeight)*.5;q()},{passive:true});
-}
-
-/* ---------- En-tête : ombre au défilement, barre de lecture, hauteur exposée en CSS, onglet souligné ---------- */
-export function chrome(){
-  const top=$("#top"),prog=$("#prog"),totop=$("#totop");let queued=false;
-  const upd=()=>{queued=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
-    top.classList.toggle("scrolled",y>8);prog.style.setProperty("--p",max>0?(y/max).toFixed(4):0);totop.classList.toggle("on",y>innerHeight*.9)};
-  addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(upd)}},{passive:true});
-  new ResizeObserver(()=>{document.documentElement.style.setProperty("--hh",top.offsetHeight+"px");indicator()}).observe(top);
-  totop.addEventListener("click",()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
-  $("#tabs").addEventListener("scroll",indicator,{passive:true});
-  upd();
-}
-export function indicator(){
-  const nav=$("#tabs"),ind=$("#ind"),a=nav.querySelector("a[aria-current=page]");
-  if(!a){ind.style.opacity=0;return}
-  ind.style.opacity=1;ind.style.width=a.offsetWidth+"px";ind.style.transform=`translateX(${a.offsetLeft}px)`;
-  const l=a.offsetLeft-nav.scrollLeft,r=l+a.offsetWidth;
-  if(l<0||r>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:reduced?"auto":"smooth"});
 }
 
 /* ---------- Ouverture : l'anneau se forge, puis le rideau se lève ---------- */

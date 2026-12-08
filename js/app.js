@@ -8,11 +8,13 @@ import {initPersonnages} from "./vues/personnages.js";
 import {initPeuples} from "./vues/peuples.js";
 import {initBiblio} from "./vues/bibliotheque.js";
 import {initCredits} from "./vues/credits.js";
+import {initFilms} from "./vues/films.js";
 import {portraitOf,imgSrc} from "./ui.js";
-import {reveal,tilt,lantern,chrome,indicator,intro} from "./fx.js";
+import {reveal,tilt,lantern,intro} from "./fx.js";
+import {initNav} from "./nav.js";
 
 intro();
-initAccueil();initMonde();initCreation();initDieux();initObjets();initPersonnages();initPeuples();initBiblio();initCredits();
+initAccueil();initMonde();initCreation();initDieux();initObjets();initPersonnages();initPeuples();initBiblio();initCredits();initFilms();
 
 /* ---------- Navigation : les liens internes passent par le routeur (rideau), Retour / Suivant aussi ---------- */
 document.addEventListener("click",e=>{
@@ -24,7 +26,7 @@ document.addEventListener("click",e=>{
   if(t){e.preventDefault();t.scrollIntoView({behavior:reduced?"auto":"smooth"});if(h==="#main")t.focus?.({preventScroll:true})}
 });
 addEventListener("popstate",()=>render());
-addEventListener("viewchange",()=>{indicator();requestAnimationFrame(()=>reveal())});
+addEventListener("viewchange",()=>requestAnimationFrame(()=>reveal()));
 
 /* ---------- Recherche globale ---------- */
 const gs=$("#gs"),res=$("#res");
@@ -35,7 +37,7 @@ gs.setAttribute("role","combobox");gs.setAttribute("aria-controls","res");gs.set
 gs.addEventListener("input",()=>{
   const q=nrm(gs.value.trim());if(q.length<2){close();return}
   hits=SEARCH.map((r,i)=>[r,i]).filter(([r])=>r[2].includes(q)).sort((a,b)=>(nrm(a[0][0]).startsWith(q)?0:1)-(nrm(b[0][0]).startsWith(q)?0:1)).slice(0,40);cur=-1;
-  const th=r=>{const p=r[4]&&portraitOf(r[4]);return `<span class="th"${p?` style="background-image:url(${imgSrc(p,400)})"`:""}></span>`};
+  const th=r=>{if(r[4]?.startsWith("yt:"))return `<span class="th v" style="background-image:url(https://i.ytimg.com/vi/${r[4].slice(3)}/mqdefault.jpg)"></span>`;const p=r[4]&&portraitOf(r[4]);return `<span class="th"${p?` style="background-image:url(${imgSrc(p,400)})"`:""}></span>`};
   res.innerHTML=`<div class="box" role="listbox">${hits.length?hits.map(([r,i])=>`<a href="#" role="option" data-i="${i}">${th(r)}<span class="k">${esc(r[1])}</span><span>${esc(r[0])}</span></a>`).join(""):`<p class="small" style="padding:6px 16px">Rien trouvé pour « ${esc(gs.value)} ».</p>`}</div>`;
   gs.setAttribute("aria-expanded","true");
 });
@@ -54,5 +56,5 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- Effets ---------- */
-chrome();tilt(".pc,.chap");lantern();
+initNav();tilt(".pc,.chap");lantern();
 render(false);

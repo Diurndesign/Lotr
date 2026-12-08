@@ -2,7 +2,8 @@
 
 Encyclopédie illustrée et animée de l'œuvre de J.R.R. Tolkien, en français.
 Un théâtre d'ombres à explorer (le monde en coupe, la création, les dieux, les peuples, les objets),
-une galerie de personnages illustrés et une bibliothèque (chronologie, lignées, langues, scènes, Tolkien, quiz).
+une galerie de personnages illustrés, les films (tapez une réplique, l'extrait apparaît) et une bibliothèque
+(chronologie, lignées, langues, scènes, Tolkien, quiz).
 
 ## Lancer le site
 
@@ -26,6 +27,14 @@ c'est ce qui donne le moins de code à télécharger et le plus de fluidité.
 - **JavaScript en modules ES** (`import` / `export`) chargés en différé, un module par vue.
 - **View Transitions API** : rideau de théâtre entre les chapitres (orienté selon le sens de navigation),
   cartes qui glissent à leur place quand on filtre la galerie, portrait qui s'agrandit en fiche.
+- **Navigation morphing** : sur ordinateur, l'en-tête se resserre en barre flottante au défilement, une pastille
+  « liquide » glisse d'un onglet à l'autre (chaque bord a sa propre vitesse) et « Bibliothèque » se déploie depuis
+  son bouton (`clip-path`). Sur mobile, une île en haut de l'écran affiche le chapitre en cours, se réduit quand on
+  descend et se transforme en menu complet. Ressort physique en CSS (`linear()`), le JS ne fait que mesurer.
+- **Cinéma** : 46 scènes et 8 bandes-annonces officielles (YouTube, chaînes des ayants droit), reliées aux personnages,
+  aux lieux de la carte et aux dates du récit. Recherche de répliques, lecteur avec frise de la saga, bannière de scène
+  en tête de chapitre, carton de titre entre deux chapitres, et « mots-scènes » : un mot repéré dans un texte
+  (Balrog, Edoras…) ou un mot que l'on surligne ouvre un aperçu de l'extrait.
 - **IntersectionObserver** : apparitions au défilement, compteurs, braises suspendues hors écran.
 - **Canvas 2D** pour les braises du héros, un seul `requestAnimationFrame`, arrêté quand l'onglet est caché.
 - **Images WebP** en deux tailles (400 et 800 px) avec `srcset`, `loading="lazy"` et `decoding="async"`.
@@ -38,15 +47,18 @@ c'est ce qui donne le moins de code à télécharger et le plus de fluidité.
 index.html              Structure des chapitres + silhouettes partagées (<symbol>)
 site.webmanifest        Manifeste d'application
 css/theatre.css         Théâtre d'ombres : palette, écrans, animations des décors
-css/site.css            Couche site : polices, en-tête, accueil, galerie, fiche, transitions
+css/site.css            Couche site : polices, navigation morphing, accueil, galerie, fiche, transitions
+css/cine.css            Cinéma : vue « Les films », lecteur, aperçus, bannières, carton de titre, anneau
 fonts/                  IM Fell English, Source Serif 4, Cinzel (woff2, SIL Open Font License)
 img/portraits/          Portraits WebP (400 et 800 px)
 js/app.js               Démarrage, navigation, recherche globale (/ ou Ctrl+K)
 js/core.js              Outils communs, routeur (#vue ou #vue/argument), index de recherche
 js/ui.js                Portrait d'un personnage (illustration ou silhouette de repli)
-js/fx.js                Effets : apparitions, cartes 3D, lanterne, braises, parallaxe, en-tête
+js/fx.js                Effets : apparitions, cartes 3D, lanterne, braises, parallaxe
+js/nav.js               Navigation morphing (pastille, panneau Bibliothèque, île mobile)
 js/data/                Le contenu, un fichier par thème
   portraits.js          Portraits : fichier, auteur, licence, source, cadrage
+  films.js              Films (FILMS) et scènes (SCN) : vidéo YouTube, lieu, date, personnages, réplique
   personnages.js        Fiches personnages (PP) et peuples (PPK)
   relations.js          Liens entre personnages (RELS)
   histoire.js           Âges et événements (EV)
@@ -69,6 +81,7 @@ js/vues/                Une vue par chapitre
   dieux.js              Vues « Les dieux » et « Les objets »
   peuples.js            Peuples à l'échelle et toile des liens
   bibliotheque.js       Chronologie, lignées, langues, scènes, Tolkien, quiz
+  films.js              Films, répliques, lecteur, mots-scènes, bannières, carton de titre
   credits.js            Crédits des portraits
 ```
 
@@ -79,6 +92,8 @@ js/vues/                Une vue par chapitre
   et `-800.webp`, puis une entrée dans `js/data/portraits.js` avec l'auteur, la licence et la page d'origine.
   Sans portrait, le personnage garde la silhouette de son peuple.
 - **Un lieu du monde** : une entrée dans `js/data/stations.js`, puis son dessin dans `drawWorld()` de `js/vues/monde.js`.
+- **Une scène de film** : une entrée dans `SCN` de `js/data/films.js`. Ne prenez que des vidéos publiées par
+  les ayants droit et dont l'intégration est autorisée (l'adresse `https://www.youtube.com/oembed?url=…` répond 200).
 - **Un dieu ou un objet** : une ligne dans `js/data/dieux.js` ou `OBJ` de `js/data/objets.js`, et un emblème de même clé dans `js/vues/emblemes.js`.
 - **Une silhouette** : un `<symbol>` dans `index.html`, réutilisable avec `<use href="#id">`.
 - **Un chapitre** : une `<section class="view" data-v="nom">` dans `index.html`, un lien `data-nav` dans la navigation,
@@ -89,8 +104,10 @@ js/vues/                Une vue par chapitre
 - **Portraits** : œuvres d'illustrateurs publiées sur Wikimedia Commons sous licence Creative Commons ou dans le domaine public.
   Chaque portrait est crédité dans sa fiche et dans le chapitre « Crédits » (auteur, licence, lien vers l'original).
   Les licences CC BY-SA imposent de créditer l'auteur et de partager les modifications sous la même licence.
-- **Silhouettes, décors animés et textes** : originaux. Les dialogues sont résumés, jamais cités : l'œuvre de Tolkien est protégée.
+- **Silhouettes, décors animés et textes** : originaux. Les dialogues du livre sont résumés, jamais recopiés : l'œuvre de Tolkien est protégée.
+- **Films** : rien n'est hébergé ici. Les extraits et bandes-annonces sont ceux que Warner Bros., New Line Cinema et
+  Prime Video publient sur YouTube, lus dans le lecteur YouTube sans cookies ; les répliques sont de courtes citations.
 - **Polices** : SIL Open Font License.
-- Site non officiel, sans lien avec le Tolkien Estate, HarperCollins ou Middle-earth Enterprises.
+- Site non officiel, sans lien avec le Tolkien Estate, HarperCollins, Middle-earth Enterprises, Warner Bros., New Line Cinema ou Amazon.
 
 Sources de vérification : Tolkien Gateway, The Encyclopedia of Arda, Tolkiendil, Ardalambion, concordance Ledoux-Lauzon de JRRVF.

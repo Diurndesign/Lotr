@@ -3,6 +3,7 @@
    pour agrandir le monde, ajoutez un lieu dans data/stations.js puis une fonction de dessin ici. */
 import {$,$$,addSearch,esc,goto,onShow,reduced,rr,seed,star4} from "../core.js";
 import {ROUTE,ST} from "../data/stations.js";
+import {scenesAt,sceneThumbs} from "./films.js";
 import {egoGo} from "./peuples.js";
 export const WW=3600,WH=1400,G=1000;
 export const P=(d,extra="")=>`<path d="${d}"${extra}/>`;
@@ -213,7 +214,7 @@ export function stPanel(){
     return}
   const s=STI[curSt];
   const nav=voyage>=0?`<div class="k" style="margin-top:6px">Voyage de l'Anneau · étape ${voyage+1} sur ${ROUTE.length}</div><div class="btnrow">${voyage>0?`<button class="chip" data-vo="-1" type="button">← Étape précédente</button>`:""}${voyage<ROUTE.length-1?`<button class="chip" data-vo="1" type="button" aria-pressed="true">Étape suivante →</button>`:""}</div>`:"";
-  el.innerHTML=`<div class="k">${esc(s.s)}</div><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="k">Ce qui s'y est passé</div><ul class="ev">${s.ev.map(e=>`<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join("")}</ul><div class="k">Qui y vit</div><p>${esc(s.pe)}</p><div class="k">Personnages liés</div><div class="btnrow">${s.pp.map(n=>`<button class="chip" data-pp="${esc(n)}" type="button">${esc(n)}</button>`).join("")}</div>${nav}<div class="btnrow"><button class="linkp" id="vback" type="button">Revenir à la vue d'ensemble</button></div>`;
+  el.innerHTML=`<div class="k">${esc(s.s)}</div><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="k">Ce qui s'y est passé</div><ul class="ev">${s.ev.map(e=>`<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join("")}</ul><div class="k">Qui y vit</div><p>${esc(s.pe)}</p><div class="k">Personnages liés</div><div class="btnrow">${s.pp.map(n=>`<button class="chip" data-pp="${esc(n)}" type="button">${esc(n)}</button>`).join("")}</div>${(()=>{const L=scenesAt(curSt);return L.length?`<div class="k">Au cinéma</div>${sceneThumbs(L,6)}`:""})()}${nav}<div class="btnrow"><button class="linkp" id="vback" type="button">Revenir à la vue d'ensemble</button></div>`;
 }
 $("#stpanel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="vstart"){voyage=0;focusSt(ROUTE[0],true)}

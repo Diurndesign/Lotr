@@ -11,8 +11,8 @@ export const rr=(a,b)=>a+rnd()*(b-a);
 export const star4=(x,y,r)=>`M${x} ${y-r}L${x+r*.22} ${y-r*.22}L${x+r} ${y}L${x+r*.22} ${y+r*.22}L${x} ${y+r}L${x-r*.22} ${y+r*.22}L${x-r} ${y}L${x-r*.22} ${y-r*.22}Z`;
 export const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export const VIEWS=["accueil","monde","creation","dieux","personnages","peuples","objets","histoire","lignees","langues","scenes","tolkien","quiz","credits"];
-const TITLES={accueil:"",monde:"Le monde",creation:"La création",dieux:"Les dieux",personnages:"Personnages",peuples:"Qui est qui",objets:"Les objets",histoire:"Chronologie",lignees:"Lignées",langues:"Langues",scenes:"Scènes",tolkien:"Tolkien",quiz:"Quiz",credits:"Crédits"};
+export const VIEWS=["accueil","monde","creation","dieux","personnages","peuples","objets","films","histoire","lignees","langues","scenes","tolkien","quiz","credits"];
+const TITLES={accueil:"",monde:"Le monde",creation:"La création",dieux:"Les dieux",personnages:"Personnages",peuples:"Qui est qui",objets:"Les objets",films:"Les films",histoire:"Chronologie",lignees:"Lignées",langues:"Langues",scenes:"Scènes",tolkien:"Tolkien",quiz:"Quiz",credits:"Crédits"};
 export const SHOW={};
 export const onShow=(v,f)=>{SHOW[v]=f};
 /* L'adresse a la forme #vue ou #vue/argument (ex. #personnages/gandalf). */
@@ -45,8 +45,11 @@ export function navigate(hash,{replace=false,scroll=true}={}){
 export function render(scroll=true){
   const from=VIEWS.indexOf(shown),to=VIEWS.indexOf(curView());
   if(shown&&from===to){show();return Promise.resolve()}
-  document.documentElement.dataset.dir=to<from?"back":"fwd";
-  return transition(()=>{show();if(scroll)scrollTo({top:0,behavior:"instant"})});
+  const root=document.documentElement;root.dataset.dir=to<from?"back":"fwd";root.dataset.vt="page";
+  dispatchEvent(new CustomEvent("beforeview",{detail:curView()}));
+  const p=transition(()=>{show();if(scroll)scrollTo({top:0,behavior:"instant"})});
+  p.then(()=>setTimeout(()=>delete root.dataset.vt,950));
+  return p;
 }
 /* Aller à une vue puis lancer une action (zoomer sur un lieu, centrer un personnage…). */
 export function goto(v,fn){
