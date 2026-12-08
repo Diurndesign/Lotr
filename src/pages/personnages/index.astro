@@ -38,8 +38,9 @@ const wcount=k=>CHARS.filter(c=>c.works.includes(k)).length;
 .wchips .chip[aria-pressed=true]{background:rgb(214 173 98 / .16);color:var(--gold-2);border-color:var(--gold)}
 .gal-sec{padding-bottom:80px}
 .gal-sec>.meta{margin:10px 0 18px}
+@media(max-width:620px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal :global(.pcard .tx){padding:12px}.gal :global(.pcard h3){font-size:1.15rem}.gal :global(.pcard .meta){font-size:12.5px}.gal :global(.pcard .mono){width:64px;font-size:1.6rem}}
 .none{padding:60px 0;text-align:center;color:var(--muted);font:400 16px var(--ui)}
-@media(max-width:900px){.bar{padding-top:80px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);width:calc(100% + 2*var(--gut))}.chip{flex:none}.mini{width:100%}}
+@media(max-width:900px){.bar{padding-top:80px;position:relative;background:none}.bar-in{gap:10px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);width:calc(100% + 2*var(--gut))}.chip{flex:none}.mini{width:100%}}
 </style>
 <script>
 import {filterGallery} from "../../scripts/gallery.js";
