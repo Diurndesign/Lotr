@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {PLACES,PLACE,ROUTE,land} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+const route=ROUTE.map(k=>PLACE[k]).filter(Boolean);
+const others=PLACES.filter(p=>!ROUTE.includes(p.id));
+---
+<Base title="Les lieux" description="Les lieux de la Terre du Milieu et d'Aman, peints : histoire, événements, personnages et scènes des films.">
+  <PageHero title={`Les <span class="it gold">lieux</span>`} eyebrow="Atlas" img="comte" pos="50% 60%" lead={`${PLACES.length} terres peintes, de la Comté aux Terres Immortelles. Suivez le voyage de l'Anneau étape par étape, ou ouvrez un lieu pour lire ce qui s'y est joué.`} crumbs={[{label:"Lieux"}]}>
+    <a class="btn pri" href={`/lieux/${route[0].slug}/`} style="margin-top:28px">Partir de la Comté <Fragment set:html={I.arrow}/></a>
+  </PageHero>
+
+  <section class="sec wrap">
+    <div class="sec-head"><div><p class="eyebrow rv">Le voyage de l'Anneau</p><h2 class="d2 rv">{route.length} étapes, de Cul-de-Sac aux Havres</h2></div></div>
+    <ol class="journey">
+      {route.map((p,i)=><li class="rv">
+        <a class="stop" href={`/lieux/${p.slug}/`}>
+          <span class="im"><img src={land(p.img,768)} srcset={`${land(p.img,768)} 768w, ${land(p.img,1536)} 1536w`} sizes="(max-width:900px) 92vw, 50vw" alt="" loading={i<2?"eager":"lazy"} decoding="async"></span>
+          <span class="tx">
+            <span class="num">{String(i+1).padStart(2,"0")}</span>
+            <span class="eyebrow">{p.s}</span>
+            <h3 class="d3">{p.n}</h3>
+            <p>{p.t.split(". ").slice(0,2).join(". ").replace(/\.?$/,".")}</p>
+            <span class="facts">{p.ev?.length>0&&<span>{p.ev.length} événements</span>}{p.scenes.length>0&&<span>{p.scenes.length} scène{p.scenes.length>1?"s":""} de film</span>}{p.pp?.length>0&&<span>{p.pp.length} personnages</span>}</span>
+            <span class="link">Explorer <Fragment set:html={I.arrow}/></span>
+          </span>
+        </a>
+      </li>)}
+    </ol>
+  </section>
+
+  {others.length>0&&<section class="sec-s wrap" style="padding-bottom:100px">
+    <div class="sec-head"><div><p class="eyebrow rv">Hors du chemin</p><h2 class="d2 rv">Les autres terres</h2></div></div>
+    <div class="grid g2">{others.map(p=><a class="card lcard rv" href={`/lieux/${p.slug}/`}><div class="im"><img src={land(p.img,768)} alt="" loading="lazy"></div><div class="tx"><h3>{p.n}</h3><p>{p.s}</p></div></a>)}</div>
+  </section>}
+</Base>
+<style>
+.journey{list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,5vw,64px);counter-reset:s}
+.stop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+li:nth-child(even) .stop{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+li:nth-child(even) .stop .im{order:2}
+.stop .im{display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--ink-3);box-shadow:var(--shadow)}
+.stop .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.stop:hover .im img{transform:scale(1.04)}
+.stop .tx{display:block;position:relative}
+.num{display:block;font:300 clamp(3.5rem,7vw,6rem)/.9 var(--display);color:transparent;-webkit-text-stroke:1px var(--gold);opacity:.7;margin-bottom:12px}
+.stop h3{margin:8px 0 14px}
+.stop p{color:var(--text-2);font-size:1.08rem;line-height:1.65;margin:0 0 18px;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.facts span{font:500 12.5px var(--ui);color:var(--text-2);border:1px solid var(--line-2);border-radius:999px;padding:5px 11px}
+@media(max-width:900px){.stop,li:nth-child(even) .stop{grid-template-columns:1fr}li:nth-child(even) .stop .im{order:0}}
+</style>

@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {PE,LINE} from "../../data/peuples.js";
+import {BYNAME,imgSrc} from "../../lib/site.js";
+const REP={ent:"Sylvebarbe",troll:null,dun:"Aragorn II",elf:"Legolas",man:"Éomer",orc:null,dwarf:"Gimli",hob:"Frodon"};
+const IMG={troll:"/img/lieux/bree-768.webp",orc:"/img/lieux/mordor-768.webp"};
+const max=Math.max(...LINE.map(l=>l[2]));
+const line=LINE.map(([k,name,h,life,langs,note,people])=>{const c=REP[k]&&BYNAME[REP[k]];return {k,name,h,life,langs,note,people,c,img:c?.pic?imgSrc(c.pic,400):IMG[k]}});
+---
+<Base title="Les peuples" description="Les peuples de la Terre du Milieu, à la même échelle : Ents, Elfes, Hommes, Nains, Hobbits, Orques…">
+  <PageHero title={`Les <span class="it gold">peuples</span>`} eyebrow="Encyclopédie" img="rohan" lead="Premiers-Nés et Seconds-Nés, enfants d'Aulë, bergers des arbres, créatures de Morgoth : qui peuple la Terre du Milieu, et à quelle hauteur." crumbs={[{label:"Encyclopédie",href:"/encyclopedie/"},{label:"Les peuples"}]}/>
+
+  <section class="wrap sec">
+    <div class="sec-head"><div><p class="eyebrow">À la même échelle</p><h2 class="d2">Du Hobbit à l'Ent</h2></div><p class="lead">Taille moyenne d'un adulte. Touchez une colonne pour lire sa notice.</p></div>
+    <div class="scale" role="list">
+      {line.map((l,i)=><button class="col" type="button" role="listitem" data-i={i} aria-pressed={i===0?"true":"false"} style={`--h:${(l.h/max*100).toFixed(1)}%`}>
+        <span class="bar"><span class="face">{l.img&&<img src={l.img} alt="" loading="lazy">}</span></span>
+        <span class="lbl"><b>{l.name}</b><span>{l.h.toLocaleString("fr-FR")} m</span></span>
+      </button>)}
+    </div>
+    <div class="notes">
+      {line.map((l,i)=><article class="note" data-i={i} hidden={i!==0}>
+        <h3 class="d3">{l.name}{l.c&&<a class="link" href={`/personnages/${l.c.slug}/`}>ex. {l.c.name}</a>}</h3>
+        <p>{l.note}</p>
+        <dl><div><dt>Taille</dt><dd>environ {l.h.toLocaleString("fr-FR")} m</dd></div><div><dt>Vie</dt><dd>{l.life}</dd></div><div><dt>Langues</dt><dd>{l.langs}</dd></div></dl>
+        {l.people&&l.people!=="autre"&&<a class="btn sm" href={`/personnages/?peuple=${l.people}`}>Voir les personnages</a>}
+      </article>)}
+    </div>
+  </section>
+
+  <section class="wrap sec-s" style="padding-bottom:100px">
+    <div class="sec-head"><div><p class="eyebrow">Notices</p><h2 class="d2">Tous les peuples</h2></div></div>
+    <div class="grid gauto pe" style="--min:300px">{PE.map(([n,t])=><article class="rv"><h3 class="d4">{n}</h3><p>{t}</p></article>)}</div>
+  </section>
+</Base>
+<style>
+.scale{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,18px);height:min(62vh,520px);padding:24px 0 0;border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none}
+.col{flex:1 0 74px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.bar{position:relative;height:calc(var(--h) - 52px);min-height:70px;border-radius:999px 999px 8px 8px;background:linear-gradient(180deg,var(--ink-4),var(--ink-3));border:1px solid var(--line);transition:background .4s,border-color .4s,transform .5s var(--ease);transform-origin:bottom}
+.col:hover .bar{transform:scaleY(1.02)}
+.col[aria-pressed=true] .bar{background:linear-gradient(180deg,rgb(214 173 98 / .35),rgb(214 173 98 / .06));border-color:var(--gold)}
+.face{position:absolute;left:50%;top:8px;translate:-50% 0;width:min(64px,80%);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--ink-4);border:2px solid var(--ink)}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.lbl{display:block;text-align:center;padding:10px 0 12px;height:52px}
+.lbl b{display:block;font:500 14px var(--ui)}
+.lbl span{font:400 12.5px var(--ui);color:var(--muted)}
+.notes{margin-top:28px}
+.note{max-width:820px;animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.note h3{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.note h3 .link{font-size:14px}
+.note p{font-size:1.15rem;line-height:1.7;color:var(--text-2)}
+.note dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.note dt{font:500 12px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.note dd{margin:4px 0 0}
+.pe article{padding:24px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line)}
+.pe p{color:var(--text-2);margin:8px 0 0;line-height:1.6}
+@media(max-width:700px){.note dl{grid-template-columns:1fr}}
+</style>
+<script>
+const cols=document.querySelectorAll(".col"),notes=document.querySelectorAll(".note");
+cols.forEach(c=>c.addEventListener("click",()=>{cols.forEach(x=>x.setAttribute("aria-pressed",String(x===c)));notes.forEach(n=>n.hidden=n.dataset.i!==c.dataset.i)}));
+</script>

@@ -1,0 +1,18 @@
+---
+/* Carte d'une scène de film : vignette officielle, réplique, bouton lecture. */
+import {sceneThumb} from "../lib/site.js";
+import {I} from "../lib/icons.js";
+const {s,quote=true}=Astro.props;
+const meta=`${s.film.n} (${s.film.y})${s.place?" · "+s.place.n.split(",")[0]:""}`;
+---
+<a class="card scard" href={`https://www.youtube.com/watch?v=${s.v}`} data-play={s.v} data-title={s.n} data-meta={meta}>
+  <div class="im">
+    <img src={sceneThumb(s,"mqdefault")} srcset={`${sceneThumb(s,"mqdefault")} 320w, ${sceneThumb(s,"maxresdefault")} 1280w`} sizes="(max-width:620px) 92vw, 380px" alt="" loading="lazy" decoding="async">
+    <span class="play" aria-hidden="true"><Fragment set:html={I.play}/></span>
+  </div>
+  <div class="tx">
+    <h3>{s.n}</h3>
+    {quote&&s.q&&<p class="q">« {s.fr||s.q} »</p>}
+    <p class="meta">{meta}</p>
+  </div>
+</a>

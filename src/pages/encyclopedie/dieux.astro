@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {GODS} from "../../data/dieux.js";
+import {portraitOf,imgSrc,initials,charHref} from "../../lib/site.js";
+const ALIAS={Melkor:"Melkor / Morgoth",Olórin:"Gandalf",Curumo:"Saroumane",Aiwendil:"Radagast le Brun"};
+const GROUPS=[["Eru","L'Unique"],["Aratar","Les Aratar, les plus hauts"],["Valar","Les autres Valar"],["Valier","Les Valier, reines des Valar"],["Maiar","Les Maiar"]];
+const gods=GODS.map(([k,name,title,group,dom,home,spouse,story])=>{const n=ALIAS[name]||name;const p=portraitOf(n);return {k,name,title,group,dom,home,spouse,story,p,href:charHref(n)}});
+const groups=GROUPS.map(([g,label])=>({g,label,items:gods.filter(x=>x.group===g)})).filter(x=>x.items.length);
+const rest=gods.filter(x=>!GROUPS.some(([g])=>g===x.group));
+if(rest.length)groups.push({g:"autres",label:"Les déchus",items:rest});
+---
+<Base title="Les dieux" description="Eru, les Valar et les Maiar : les puissances qui ont chanté et façonné le monde de Tolkien.">
+  <PageHero title={`Les <span class="it gold">puissances</span>`} eyebrow="Encyclopédie" img="aman" lead="Avant le monde, il y eut la Musique. Eru, les Valar qui ont façonné Arda, les Maiar qui les servent, et ceux qui ont trahi." crumbs={[{label:"Encyclopédie",href:"/encyclopedie/"},{label:"Les dieux"}]}>
+    <div class="chips" style="margin-top:24px">{groups.map(g=><a class="chip" href={`#g-${g.g}`}>{g.label.replace(/^Les? |^L'/,"")}</a>)}</div>
+  </PageHero>
+  {groups.map(g=><section class="wrap sec-s" id={`g-${g.g}`}>
+    <div class="sec-head"><div><p class="eyebrow">{g.items.length} {g.items.length>1?"puissances":"puissance"}</p><h2 class="d2">{g.label}</h2></div></div>
+    <div class="gods">
+      {g.items.map(x=><article class="god rv" id={x.k}>
+        <div class="pic">{x.p?<img src={imgSrc(x.p,400)} alt={x.name} loading="lazy" style={x.p.yt?`height:134%;object-position:${x.p.pos}`:`object-position:${x.p.pos||"50% 22%"}`}>:<span class="ini">{initials(x.name)}</span>}</div>
+        <div class="tx">
+          <h3 class="d4">{x.name}</h3>
+          <p class="ti">{x.title}</p>
+          <dl>
+            {x.dom&&x.dom!=="—"&&<div><dt>Domaine</dt><dd>{x.dom}</dd></div>}
+            {x.home&&x.home!=="—"&&<div><dt>Demeure</dt><dd>{x.home}</dd></div>}
+            {x.spouse&&x.spouse!=="—"&&<div><dt>Époux</dt><dd>{x.spouse}</dd></div>}
+          </dl>
+          <p class="st">{x.story}</p>
+          {x.href&&<a class="link" href={x.href}>Sa fiche</a>}
+        </div>
+      </article>)}
+    </div>
+  </section>)}
+  <div style="height:80px"></div>
+</Base>
+<style>
+.gods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px}
+.god{display:grid;grid-template-columns:160px minmax(0,1fr);gap:22px;padding:14px;border-radius:22px;background:var(--ink-2);border:1px solid var(--line);scroll-margin-top:100px}
+.god:target{border-color:var(--gold)}
+.pic{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--ink-3);align-self:start}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .ini{font-size:2.6rem}
+.tx{padding:6px 10px 6px 0}
+.ti{font:italic 500 1.15rem var(--display);color:var(--gold-2);margin:4px 0 14px}
+dl{margin:0 0 14px;display:grid;gap:6px}
+dl div{display:grid;grid-template-columns:90px 1fr;gap:10px;font:400 14px/1.45 var(--ui)}
+dt{color:var(--muted)}dd{margin:0;color:var(--text-2)}
+.st{margin:0 0 10px;line-height:1.65;color:var(--text)}
+@media(max-width:560px){.god{grid-template-columns:110px 1fr;gap:14px}}
+</style>

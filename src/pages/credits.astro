@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import {PORTRAITS,FILMP,PAINTED} from "../data/portraits.js";
+import {FILMS,SCENES,charHref} from "../lib/site.js";
+const libres=Object.entries(PORTRAITS).filter(([,p])=>!p.ai).sort((a,b)=>a[0].localeCompare(b[0],"fr"));
+const ai=[...Object.keys(PAINTED),...Object.entries(PORTRAITS).filter(([,p])=>p.ai).map(([n])=>n)].sort((a,b)=>a.localeCompare(b,"fr"));
+const film=Object.entries(FILMP).sort((a,b)=>a[0].localeCompare(b[0],"fr"));
+---
+<Base title="Crédits" description="D'où viennent les images, les textes et les extraits de ce site.">
+  <PageHero short title={`<span class="it gold">Crédits</span>`} eyebrow="À propos" lead="Ce site est un projet de fan, non commercial. Voici d'où vient chaque image." crumbs={[{label:"Crédits"}]}/>
+  <div class="wrap-n cr">
+    <section><h2 class="d3">Portraits peints et paysages</h2>
+      <p>Les paysages, les objets et {ai.length} portraits ont été peints par IA (Figma AI) pour ce site, d'après les descriptions des livres, sans reprendre l'apparence d'aucun acteur. Les portraits concernés :</p>
+      <p class="names">{ai.map((n,i)=><>{i>0&&", "}{charHref(n)?<a href={charHref(n)}>{n}</a>:n}</>)}.</p></section>
+    <section><h2 class="d3">Illustrations libres</h2>
+      <p>Œuvres d'artistes publiées sur Wikimedia Commons sous licence libre. Elles apparaissent sur les fiches, dans « Autres regards » quand un portrait peint passe devant.</p>
+      <ul>{libres.map(([n,p])=><li><b>{n}</b> : <a href={p.s} target="_blank" rel="noopener">{p.t}</a>, {p.a}, <a href={p.u} target="_blank" rel="noopener">{p.l}</a></li>)}</ul></section>
+    <section><h2 class="d3">Images des films</h2>
+      <p>Vignettes des extraits officiels publiés sur YouTube par les studios, affichées depuis YouTube. Les {SCENES.length} extraits et {FILMS.length} bandes-annonces sont lus avec le lecteur YouTube sans cookies : rien n'est copié ici.</p>
+      <ul>{film.map(([n,p])=><li><b>{n}</b> : {p.film}, « <a href={`https://www.youtube.com/watch?v=${p.yt}`} target="_blank" rel="noopener">{p.t}</a> » © {p.a}</li>)}</ul></section>
+    <section><h2 class="d3">Textes et marques</h2>
+      <p>Les textes sont des résumés originaux. <i>Le Seigneur des Anneaux</i>, <i>Le Hobbit</i> et <i>Le Silmarillion</i> sont des œuvres de J.R.R. Tolkien © The Tolkien Estate. Les films sont © New Line Cinema / Warner Bros. et Amazon MGM Studios. Ce site n'est affilié à aucun d'eux.</p></section>
+  </div>
+</Base>
+<style>
+.cr{padding-bottom:100px;display:grid;gap:48px}
+.cr p{color:var(--text-2);line-height:1.7}
+.cr .names{color:var(--text)}
+.cr a{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.cr a:hover{color:var(--gold-2)}
+.cr ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font:400 14.5px/1.5 var(--ui);color:var(--text-2)}
+.cr b{color:var(--text);font-weight:500}
+</style>

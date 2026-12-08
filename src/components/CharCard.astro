@@ -1,0 +1,21 @@
+---
+/* Carte d'un personnage : portrait pleine hauteur, nom posé dessus. */
+import {imgSrc,initials} from "../lib/site.js";
+const {c,sizes="(max-width:620px) 50vw, (max-width:980px) 33vw, 240px",eager=false,role=""}=Astro.props;
+const p=c.pic;const vt=`view-transition-name:p-${c.slug}`;
+---
+<a class={`card pcard${p?.yt?" film":""}`} href={`/personnages/${c.slug}/`} data-people={c.people} data-name={c.name+" "+c.aka} style={p?.yt?`--pos:${p.pos||"50% 30%"}`:undefined}>
+  <div class="im">
+    {p?.r&&<span class="ini" aria-hidden="true">{initials(c.name)}</span>}
+    {p?(p.yt
+      ?<img src={imgSrc(p,800)} style={vt} alt="" loading={eager?"eager":"lazy"} decoding="async">
+      :<img src={imgSrc(p,400)} srcset={`${imgSrc(p,400)} 400w, ${imgSrc(p,800)} 800w`} sizes={sizes} alt="" loading={eager?"eager":"lazy"} decoding="async" style={`${vt};object-position:${p.pos||"50% 22%"}`}>)
+     :<span class="ini" aria-hidden="true">{initials(c.name)}</span>}
+  </div>
+  {p?.yt&&<span class="tag">Film</span>}
+  <div class="tx">
+    <p class="k">{role||c.peopleLabel}</p>
+    <h3>{c.name}</h3>
+    {c.aka&&<p class="meta">{c.aka}</p>}
+  </div>
+</a>

@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CharCard from "../../components/CharCard.astro";
+import {CHARS,PEOPLE} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+const count=k=>CHARS.filter(c=>c.people===k).length;
+---
+<Base title="Les personnages" description="Les personnages de Tolkien, des Valar aux Hobbits : portraits, histoire, liens et scènes des films.">
+  <PageHero short title={`Les <span class="it gold">personnages</span>`} eyebrow="Galerie" lead={`${CHARS.length} figures, des Valar aux Hobbits. Filtrez par peuple, cherchez un surnom, ouvrez une fiche pour lire son histoire et retrouver ses scènes.`} crumbs={[{label:"Personnages"}]}/>
+  <div class="bar">
+    <div class="wrap bar-in">
+      <div class="chips" role="group" aria-label="Filtrer par peuple">
+        <button class="chip" type="button" data-f="" aria-pressed="true">Tous <span class="n">{CHARS.length}</span></button>
+        {PEOPLE.map(p=><button class="chip" type="button" data-f={p.k} aria-pressed="false">{p.label} <span class="n">{count(p.k)}</span></button>)}
+      </div>
+      <label class="field mini"><Fragment set:html={I.search}/><span class="sr">Chercher un personnage</span><input id="pq" type="search" placeholder="Mithrandir, Grand-Pas…" autocomplete="off"></label>
+    </div>
+  </div>
+  <section class="wrap gal-sec">
+    <p class="meta" id="pcount" aria-live="polite">{CHARS.length} personnages</p>
+    <div class="grid gauto gal" id="gal" style="--min:210px">
+      {CHARS.map((c,i)=><CharCard c={c} eager={i<8}/>)}
+    </div>
+    <p class="none" id="pnone" hidden>Personne ne répond à ce nom. Essayez un surnom : Mithrandir, Grand-Pas, Sméagol…</p>
+  </section>
+</Base>
+<style>
+.bar{position:sticky;top:0;z-index:20;padding:86px 0 14px;margin-top:-86px;background:linear-gradient(var(--ink) 70%,rgb(11 9 8 / 0));pointer-events:none}
+.bar-in{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;pointer-events:auto}
+.mini{height:44px;width:min(300px,100%)}
+.gal-sec{padding-bottom:80px}
+.gal-sec>.meta{margin:10px 0 18px}
+.none{padding:60px 0;text-align:center;color:var(--muted);font:400 16px var(--ui)}
+@media(max-width:900px){.bar{padding-top:80px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);width:calc(100% + 2*var(--gut))}.chip{flex:none}.mini{width:100%}}
+</style>
+<script>
+import {filterGallery} from "../../scripts/gallery.js";
+filterGallery();
+</script>

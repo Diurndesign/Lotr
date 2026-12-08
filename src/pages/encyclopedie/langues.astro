@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {LX,LG} from "../../data/langues.js";
+import {PL} from "../../data/lieux.js";
+import {nrm} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+const langs=Object.entries(LG).map(([k,[n,d]])=>({k,n,d,count:LX.filter(w=>w[1]===k).length}));
+const regions=[...new Set(PL.map(p=>p[1]))];
+---
+<Base title="Les langues" description="Quenya, sindarin, khuzdul, noir parler : les langues inventées par Tolkien et un lexique de plus de cent mots.">
+  <PageHero title={`Les <span class="it gold">langues</span>`} eyebrow="Encyclopédie" img="fondcombe" lead="Tolkien a d'abord inventé des langues, puis un monde pour qu'elles y soient parlées. Cherchez un mot, découvrez ce qu'il signifie." crumbs={[{label:"Encyclopédie",href:"/encyclopedie/"},{label:"Les langues"}]}/>
+  <section class="wrap sec-s">
+    <div class="grid gauto" style="--min:250px">
+      {langs.map(l=><button class="lg rv" type="button" data-l={l.k}><span class="k">{l.k}</span><h2 class="d4">{l.n}</h2><p>{l.d}</p>{l.count>0&&<span class="n">{l.count} mots</span>}</button>)}
+    </div>
+  </section>
+  <section class="wrap sec-s" id="lexique">
+    <div class="sec-head"><div><p class="eyebrow">Lexique</p><h2 class="d2">{LX.length} mots</h2></div>
+      <label class="field" style="width:min(360px,100%)"><Fragment set:html={I.search}/><span class="sr">Chercher un mot</span><input id="lq" type="search" placeholder="Mellon, Elbereth, ami…" autocomplete="off"></label></div>
+    <div class="chips" style="margin-bottom:20px"><button class="chip" type="button" data-lf="" aria-pressed="true">Toutes</button>{langs.filter(l=>l.count).map(l=><button class="chip" type="button" data-lf={l.k} aria-pressed="false">{l.n}</button>)}</div>
+    <p class="meta" id="lcount" aria-live="polite"></p>
+    <div class="lex" id="lex">{LX.map(([w,k,m,n])=><article data-l={k} data-s={nrm(`${w} ${m} ${n}`)}><h3>{w}</h3><span class="tag">{LG[k]?.[0]}</span><p class="m">{m}</p>{n&&<p class="nt">{n}</p>}</article>)}</div>
+    <p class="none" id="lnone" hidden>Aucun mot ne correspond.</p>
+  </section>
+  <section class="wrap sec-s" id="lieux" style="padding-bottom:100px">
+    <div class="sec-head"><div><p class="eyebrow">Toponymes</p><h2 class="d2">Ce que disent les noms de lieux</h2></div></div>
+    {regions.map(r=><div class="reg"><h3 class="eyebrow">{r}</h3><dl>{PL.filter(p=>p[1]===r).map(([n,,s,t])=><div><dt>{n}<em>{s}</em></dt><dd>{t}</dd></div>)}</dl></div>)}
+  </section>
+</Base>
+<style>
+.lg{position:relative;text-align:left;padding:24px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;transition:border-color .3s,transform .4s var(--ease)}
+.lg:hover{border-color:var(--gold);transform:translateY(-3px)}
+.lg .k{position:absolute;right:20px;top:16px;font:500 2.4rem var(--display);color:var(--gold);opacity:.35}
+.lg p{color:var(--text-2);margin:8px 0 12px;line-height:1.55;font-size:15.5px}
+.lg .n{font:500 12.5px var(--ui);color:var(--gold-2)}
+.lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.lex article{padding:18px 20px;border-radius:16px;background:var(--ink-2);border:1px solid var(--line)}
+.lex h3{font:500 1.6rem/1.1 var(--display);margin:0 0 8px;color:var(--gold-2)}
+.lex .m{font:italic 400 1.05rem var(--serif);margin:10px 0 4px}
+.lex .nt{color:var(--muted);font-size:14.5px;margin:0;line-height:1.5}
+.none{padding:40px 0;text-align:center;color:var(--muted)}
+.reg{margin-bottom:34px}
+.reg dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 32px;margin:10px 0 0}
+.reg dl div{padding:14px 0;border-top:1px solid var(--line)}
+.reg dt{font:500 1.25rem var(--display)}
+.reg dt em{font:italic 400 14px var(--serif);color:var(--gold-2);margin-left:10px}
+.reg dd{margin:4px 0 0;color:var(--text-2);font-size:15px;line-height:1.55}
+</style>
+<script>
+const nrm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const q=document.getElementById("lq"),items=[...document.querySelectorAll("#lex article")],cnt=document.getElementById("lcount"),none=document.getElementById("lnone");let L="";
+function run(){const w=nrm(q.value.trim());let n=0;items.forEach(a=>{const ok=(!L||a.dataset.l===L)&&(!w||a.dataset.s.includes(w));a.hidden=!ok;if(ok)n++});cnt.textContent=`${n} mot${n>1?"s":""}`;none.hidden=n>0}
+const setL=k=>{L=k;document.querySelectorAll("[data-lf]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lf===k)));run()};
+q.addEventListener("input",run);
+document.querySelectorAll("[data-lf]").forEach(b=>b.addEventListener("click",()=>setL(b.dataset.lf)));
+document.querySelectorAll(".lg").forEach(b=>b.addEventListener("click",()=>{setL(b.dataset.l);document.getElementById("lexique").scrollIntoView({behavior:"smooth"})}));
+const u=new URLSearchParams(location.search).get("q");if(u){q.value=u;setTimeout(()=>document.getElementById("lexique").scrollIntoView(),50)}
+run();
+</script>
