@@ -1,6 +1,6 @@
 /* Données : quiz. Ajoutez des entrées en suivant le format indiqué en commentaire. */
 /* [question, options, bonne, explication] */
-const QZ=[
+export const QZ=[
 ["Qui a forgé l'Anneau Unique ?",["Sauron","Celebrimbor","Fëanor","Aulë"],0,"Sauron l'a forgé seul dans l'Orodruin vers S.A. 1600. Celebrimbor a forgé les Trois."],
 ["Combien y a-t-il de Silmarils ?",["Un","Trois","Sept","Neuf"],1,"Fëanor en a forgé trois. À la fin, ils reposent dans le ciel, la mer et la terre."],
 ["Quel mot ouvre les Portes de la Moria ?",["Elbereth","Mellon","Annon","Khazâd"],1,"Mellon, ami en sindarin. L'inscription invitait simplement à dire ami."],

@@ -2,13 +2,29 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Livre Rouge</title>
-<meta name="claude:search" content="Encyclopédie interactive et animée de la Terre du Milieu de Tolkien, en théâtre d'ombres chinoises. On zoome et dézoome dans un monde en coupe d'Aman au Mordor, on assiste à la création du monde acte par acte, on découvre les dieux, les peuples, les objets et un réseau de qui est qui. Une bibliothèque garde la chronologie, les généalogies, le lexique elfique, les scènes, la vie de Tolkien et un quiz.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Livre Rouge de la Terre du Milieu</title>
+<meta name="description" content="Encyclopédie illustrée et animée de la Terre du Milieu de J.R.R. Tolkien : un monde en coupe à explorer, la création d'Arda, les dieux, 60 personnages illustrés, les films et leurs scènes (tapez une réplique, l'extrait apparaît), les objets, la chronologie, les lignées, les langues elfiques et un quiz.">
+<meta name="theme-color" content="#120c0a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le Livre Rouge de la Terre du Milieu">
+<meta property="og:description" content="L'univers de Tolkien en théâtre d'ombres animé : monde en coupe, personnages illustrés, dieux, objets, chronologie et langues elfiques.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Encyclopédie interactive et animée de la Terre du Milieu de Tolkien, en théâtre d'ombres chinoises. On zoome dans un monde en coupe d'Aman au Mordor, on assiste à la création du monde acte par acte, on découvre les dieux, une galerie de personnages illustrés, les peuples, les objets et un réseau de qui est qui. Une bibliothèque garde la chronologie, les généalogies, le lexique elfique, les scènes, la vie de Tolkien et un quiz.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/imfell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/theatre.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cine.css">
+<link rel="modulepreload" href="js/core.js">
+<link rel="preconnect" href="https://i.ytimg.com">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Le Livre Rouge de la Terre du Milieu","inLanguage":"fr","description":"Encyclopédie illustrée et animée de l'œuvre de J.R.R. Tolkien.","about":{"@type":"CreativeWork","name":"Le Seigneur des Anneaux","author":{"@type":"Person","name":"J.R.R. Tolkien"}}}</script>
 </head>
 <body>
 <!-- Silhouettes partagées : chaque <symbol> est une marionnette réutilisable avec <use href="#id">. -->
@@ -46,23 +62,89 @@
 </defs>
 </svg>
 
-<header class="top">
-  <div class="wrap">
-    <div class="ttl">
-      <h1>Le Livre Rouge<i>de la Terre du Milieu</i></h1>
-      <label class="sr"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="gs" type="search" placeholder="Chercher un nom, un mot, un lieu…" autocomplete="off" aria-label="Recherche dans tout le livre"></label>
-    </div>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="intro" id="intro" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="#d9a95b"/><stop offset="1" stop-color="#b4442c"/></linearGradient></defs><circle cx="50" cy="50" r="45" transform="rotate(-90 50 50)"/></svg></div>
+<header class="top" id="top">
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <div class="shell" id="shell">
+    <a class="brand" href="#accueil" aria-label="Le Livre Rouge, accueil">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset=".55" stop-color="#d9a95b"/><stop offset="1" stop-color="#b4442c"/></linearGradient></defs><circle cx="20" cy="20" r="13" fill="none" stroke="url(#lg1)" stroke-width="4"/><circle class="pr" cx="20" cy="20" r="18.5" fill="none" stroke="#ff7a3c" stroke-width="1.6" pathLength="100" transform="rotate(-90 20 20)"/></svg>
+      <span><b>Le Livre Rouge</b><i>de la Terre du Milieu</i></span>
+    </a>
+    <button class="cur" id="cur" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu des chapitres"><span class="k">Chapitre</span><span class="n" id="curN">Accueil</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
     <nav class="tabs" id="tabs" aria-label="Chapitres">
-      <span class="sep">Explorer</span><a href="#monde">Le monde</a><a href="#creation">La création</a><a href="#dieux">Les dieux</a><a href="#peuples">Qui est qui</a><a href="#objets">Les objets</a>
-      <span class="sep">Bibliothèque</span><a href="#histoire">Chronologie</a><a href="#lignees">Lignées</a><a href="#langues">Langues</a><a href="#scenes">Scènes</a><a href="#tolkien">Tolkien</a><a href="#quiz">Quiz</a>
+      <a data-nav href="#monde">Le monde</a><a data-nav href="#creation">La création</a><a data-nav href="#dieux">Les dieux</a><a data-nav href="#personnages">Personnages</a><a data-nav href="#peuples">Qui est qui</a><a data-nav href="#objets">Les objets</a><a data-nav href="#films" class="film"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M6.5 6v4l3.5-2z" fill="currentColor" stroke="none"/></svg>Les films</a>
+      <button class="more" id="more" type="button" aria-expanded="false" aria-controls="lib">Bibliothèque <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+      <span class="ind" id="ind" aria-hidden="true"></span>
     </nav>
+    <label class="sr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="gs" type="search" placeholder="Un nom, un lieu, une réplique…" autocomplete="off" aria-label="Recherche dans tout le livre et les films"><kbd aria-hidden="true">/</kbd></label>
+    <button class="sbtn" id="sbtn" type="button" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+    <div id="res" aria-live="polite"></div>
+    <div class="mnav" id="mnav">
+      <p class="mh">Explorer</p>
+      <div class="mgrid">
+        <a data-nav href="#monde"><svg viewBox="0 -12 82 52" aria-hidden="true"><use href="#ship"/></svg><b>Le monde</b><small>D'Aman au Mordor</small></a>
+        <a data-nav href="#creation"><svg viewBox="0 0 80 210" aria-hidden="true"><use href="#ain"/></svg><b>La création</b><small>La Musique des Ainur</small></a>
+        <a data-nav href="#dieux"><svg viewBox="0 0 200 80" aria-hidden="true"><use href="#eagle"/></svg><b>Les dieux</b><small>Valar et Maiar</small></a>
+        <a data-nav href="#personnages"><svg viewBox="0 0 50 110" aria-hidden="true"><use href="#hob"/></svg><b>Personnages</b><small>60 portraits</small></a>
+        <a data-nav href="#peuples"><svg viewBox="0 0 60 200" aria-hidden="true"><use href="#elf"/></svg><b>Qui est qui</b><small>Peuples et liens</small></a>
+        <a data-nav href="#objets"><svg viewBox="0 0 200 100" aria-hidden="true"><use href="#dragon"/></svg><b>Les objets</b><small>Anneaux, épées, joyaux</small></a>
+        <a data-nav href="#films" class="film wide"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M6.5 6v4l3.5-2z" fill="currentColor" stroke="none"/></svg><b>Les films</b><small>Scènes, répliques, bandes-annonces</small></a>
+      </div>
+      <p class="mh">Bibliothèque</p>
+      <div class="mlist"><a data-nav href="#histoire">Chronologie</a><a data-nav href="#lignees">Lignées</a><a data-nav href="#langues">Langues</a><a data-nav href="#scenes">Scènes du livre</a><a data-nav href="#tolkien">Tolkien</a><a data-nav href="#quiz">Quiz</a><a data-nav href="#credits">Crédits</a></div>
+    </div>
+  </div>
+  <div class="lib" id="lib">
+    <a data-nav href="#histoire"><b>Chronologie</b><small>Sept mille ans d'histoire, des Lampes au Quatrième Âge</small></a>
+    <a data-nav href="#lignees"><b>Lignées</b><small>Les maisons d'Elfes, de rois et de Nains</small></a>
+    <a data-nav href="#langues"><b>Langues</b><small>Quenya, sindarin, et le sens des noms</small></a>
+    <a data-nav href="#scenes"><b>Scènes du livre</b><small>Les grands dialogues, racontés</small></a>
+    <a data-nav href="#tolkien"><b>Tolkien</b><small>La vie de l'auteur, 1892-1973</small></a>
+    <a data-nav href="#quiz"><b>Quiz</b><small>Êtes-vous un sage d'Imladris ?</small></a>
   </div>
 </header>
-<div id="res" aria-live="polite"></div>
 
-<main>
-<section class="view band" data-v="monde">
+<main id="main">
+<section class="view" data-v="accueil">
+  <div class="hero" id="hero">
+    <div class="stars"></div>
+    <div class="layers" id="layers"></div>
+    <div class="eye" aria-hidden="true"></div>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="eyebrow up" style="animation-delay:.1s">Encyclopédie illustrée de l'œuvre de Tolkien</p>
+      <h1 class="hero-t" id="heroT">Le Livre Rouge</h1>
+      <p class="hero-s up" style="animation-delay:.9s">de la Terre du Milieu</p>
+      <p class="hero-l up" style="animation-delay:1.1s">D'Aman au Mordor, de la Musique des Ainur à la Guerre de l'Anneau : un monde à parcourir en théâtre d'ombres, ses dieux, ses peuples et ses héros, ses langues et sa mémoire.</p>
+      <div class="cta up" style="animation-delay:1.3s"><a class="btn pri" href="#monde">Entrer dans le monde <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn" href="#films"><svg viewBox="0 0 16 16" fill="currentColor" style="transform:none"><path d="M4.5 2.8v10.4L13 8z"/></svg>Revoir les films</a></div>
+    </div>
+    <a class="scrollcue" href="#decouvrir" aria-label="Découvrir les chapitres"><i></i>Découvrir</a>
+  </div>
+  <div class="band" id="decouvrir">
+    <div class="wrap">
+      <div class="stats" id="stats"></div>
+      <div class="intro2"><div><p class="eyebrow rv">Le livre</p><h2 class="rv">Sept chapitres à <span class="em">explorer</span>, une bibliothèque à consulter</h2></div><p class="rv">Chaque chapitre s'ouvre sur un écran de papier éclairé par une lanterne. Les figures sont des silhouettes originales ; les personnages ont aussi leur portrait, choisi parmi les illustrations libres de droits.</p></div>
+      <ul class="chapters" id="chapters"></ul>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0 max(4vw,16px)"><div class="intro2"><div><p class="eyebrow rv">Galerie</p><h2 class="rv">Ceux qui ont fait <span class="em">l'histoire</span></h2></div><p class="rv"><a class="btn" href="#personnages">Voir les <span data-ppn>60</span> personnages</a></p></div></div>
+  <div class="marquee" id="marquee" aria-label="Quelques personnages"></div>
+</section>
+
+<section class="view band" data-v="personnages" hidden>
   <div class="wrap">
+    <p class="eyebrow">Galerie</p>
+    <h2>Les personnages</h2>
+    <p class="lead">Des Valar aux Hobbits, ceux dont on retient le nom. Filtrez par peuple, cherchez un surnom, ouvrez une fiche pour lire son histoire et suivre ses liens.</p>
+    <div class="gtools"><div class="chips" id="gfilter" role="toolbar" aria-label="Filtrer par peuple"></div><input id="gq" type="search" placeholder="Nom ou surnom : Mithrandir, Grand-Pas…" aria-label="Chercher un personnage" autocomplete="off"></div>
+    <p class="count" id="gcount" aria-live="polite"></p>
+    <ul class="gallery" id="gallery"></ul>
+  </div>
+</section>
+<section class="view band" data-v="monde" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Explorer</p>
     <h2>La Terre du Milieu en ombres</h2>
     <p class="lead">Le monde vu en coupe, de l'Ouest à l'Est, au-dessus et sous la terre. Faites glisser pour voyager, zoomez pour voir ce qui se passe, ou touchez un nom.</p>
     <div class="side">
@@ -79,6 +161,7 @@
 
 <section class="view band" data-v="creation" hidden>
   <div class="wrap">
+    <p class="eyebrow">Explorer</p>
     <h2>Comment ce monde existe</h2>
     <p class="lead">De la Musique des Ainur au monde rond d'aujourd'hui : la forme d'Arda change avec l'histoire. Sept actes, joués derrière l'écran.</p>
     <div class="side">
@@ -90,6 +173,7 @@
 
 <section class="view band" data-v="dieux" hidden>
   <div class="wrap">
+    <p class="eyebrow">Explorer</p>
     <h2>Les dieux et les puissances</h2>
     <p class="lead">Tolkien n'a qu'un Dieu, Eru. Les Valar sont des esprits créés, gardiens du monde, que les Hommes ont pris pour des dieux. Chacun a son domaine ; ici, chacun a son emblème animé.</p>
     <div class="feat" id="gfeat"></div>
@@ -100,6 +184,7 @@
 
 <section class="view band" data-v="peuples" hidden>
   <div class="wrap">
+    <p class="eyebrow">Explorer</p>
     <h2>Qui est qui</h2>
     <p class="lead">Les peuples à la même échelle, puis la toile des liens : choisissez un personnage, ses proches, ses alliés et ses ennemis se rangent autour de lui.</p>
     <div class="screen" id="line"></div>
@@ -119,6 +204,7 @@
 
 <section class="view band" data-v="objets" hidden>
   <div class="wrap">
+    <p class="eyebrow">Explorer</p>
     <h2>Objets, joyaux et armes</h2>
     <p class="lead">En Terre du Milieu, les objets ont un nom, une mémoire et parfois une volonté. Suivez les mains par lesquelles ils sont passés.</p>
     <div class="feat" id="ofeat"></div>
@@ -126,8 +212,40 @@
   </div>
 </section>
 
+<section class="view films" data-v="films" hidden>
+  <div class="fhero" id="fhero">
+    <div class="fh-bg" id="fhbg" aria-hidden="true"></div>
+    <i class="lb t" aria-hidden="true"></i><i class="lb b" aria-hidden="true"></i>
+    <div class="fh-in">
+      <p class="eyebrow">Au cinéma</p>
+      <h2 class="fh-t">Tapez un mot,<br><span class="em">la scène apparaît</span></h2>
+      <label class="qs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="qq" type="search" placeholder="précieux, passer, roi, feu, Mordor…" autocomplete="off" aria-label="Chercher une réplique ou une scène des films" aria-controls="qres"></label>
+      <div class="qsug" id="qsug" aria-label="Exemples"></div>
+      <div class="fh-now" id="fhnow" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="qres" id="qres"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <p class="eyebrow">La saga</p>
+    <h2>Six films, un film d'animation, <span class="em">une série</span></h2>
+    <p class="lead">Cliquez sur une affiche pour voir la bande-annonce officielle.</p>
+    <ul class="reel" id="reel"></ul>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <p class="eyebrow">Se situer</p>
+    <h2>Toutes les scènes, <span class="em">dans l'ordre du récit</span></h2>
+    <p class="lead">Du réveil de Smaug à la couronne d'Aragorn. Chaque scène indique son film, son lieu sur la carte et sa date dans l'histoire de la Terre du Milieu. Filtrez par lieu :</p>
+    <div class="btnrow sfil" id="sfil"></div>
+    <div class="saga" id="saga"></div>
+    <p class="small fnote2">Les extraits et bandes-annonces sont ceux que Warner Bros., New Line Cinema et Prime Video publient sur leurs chaînes YouTube officielles. Ils sont lus dans le lecteur YouTube, sans cookies tant que vous ne lancez pas la vidéo, et ne sont pas copiés sur ce site. Les répliques sont de courtes citations ; leur traduction est la nôtre.</p>
+  </div></div>
+</section>
+
 <section class="view band" data-v="histoire" hidden>
   <div class="wrap">
+    <p class="eyebrow">Bibliothèque</p>
     <h2>Les Âges du monde, à l'échelle</h2>
     <p class="lead">Chaque Âge du Soleil est dessiné à sa vraie durée. Les temps d'avant le Soleil sont repliés à gauche. Touchez un repère ou un Âge.</p>
     <div class="bw"><div class="marks" id="marks"></div><div class="strip" id="strip"></div></div>
@@ -143,6 +261,7 @@
 
 <section class="view band" data-v="lignees" hidden>
   <div class="wrap">
+    <p class="eyebrow">Bibliothèque</p>
     <h2>Les lignées</h2>
     <p class="lead">Presque chaque héros descend d'un autre. Le signe ⚭ marque une union ; les lignes en italique résument des générations.</p>
     <div class="chips" id="tchips"></div>
@@ -153,6 +272,7 @@
 
 <section class="view band" data-v="langues" hidden>
   <div class="wrap">
+    <p class="eyebrow">Bibliothèque</p>
     <h2>Langues et lexique</h2>
     <p class="lead">Tolkien disait avoir inventé ses histoires pour donner un monde à ses langues. Choisissez une langue ou cherchez un mot dans les deux sens.</p>
     <div class="langs" id="langs"></div>
@@ -163,6 +283,7 @@
 
 <section class="view band" data-v="scenes" hidden>
   <div class="wrap">
+    <p class="eyebrow">Bibliothèque</p>
     <h2>Les grandes scènes et leurs dialogues</h2>
     <p class="lead">Les échanges les plus célèbres, racontés avec leur contexte. Les répliques sont résumées en français et non citées : le texte de Tolkien est protégé, et rien ne vaut le livre.</p>
     <div id="scl"></div>
@@ -171,6 +292,7 @@
 
 <section class="view band" data-v="tolkien" hidden>
   <div class="wrap">
+    <p class="eyebrow">Bibliothèque</p>
     <h2>John Ronald Reuel Tolkien, 1892-1973</h2>
     <p class="lead">Philologue d'Oxford, soldat de la Somme, père de quatre enfants et inventeur de langues depuis l'enfance.</p>
     <div class="two"><div><h3>Une vie</h3><ol class="life" id="life"></ol></div><div><h3>Anecdotes</h3><div class="an2" id="anec"></div></div></div>
@@ -180,32 +302,42 @@
 </section>
 
 <section class="view band" data-v="quiz" hidden>
-  <div class="wrap qz"><h2>Êtes-vous un sage du Conseil ?</h2><div class="pan" id="quiz"></div></div>
+  <div class="wrap qz">
+    <p class="eyebrow">Bibliothèque</p>
+    <h2>Êtes-vous un sage du Conseil ?</h2><div class="pan" id="quiz"></div></div>
+</section>
+<section class="view band" data-v="credits" hidden>
+  <div class="wrap">
+    <p class="eyebrow">À propos</p>
+    <h2>Crédits et licences</h2>
+    <p class="lead">Les portraits viennent de Wikimedia Commons et sont publiés sous licence libre par leurs auteurs. Chacun est crédité ci-dessous, avec un lien vers sa page d'origine et sa licence. Les silhouettes, les décors animés et les textes du site sont originaux.</p>
+    <div class="scroll"><table class="stack credits"><thead><tr><th>Portrait</th><th>Personnage</th><th>Œuvre et auteur</th><th>Licence</th></tr></thead><tbody id="credits"></tbody></table></div>
+    <h3 style="margin-top:34px">Films et séries</h3>
+    <p class="small">Les images et vidéos des films sont les extraits et bandes-annonces que les ayants droit publient eux-mêmes sur YouTube : chaînes officielles Warner Bros. Entertainment, Warner Bros. Pictures, Warner Bros. UK &amp; Ireland, Warner Bros. Rewind, « The Lord of the Rings », Movieclips et ClipZone (Fandango), Prime Video. Ils sont intégrés avec le lecteur YouTube (youtube-nocookie.com) et ne sont ni téléchargés ni hébergés ici. <i>Le Seigneur des Anneaux</i> (2001-2003) et <i>Le Hobbit</i> (2012-2014) de Peter Jackson : New Line Cinema, WingNut Films, Metro-Goldwyn-Mayer pour <i>Le Hobbit</i>, distribution Warner Bros. <i>La Guerre des Rohirrim</i> (2024) : Warner Bros. Animation et New Line Cinema. <i>Les Anneaux de Pouvoir</i> : Amazon MGM Studios. Les répliques sont de courtes citations, traduites par nos soins.</p>
+    <h3 style="margin-top:24px">Polices</h3>
+    <p class="small">IM Fell English (Igino Marini), Source Serif 4 (Adobe, Frank Grießhammer) et Cinzel (Natanael Gama), toutes sous SIL Open Font License, hébergées avec le site.</p>
+    <h3 style="margin-top:24px">Sources</h3>
+    <p class="small">Les livres publiés (Le Hobbit, Le Seigneur des Anneaux et ses Appendices, Le Silmarillion, Contes et légendes inachevés, Lettres, La Formation de la Terre du Milieu), recoupés avec <a href="https://tolkiengateway.net/">Tolkien Gateway</a>, <a href="https://www.glyphweb.com/arda/">The Encyclopedia of Arda</a>, <a href="https://www.tolkiendil.com/">Tolkiendil</a>, <a href="https://ardalambion.net/">Ardalambion</a> et la <a href="https://www.jrrvf.com/">concordance Ledoux-Lauzon de JRRVF</a>.</p>
+  </div>
 </section>
 </main>
 
-<footer class="band"><div class="wrap">Compendium de fan sur l'œuvre de J.R.R. Tolkien, illustré en silhouettes originales ; les personnages nommés sont représentés par la silhouette de leur peuple. Sources : les livres publiés (Le Hobbit, Le Seigneur des Anneaux et ses Appendices, Le Silmarillion, Contes et légendes inachevés, Lettres, La Formation de la Terre du Milieu), recoupés avec <a href="https://tolkiengateway.net/">Tolkien Gateway</a>, <a href="https://www.glyphweb.com/arda/">The Encyclopedia of Arda</a>, <a href="https://www.tolkiendil.com/">Tolkiendil</a>, <a href="https://ardalambion.net/">Ardalambion</a> et la <a href="https://www.jrrvf.com/">concordance Ledoux-Lauzon de JRRVF</a>.</div></footer>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgt"></dialog>
+<dialog class="player" id="player" aria-labelledby="plt"></dialog>
+<div class="peek" id="peek" hidden></div>
+<div class="cinecard" id="cinecard" aria-hidden="true"><i class="lb t"></i><i class="lb b"></i><div class="cc"><p class="cc-k"></p><p class="cc-t"></p></div></div>
+<button class="totop" id="totop" type="button" aria-label="Revenir en haut"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
 
-<script src="js/core.js"></script>
-<script src="js/data/histoire.js"></script>
-<script src="js/data/personnages.js"></script>
-<script src="js/data/relations.js"></script>
-<script src="js/data/langues.js"></script>
-<script src="js/data/lieux.js"></script>
-<script src="js/data/stations.js"></script>
-<script src="js/data/peuples.js"></script>
-<script src="js/data/dieux.js"></script>
-<script src="js/data/objets.js"></script>
-<script src="js/data/scenes.js"></script>
-<script src="js/data/tolkien.js"></script>
-<script src="js/data/lignees.js"></script>
-<script src="js/data/quiz.js"></script>
-<script src="js/vues/monde.js"></script>
-<script src="js/vues/emblemes.js"></script>
-<script src="js/vues/creation.js"></script>
-<script src="js/vues/dieux.js"></script>
-<script src="js/vues/peuples.js"></script>
-<script src="js/vues/bibliotheque.js"></script>
-<script src="js/app.js"></script>
+<footer class="band"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="#accueil"><span><b>Le Livre Rouge</b><i>de la Terre du Milieu</i></span></a><p class="small" style="margin-top:14px;max-width:44ch">Compendium de passionné sur l'œuvre de J.R.R. Tolkien et ses adaptations. Les textes du livre sont résumés, jamais recopiés ; les films sont montrés par leurs extraits officiels.</p></div>
+    <div><h4>Explorer</h4><ul><li><a href="#monde">Le monde</a></li><li><a href="#creation">La création</a></li><li><a href="#dieux">Les dieux</a></li><li><a href="#personnages">Personnages</a></li><li><a href="#peuples">Qui est qui</a></li><li><a href="#objets">Les objets</a></li><li><a href="#films">Les films</a></li></ul></div>
+    <div><h4>Bibliothèque</h4><ul><li><a href="#histoire">Chronologie</a></li><li><a href="#lignees">Lignées</a></li><li><a href="#langues">Langues</a></li><li><a href="#scenes">Scènes</a></li><li><a href="#tolkien">Tolkien</a></li><li><a href="#quiz">Quiz</a></li></ul></div>
+    <div><h4>À propos</h4><ul><li><a href="#credits">Crédits et licences</a></li><li><a href="https://tolkiengateway.net/">Tolkien Gateway</a></li><li><a href="https://www.tolkiendil.com/">Tolkiendil</a></li></ul></div>
+  </div>
+  <p class="fnote">Site non officiel, sans lien avec le Tolkien Estate, HarperCollins, Middle-earth Enterprises, Warner Bros., New Line Cinema ou Amazon. Portraits : auteurs crédités, licences Creative Commons ou domaine public.</p>
+</div></footer>
+
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

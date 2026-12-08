@@ -1,6 +1,6 @@
 /* Liens entre personnages : [A, B, ce que B est pour A, ce que A est pour B]
    Les noms doivent correspondre exactement à ceux de personnages.js. */
-const RELS=[
+export const RELS=[
 ["Eru Ilúvatar","Manwë Súlimo","premier des Valar","créateur"],
 ["Eru Ilúvatar","Melkor / Morgoth","créature rebelle","créateur"],
 ["Manwë Súlimo","Varda Elentári","épouse","époux"],

@@ -1,7 +1,7 @@
 /* Lieux du théâtre « Le monde ».
    b = cadre de zoom [x0,y0,x1,y1] dans le monde (3600 × 1400, sol à y=1000)
    l = position de l'étiquette [x,y] ; ev = [date, événement] ; pp = personnages (noms exacts de personnages.js) */
-const ST=[
+export const ST=[
 {id:"aman",n:"Aman, le Royaume Béni",s:"Valinor, Tirion, Tol Eressëa",b:[0,460,450,1080],l:[180,540],
  t:"Le continent des Valar, à l'extrême Ouest. Derrière les Pelóri, les plus hautes montagnes du monde, s'étend Valinor ; la cité elfe de Tirion veille sur la côte, Tol Eressëa flotte au large. Depuis la Chute de Númenor, Aman est retirée des cercles du monde : seuls les navires elfes l'atteignent encore par le Droit Chemin, ici en pointillés lumineux.",
  ev:[["Années des Arbres","Les Deux Arbres éclairent Valinor"],["Fin des Arbres","Melkor et Ungoliant tuent les Arbres"],["S.A. 3319","Ar-Pharazôn y débarque ; Eru retire Aman du monde"],["T.A. 3021","Frodon, Bilbo et les Gardiens des Trois y font voile"]],
@@ -56,4 +56,4 @@ const ST=[
  pe:"Elfes sylvains, Nains d'Erebor, Hommes du Lac",pp:["Thorin Écu-de-Chêne","Smaug","Bard l'Archer","Thranduil","Legolas"]}
 ];
 /* Le voyage de l'Anneau, dans l'ordre */
-const ROUTE=["comte","bree","fondcombe","moria","lorien","isengard","rohan","gondor","mordor","havres","aman"];
+export const ROUTE=["comte","bree","fondcombe","moria","lorien","isengard","rohan","gondor","mordor","havres","aman"];

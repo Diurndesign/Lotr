@@ -1,21 +1,25 @@
 /* Vue « Le monde » : la Terre du Milieu en coupe, d'Ouest en Est.
    Monde de 3600 × 1400 unités, sol à y=1000. Chaque lieu est dessiné par une fonction de la liste SCENES :
    pour agrandir le monde, ajoutez un lieu dans data/stations.js puis une fonction de dessin ici. */
-const WW=3600,WH=1400,G=1000;
-const P=(d,extra="")=>`<path d="${d}"${extra}/>`;
-function ridge(x0,x1,base,hmin,hmax,step){
+import {$,$$,addSearch,esc,goto,onShow,reduced,rr,seed,star4} from "../core.js";
+import {ROUTE,ST} from "../data/stations.js";
+import {scenesAt,sceneThumbs} from "./films.js";
+import {egoGo} from "./peuples.js";
+export const WW=3600,WH=1400,G=1000;
+export const P=(d,extra="")=>`<path d="${d}"${extra}/>`;
+export function ridge(x0,x1,base,hmin,hmax,step){
   let d=`M${x0} ${base}`,x=x0;const pk=[];
   while(x<x1){x=Math.min(x1,x+step*rr(.5,1));const y=base-rr(hmin,hmax);pk.push([x,y]);d+=`L${x.toFixed(0)} ${y.toFixed(0)}`;x+=step*rr(.3,.7);if(x>=x1)break;d+=`L${x.toFixed(0)} ${(base-rr(hmin*.25,hmin*.7)).toFixed(0)}`}
   return {d:d+`L${x1} ${base}Z`,pk};
 }
-function hills(x0,x1,base,hmin,hmax,n){let d=`M${x0} ${base}`;const w=(x1-x0)/n;for(let i=0;i<n;i++){const a=x0+i*w;d+=`Q${(a+w/2).toFixed(0)} ${(base-rr(hmin,hmax)*2).toFixed(0)} ${(a+w).toFixed(0)} ${base}`}return d+"Z"}
-const conifer=(x,b,h)=>{const w=h*.3;return P(`M${x} ${b-h}L${x+w*.7} ${b-h*.55}L${x+w*.35} ${b-h*.55}L${x+w} ${b-h*.12}L${x-w} ${b-h*.12}L${x-w*.35} ${b-h*.55}L${x-w*.7} ${b-h*.55}Z M${x-h*.04} ${b-h*.13}h${h*.08}V${b}h${-h*.08}Z`)};
-const roundtree=(x,b,h)=>`${P(`M${x-h*.05} ${b}L${x-h*.03} ${b-h*.6}L${x+h*.03} ${b-h*.6}L${x+h*.05} ${b}Z`)}<circle cx="${x}" cy="${b-h*.68}" r="${h*.3}"/><circle cx="${x-h*.2}" cy="${b-h*.55}" r="${h*.2}"/><circle cx="${x+h*.22}" cy="${b-h*.58}" r="${h*.22}"/>`;
-function forest(x0,x1,b,hmin,hmax,gap,kind){let s="";for(let x=x0;x<x1;x+=gap*rr(.6,1.3)){const h=rr(hmin,hmax);s+=kind==="pine"?conifer(x,b,h):roundtree(x,b,h)}return s}
-const smoke=(x,y,n,col,dur=7,sx=14,r=5)=>Array.from({length:n},(_,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" class="rise" style="animation-delay:${(-i*dur/n).toFixed(2)}s;animation-duration:${dur}s;--sx:${sx}px"/>`).join("");
-const lit=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="#ffe7b8"/>`;
+export function hills(x0,x1,base,hmin,hmax,n){let d=`M${x0} ${base}`;const w=(x1-x0)/n;for(let i=0;i<n;i++){const a=x0+i*w;d+=`Q${(a+w/2).toFixed(0)} ${(base-rr(hmin,hmax)*2).toFixed(0)} ${(a+w).toFixed(0)} ${base}`}return d+"Z"}
+export const conifer=(x,b,h)=>{const w=h*.3;return P(`M${x} ${b-h}L${x+w*.7} ${b-h*.55}L${x+w*.35} ${b-h*.55}L${x+w} ${b-h*.12}L${x-w} ${b-h*.12}L${x-w*.35} ${b-h*.55}L${x-w*.7} ${b-h*.55}Z M${x-h*.04} ${b-h*.13}h${h*.08}V${b}h${-h*.08}Z`)};
+export const roundtree=(x,b,h)=>`${P(`M${x-h*.05} ${b}L${x-h*.03} ${b-h*.6}L${x+h*.03} ${b-h*.6}L${x+h*.05} ${b}Z`)}<circle cx="${x}" cy="${b-h*.68}" r="${h*.3}"/><circle cx="${x-h*.2}" cy="${b-h*.55}" r="${h*.2}"/><circle cx="${x+h*.22}" cy="${b-h*.58}" r="${h*.22}"/>`;
+export function forest(x0,x1,b,hmin,hmax,gap,kind){let s="";for(let x=x0;x<x1;x+=gap*rr(.6,1.3)){const h=rr(hmin,hmax);s+=kind==="pine"?conifer(x,b,h):roundtree(x,b,h)}return s}
+export const smoke=(x,y,n,col,dur=7,sx=14,r=5)=>Array.from({length:n},(_,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" class="rise" style="animation-delay:${(-i*dur/n).toFixed(2)}s;animation-duration:${dur}s;--sx:${sx}px"/>`).join("");
+export const lit=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="#ffe7b8"/>`;
 
-function drawWorld(){
+export function drawWorld(){
   seed(11);
   const far=[],mid=[],near=[],earth=[],fx=[],ghost=[],hits=[];
   /* ciel, lueur de l'Ouest, étoiles */
@@ -149,24 +153,24 @@ function drawWorld(){
 }
 
 /* ---------- caméra : zoom, déplacement, vol vers un lieu ---------- */
-const cam={x:WW/2,y:WH/2,w:WW};
-let camAnim=0,curSt=null,voyage=-1;
-const stage=$("#stage");
-const asp=()=>stage.clientWidth/Math.max(1,stage.clientHeight);
-function clampCam(c){
+export const cam={x:WW/2,y:WH/2,w:WW};
+export let camAnim=0,curSt=null,voyage=-1;
+export const stage=$("#stage");
+export const asp=()=>stage.clientWidth/Math.max(1,stage.clientHeight);
+export function clampCam(c){
   const a=asp(),maxW=Math.max(WW,WH*a)*1.04;c.w=Math.min(maxW,Math.max(150,c.w));const h=c.w/a;
   c.x=c.w>=WW?WW/2:Math.min(WW-c.w/2,Math.max(c.w/2,c.x));
   c.y=h>=WH?WH/2:Math.min(WH-h/2,Math.max(h/2-200,c.y));
   return c;
 }
-function applyCam(){
+export function applyCam(){
   if(!stage.clientWidth||!stage.clientHeight)return;
   clampCam(cam);const h=cam.w/asp();
   $("#world").setAttribute("viewBox",`${(cam.x-cam.w/2).toFixed(1)} ${(cam.y-h/2).toFixed(1)} ${cam.w.toFixed(1)} ${h.toFixed(1)}`);
   $("#hits").style.pointerEvents=cam.w>1300?"auto":"none";
   placeLabels();
 }
-function fly(t,ms=1300){
+export function fly(t,ms=1300){
   cancelAnimationFrame(camAnim);clampCam(t);
   if(reduced){Object.assign(cam,t);applyCam();return}
   const s={...cam},t0=performance.now();
@@ -179,28 +183,38 @@ function fly(t,ms=1300){
     applyCam();if(k<1)camAnim=requestAnimationFrame(step)};
   camAnim=requestAnimationFrame(step);
 }
-const boxCam=b=>{const a=asp(),bw=b[2]-b[0],bh=b[3]-b[1];return {x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,w:Math.max(bw,bh*a)*1.06}};
-function homeCam(){const a=asp();return a<.95?{x:1130,y:900,w:Math.max(380,640*a)}:{x:WW/2,y:WH/2,w:WW}}
-function placeLabels(){
+export const boxCam=b=>{const a=asp(),bw=b[2]-b[0],bh=b[3]-b[1];return {x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,w:Math.max(bw,bh*a)*1.06}};
+export function homeCam(){const a=asp();return a<.95?{x:1130,y:900,w:Math.max(380,640*a)}:{x:WW/2,y:WH/2,w:WW}}
+export function placeLabels(){
   const W=stage.clientWidth,H=stage.clientHeight,h=cam.w/asp(),x0=cam.x-cam.w/2,y0=cam.y-h/2;
-  $$(".lab").forEach(el=>{const s=STI[el.dataset.st],x=(s.l[0]-x0)/cam.w*W,y=(s.l[1]-y0)/h*H;
-    const vis=x>30&&x<W-30&&y>16&&y<H-16&&(cam.w>340||s.id===curSt);
-    el.style.display=vis?"":"none";if(vis){el.style.left=x+"px";el.style.top=y+"px"}el.classList.toggle("on",s.id===curSt)});
+  /* Étiquettes sans chevauchement : le lieu choisi d'abord, puis les autres décalés ou masqués s'ils se gênent. */
+  const placed=[],labs=$$(".lab").map(el=>{const s=STI[el.dataset.st];return {el,s,x:(s.l[0]-x0)/cam.w*W,y:(s.l[1]-y0)/h*H}});
+  labs.sort((a,b)=>(b.s.id===curSt)-(a.s.id===curSt));
+  for(const L of labs){
+    const {el,s,x}=L;let y=L.y;el.classList.toggle("on",s.id===curSt);
+    let vis=x>30&&x<W-30&&y>16&&y<H-16&&(cam.w>340||s.id===curSt);
+    el.style.display=vis?"":"none";if(!vis)continue;
+    const w=el.offsetWidth/2+4,hh=el.offsetHeight/2+3,hit=y=>placed.some(p=>Math.abs(p.x-x)<p.w+w&&Math.abs(p.y-y)<p.h+hh);
+    const tries=[0,-2*hh,2*hh,-4*hh,4*hh].map(d=>y+d).filter(t=>t>16&&t<H-16);
+    const ok=tries.find(t=>!hit(t));
+    if(ok===undefined){el.style.display="none";continue}
+    y=ok;placed.push({x,y,w,h:hh});el.style.left=x+"px";el.style.top=y+"px";
+  }
 }
-const STI=Object.fromEntries(ST.map(s=>[s.id,s]));
+export const STI=Object.fromEntries(ST.map(s=>[s.id,s]));
 
-function focusSt(id,fromVoyage){
+export function focusSt(id,fromVoyage){
   curSt=id;if(!fromVoyage)voyage=ROUTE.indexOf(id)>=0&&voyage>=0?ROUTE.indexOf(id):-1;
   fly(boxCam(STI[id].b));stPanel();
 }
-function stPanel(){
+export function stPanel(){
   const el=$("#stpanel");el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
   if(!curSt){
     el.innerHTML=`<div class="k">Le théâtre du monde</div><h3>D'Aman au Mordor</h3><p>Le monde est vu de côté, comme sur l'écran d'un théâtre d'ombres : l'Ouest à gauche, l'Est à droite, les terres lointaines du Nord en ombres pâles à l'arrière, et sous la terre les mines des Nains et la mer qui a englouti Númenor.</p><div class="btnrow"><button class="chip" id="vstart" type="button" aria-pressed="true">Suivre le voyage de l'Anneau</button></div><div class="k" style="margin-top:14px">Ou choisissez un lieu</div><div class="btnrow">${ST.map(s=>`<button class="chip" data-go="${s.id}" type="button">${esc(s.n)}</button>`).join("")}</div>`;
     return}
   const s=STI[curSt];
   const nav=voyage>=0?`<div class="k" style="margin-top:6px">Voyage de l'Anneau · étape ${voyage+1} sur ${ROUTE.length}</div><div class="btnrow">${voyage>0?`<button class="chip" data-vo="-1" type="button">← Étape précédente</button>`:""}${voyage<ROUTE.length-1?`<button class="chip" data-vo="1" type="button" aria-pressed="true">Étape suivante →</button>`:""}</div>`:"";
-  el.innerHTML=`<div class="k">${esc(s.s)}</div><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="k">Ce qui s'y est passé</div><ul class="ev">${s.ev.map(e=>`<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join("")}</ul><div class="k">Qui y vit</div><p>${esc(s.pe)}</p><div class="k">Personnages liés</div><div class="btnrow">${s.pp.map(n=>`<button class="chip" data-pp="${esc(n)}" type="button">${esc(n)}</button>`).join("")}</div>${nav}<div class="btnrow"><button class="linkp" id="vback" type="button">Revenir à la vue d'ensemble</button></div>`;
+  el.innerHTML=`<div class="k">${esc(s.s)}</div><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="k">Ce qui s'y est passé</div><ul class="ev">${s.ev.map(e=>`<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join("")}</ul><div class="k">Qui y vit</div><p>${esc(s.pe)}</p><div class="k">Personnages liés</div><div class="btnrow">${s.pp.map(n=>`<button class="chip" data-pp="${esc(n)}" type="button">${esc(n)}</button>`).join("")}</div>${(()=>{const L=scenesAt(curSt);return L.length?`<div class="k">Au cinéma</div>${sceneThumbs(L,6)}`:""})()}${nav}<div class="btnrow"><button class="linkp" id="vback" type="button">Revenir à la vue d'ensemble</button></div>`;
 }
 $("#stpanel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="vstart"){voyage=0;focusSt(ROUTE[0],true)}
@@ -210,12 +224,12 @@ $("#stpanel").addEventListener("click",e=>{const b=e.target.closest("button");if
   else if(b.id==="vback"){curSt=null;voyage=-1;fly(homeCam());stPanel()}});
 
 /* ---------- gestes : glisser, molette, pincement ---------- */
-const ptrs=new Map();let pinch0=null,moved=0;
+export const ptrs=new Map();export let pinch0=null,moved=0;
 stage.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;stage.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cancelAnimationFrame(camAnim);stage.classList.add("drag");if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a[0]-b[0],a[1]-b[1]),w:cam.w}}});
 stage.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
   if(ptrs.size===2&&pinch0){const [a,b]=[...ptrs.values()];cam.w=pinch0.w*pinch0.d/Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))}
   else{const k=cam.w/stage.clientWidth;cam.x-=dx*k;cam.y-=dy*k}applyCam()});
-const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=null;if(!ptrs.size)stage.classList.remove("drag")};
+export const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=null;if(!ptrs.size)stage.classList.remove("drag")};
 stage.addEventListener("pointerup",e=>{endP(e);if(moved<6){const h=e.target.closest(".hit");if(h)focusSt(h.dataset.st)}});
 stage.addEventListener("pointercancel",endP);
 stage.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(camAnim);const r=stage.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,h=cam.w/asp();
@@ -224,9 +238,9 @@ $("#zin").addEventListener("click",()=>fly({...cam,w:cam.w/1.8},600));
 $("#zout").addEventListener("click",()=>fly({...cam,w:cam.w*1.8},600));
 $("#zall").addEventListener("click",()=>{curSt=null;voyage=-1;fly(homeCam());stPanel()});
 $("#labels").addEventListener("click",e=>{const b=e.target.closest(".lab");if(b)focusSt(b.dataset.st)});
-const ro=new ResizeObserver(()=>applyCam());
+export const ro=new ResizeObserver(()=>applyCam());
 
-function initMonde(){
+export function initMonde(){
   drawWorld();
   $("#labels").innerHTML=ST.map(s=>`<button class="lab" data-st="${s.id}" type="button">${esc(s.n.split(/[,:]/)[0])}</button>`).join("");
   Object.assign(cam,homeCam());ro.observe(stage);applyCam();stPanel();

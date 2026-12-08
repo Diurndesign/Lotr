@@ -1,6 +1,6 @@
 /* Données : objets. Ajoutez des entrées en suivant le format indiqué en commentaire. */
 /* [nom, notice] */
-const OB=[
+export const OB=[
 ["Les Silmarils","Trois joyaux de Fëanor contenant la lumière des Deux Arbres. À la fin, l'un brille au ciel avec Eärendil, un autre gît dans la mer, le dernier dans un gouffre de feu."],
 ["L'Anneau Unique","Forgé par Sauron vers S.A. 1600 dans l'Orodruin pour dominer les autres anneaux. Il rend invisible, prolonge la vie sans l'enrichir et cherche à revenir à son maître. Une inscription en Noir Parler apparaît quand on le chauffe."],
 ["Narya, l'Anneau de Feu","Rubis rouge. Donné par Círdan à Gandalf pour réchauffer les cœurs contre le désespoir."],
@@ -28,7 +28,7 @@ const OB=[
 
 
 /* Vitrine animée : [clé d'emblème, nom, sous-titre, récit, mains successives] */
-const OBJ=[
+export const OBJ=[
 ["unique","L'Anneau Unique","Forgé par Sauron, S.A. 1600","Un simple anneau d'or. Chauffé, il laisse paraître une inscription de feu en Noir Parler. Il rend invisible, prolonge la vie sans l'enrichir, et cherche toujours à revenir à son maître. Seul le feu de l'Orodruin peut le défaire.",["Sauron","Isildur","le fond de l'Anduin","Déagol","Gollum","Bilbo","Frodon","Sam, quelques jours","Frodon","Gollum","le feu de la Montagne"]],
 ["silmarils","Les Silmarils","Forgés par Fëanor","Trois joyaux qui gardent la lumière mêlée des Deux Arbres. Consacrés par Varda, ils brûlent toute main impure. La guerre pour les reprendre remplit tout le Premier Âge.",["Fëanor","Morgoth, sur sa couronne","Beren et Lúthien","Thingol, dans le Nauglamír","Dior","Elwing","Eärendil, dans le ciel"]],
 ["trois","Les Trois Anneaux","Narya, Nenya, Vilya","Forgés par Celebrimbor seul, sans l'aide de Sauron, pour préserver et guérir. Ils perdent leur pouvoir quand l'Unique est détruit.",["Celebrimbor","Gil-galad, Galadriel, Círdan","Elrond (Vilya), Galadriel (Nenya), Gandalf (Narya)","l'Ouest, en T.A. 3021"]],
