@@ -2,13 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import SceneCard from "../../components/SceneCard.astro";
 import Credit from "../../components/Credit.astro";
-import {CHARS,BYNAME,imgSrc,initials,PLACES} from "../../lib/site.js";
+import {CHARS,BYNAME,imgSrc,initials,PLACES,PLACE,WORKS,land} from "../../lib/site.js";
 import {I} from "../../lib/icons.js";
 export function getStaticPaths(){return CHARS.map((c,i)=>({params:{slug:c.slug},props:{i}}))}
 const {i}=Astro.props;const c=CHARS[i];const p=c.pic;
 const prev=CHARS[(i-1+CHARS.length)%CHARS.length],next=CHARS[(i+1)%CHARS.length];
 const kin=CHARS.filter(x=>x.people===c.people&&x.name!==c.name&&!c.rels.some(r=>r.name===x.name)).slice(0,6);
-const places=PLACES.filter(pl=>pl.pp?.includes(c.name));
+const places=[...(c.place&&PLACE[c.place]?[PLACE[c.place]]:[]),...PLACES.filter(pl=>pl.pp?.includes(c.name)&&pl.id!==c.place)];
+const works=[...c.works].filter(k=>WORKS[k]);
 const big=p?imgSrc(p,800):null;
 const vt=`view-transition-name:p-${c.slug}`;
 ---
@@ -16,11 +17,11 @@ const vt=`view-transition-name:p-${c.slug}`;
   <article class="fiche">
     {big&&<div class="ambient" aria-hidden="true"><img src={p.yt?big:imgSrc(p,400)} alt=""></div>}
     <div class="wrap fgrid">
-      <figure class={`fpic${p?.yt?" film":""}`}>
+      <figure class={`fpic${p?.yt?" film":""}${p?"":" nopic"}`}>
         {p?<img src={big} srcset={p.yt?undefined:`${imgSrc(p,400)} 400w, ${big} 800w`} sizes="(max-width:900px) 92vw, 480px" alt={`${c.name}`} style={`${vt};object-position:${p.pos||"50% 22%"}`} fetchpriority="high">
-          :<span class="ini" style="position:absolute">{initials(c.name)}</span>}
+          :<><img class="bgl" src={land(c.land,768)} alt="" style={vt}><span class="mono">{initials(c.name)}</span></>}
         {p?.yt&&<span class="tag">Image du film</span>}
-        <figcaption><Credit p={p}/></figcaption>
+        {p?<figcaption><Credit p={p}/></figcaption>:<figcaption><span class="soon">Portrait peint à venir</span></figcaption>}
       </figure>
       <div class="fbody">
         <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/personnages/">Personnages</a><span>/</span><a href={`/personnages/?peuple=${c.people}`}>{c.peopleLabel}</a></nav>
@@ -28,7 +29,13 @@ const vt=`view-transition-name:p-${c.slug}`;
         <h1 class="d2">{c.name}</h1>
         {c.aka&&<p class="aka">{c.aka}</p>}
         <p class="bio">{c.bio}</p>
+        {works.length>0&&<div class="books" aria-label="Apparaît dans">{works.map(k=><a class="book" href={`/personnages/?livre=${k}`}>{WORKS[k]}</a>)}</div>}
         {places.length>0&&<div class="where"><Fragment set:html={I.pin}/>On le croise à {places.map((pl,k)=><>{k>0&&(k===places.length-1?" et ":", ")}<a class="link" href={`/lieux/${pl.slug}/`}>{pl.n.split(",")[0]}</a></>)}</div>}
+
+        {c.lore.length>0&&<section class="blk lore">
+          <h2 class="d4">Son histoire</h2>
+          {c.lore.map(t=><p>{t}</p>)}
+        </section>}
 
         {c.rels.length>0&&<section class="blk">
           <h2 class="d4">Ses liens <span class="n">{c.rels.length}</span></h2>
@@ -72,6 +79,14 @@ const vt=`view-transition-name:p-${c.slug}`;
 .fpic{position:sticky;top:100px;margin:0;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--ink-3);box-shadow:var(--shadow)}
 .fpic img{width:100%;height:100%;object-fit:cover}
 .fpic.film img{height:134%}
+.fpic.nopic img.bgl{filter:saturate(.75) brightness(.55);transform:scale(1.04)}
+.fpic.nopic :global(.mono){top:44%;width:clamp(120px,38%,170px);font-size:clamp(2.6rem,5vw,3.6rem)}
+.soon{font:500 12px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.books{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.book{font:500 13px var(--ui);padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--text-2);transition:border-color .25s,color .25s}
+.book:hover{border-color:var(--gold);color:var(--gold-2)}
+.lore p{font-size:clamp(1.05rem,1.35vw,1.15rem);line-height:1.8;color:var(--text-2);max-width:62ch;margin:0 0 1.1em}
+.lore p:first-of-type::first-letter{float:left;font:500 3.6em/.82 var(--display);color:var(--gold-2);margin:.06em .12em 0 0}
 .fpic .tag{position:absolute;left:16px;top:16px}
 .fpic figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 14px;background:linear-gradient(transparent,rgb(11 9 8 / .85))}
 .fpic figcaption :global(.credit){margin:0;color:var(--text-2)}

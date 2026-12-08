@@ -38,11 +38,29 @@ export const sceneThumb=(s,q="mqdefault")=>yt(s.v,q);
 PLACES.forEach(p=>{p.scenes=SCENES.filter(x=>x.st===p.id)});
 
 /* ---------- Personnages ---------- */
+/* Fiches : personnages.js (les 66 premières) + les lots de src/data/pp/ (lot-*.js), et le récit complet (lore-existants.js).
+   Format d'un lot : PP = [nom, peuple, surnoms, résumé, récit, œuvres (S/H/L), lieu] ; RELS = [A, B, rôle de B pour A, rôle de A pour B]. */
+const LOTS=Object.values(import.meta.glob("../data/pp/lot-*.js",{eager:true}));
+const LOREX=Object.values(import.meta.glob("../data/pp/lore-existants.js",{eager:true}))[0]?.LORE||{};
+const ROWS=[
+  ...PP.map(([name,people,aka,bio])=>{const [lore="",works="",place=""]=LOREX[name]||[];return [name,people,aka,bio,lore,works,place]}),
+  ...LOTS.flatMap(m=>m.PP||[]),
+].filter((r,i,a)=>a.findIndex(x=>x[0]===r[0])===i);
+const NAMES=new Set(ROWS.map(r=>r[0]));
 export const PEOPLE=Object.entries(PPK).map(([k,label])=>({k,label}));
-const rel={};
-RELS.forEach(([a,b,ba,ab])=>{(rel[a]??=[]).push({name:b,role:ba});(rel[b]??=[]).push({name:a,role:ab})});
-export const CHARS=PP.map(([name,people,aka,bio])=>({
-  name,slug:slug(name),people,peopleLabel:PPK[people],aka:aka||"",bio,pic:portraitOf(name),alts:altsOf(name),
+const rel={},seen=new Set();
+[...RELS,...LOTS.flatMap(m=>m.RELS||[])].forEach(([a,b,ba,ab])=>{
+  if(!NAMES.has(a)||!NAMES.has(b)||a===b)return;
+  const key=[a,b].sort().join("|");if(seen.has(key))return;seen.add(key);
+  (rel[a]??=[]).push({name:b,role:ba});(rel[b]??=[]).push({name:a,role:ab})});
+export const WORKS={S:"Le Silmarillion",H:"Le Hobbit",L:"Le Seigneur des Anneaux"};
+/* Image d'ambiance d'une fiche sans portrait : le paysage de son lieu, sinon celui de son âge */
+const fallbackLand=(place,works)=>PLACE[place]?.img||(works.includes("S")&&!works.includes("L")?"premier-age":works.includes("H")&&!works.includes("L")?"nord":"hero");
+export const CHARS=ROWS.map(([name,people,aka,bio,lore,works,place])=>({
+  name,slug:slug(name),people,peopleLabel:PPK[people],aka:aka||"",bio,
+  lore:(lore||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),
+  works:works||"",place:place||"",land:fallbackLand(place,works||""),
+  pic:portraitOf(name),alts:altsOf(name),
   rels:(rel[name]||[]),
   scenes:SCENES.filter(s=>s.pp?.includes(name)),
 }));

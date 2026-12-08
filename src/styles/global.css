@@ -249,3 +249,9 @@ p{margin:0 0 1em}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* Carte sans portrait : paysage du lieu + monogramme doré */
+.pcard.nopic .im img.bgl{filter:saturate(.75) brightness(.55) blur(1px);transform:scale(1.06)}
+.pcard.nopic:hover .im img.bgl{transform:scale(1.1)}
+.pcard .mono,.fpic .mono{position:absolute;left:50%;top:40%;translate:-50% -50%;z-index:1;display:grid;place-items:center;width:clamp(86px,46%,120px);aspect-ratio:1;border-radius:50%;
+  font:500 clamp(2.1rem,3.6vw,2.9rem)/1 var(--display);color:var(--gold-2);background:rgb(11 9 8 / .45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgb(214 173 98 / .55);box-shadow:0 0 0 6px rgb(214 173 98 / .08),0 20px 50px -10px rgb(0 0 0 / .6)}
