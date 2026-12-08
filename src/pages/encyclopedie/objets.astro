@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {OBJ,OB} from "../../data/objets.js";
+import {nrm} from "../../lib/site.js";
+const others=OB.filter(o=>!OBJ.some(x=>nrm(x[1])===nrm(o[0])));
+---
+<Base title="Les objets" description="L'Anneau Unique, les Silmarils, Dard, Narsil… les objets légendaires de Tolkien et les mains qui les ont portés.">
+  <PageHero title={`Les objets <span class="it gold">légendaires</span>`} eyebrow="Encyclopédie" img="/img/objets/unique-800.webp" lead="Anneaux, joyaux, épées : chacun a une histoire, et passe de main en main." crumbs={[{label:"Encyclopédie",href:"/encyclopedie/"},{label:"Les objets"}]}/>
+  <section class="wrap sec objs">
+    {OBJ.map(([k,name,sub,story,hands],i)=><article class="obj rv" id={k}>
+      <div class="pic"><img src={`/img/objets/${k}-800.webp`} srcset={`/img/objets/${k}-400.webp 400w, /img/objets/${k}-800.webp 800w`} sizes="(max-width:800px) 92vw, 420px" alt={name} loading={i<2?"eager":"lazy"}></div>
+      <div class="tx">
+        <p class="eyebrow">{sub}</p>
+        <h2 class="d2">{name}</h2>
+        <p class="st">{story}</p>
+        {hands?.length>0&&<div class="hands"><h3>De main en main</h3><ol>{hands.map(h=><li>{h}</li>)}</ol></div>}
+      </div>
+    </article>)}
+  </section>
+  {others.length>0&&<section class="wrap sec-s" id="autres" style="padding-bottom:100px">
+    <div class="sec-head"><div><p class="eyebrow">Et encore</p><h2 class="d2">Autres objets</h2></div></div>
+    <div class="grid gauto oth" style="--min:280px">{others.map(([n,t])=><article><h3 class="d4">{n}</h3><p>{t}</p></article>)}</div>
+  </section>}
+</Base>
+<style>
+.objs{display:grid;gap:clamp(48px,8vw,110px)}
+.obj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;scroll-margin-top:100px}
+.obj:nth-child(even) .pic{order:2}
+.pic{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--ink-3);box-shadow:0 0 0 1px var(--line),0 40px 120px -30px rgb(214 173 98 / .25)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.st{font-size:clamp(1.1rem,1.5vw,1.28rem);line-height:1.7;color:var(--text-2);margin:16px 0 24px;max-width:52ch}
+.hands h3{font:600 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.hands ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:h}
+.hands li{counter-increment:h;font:400 14px var(--ui);padding:7px 14px 7px 8px;border-radius:999px;background:var(--ink-3);display:flex;gap:8px;align-items:center}
+.hands li::before{content:counter(h);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:600;font-size:12px}
+.oth article{padding:24px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line)}
+.oth p{color:var(--text-2);margin:8px 0 0;line-height:1.6}
+@media(max-width:800px){.obj{grid-template-columns:1fr}.obj:nth-child(even) .pic{order:0}.pic{max-width:340px;margin:auto}}
+</style>

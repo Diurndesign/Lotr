@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {AGE_EV,land,charHref,CHARS} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+/* Met en lien les noms de personnages cités dans un texte */
+const names=CHARS.map(c=>c.name).filter(n=>n.length>3).sort((a,b)=>b.length-a.length);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const linkify=t=>{let h=esc(t);const used=new Set();for(const n of names){if(used.size>3)break;const i=h.indexOf(n);if(i<0||used.has(n))continue;const before=h.slice(0,i);if(/<a [^>]*>[^<]*$/.test(before))continue;h=before+`<a class="nl" href="${charHref(n)}">${n}</a>`+h.slice(i+n.length);used.add(n)}return h};
+---
+<Base title="L'histoire" description="L'histoire de la Terre du Milieu, de la Musique des Ainur au Quatrième Âge, âge par âge.">
+  <PageHero title={`Sept mille ans <span class="it gold">d'histoire</span>`} eyebrow="Chronologie" img="aman" lead="De la Musique des Ainur au départ des Porteurs de l'Anneau : les grands moments du monde, âge par âge, avec ceux qui les ont vécus." crumbs={[{label:"Histoire"}]}/>
+
+  <nav class="agenav" aria-label="Les âges">
+    <div class="wrap chips">
+      {AGE_EV.map(a=><a class="chip" href={`#${a.k}`}>{a.name}</a>)}
+      <a class="chip" href="/histoire/lignees/">Les lignées <Fragment set:html={I.arrow}/></a>
+    </div>
+  </nav>
+
+  {AGE_EV.map((a,ai)=><section class="age" id={a.k}>
+    <header class="age-h">
+      <img src={land(a.img,1536)} srcset={`${land(a.img,768)} 768w, ${land(a.img,1536)} 1536w`} sizes="100vw" alt="" loading={ai===0?"eager":"lazy"} decoding="async">
+      <div class="wrap">
+        <p class="eyebrow">{ai===0?"Avant les âges":`Âge ${["","I","II","III","IV"][ai]}`}</p>
+        <h2 class="d1">{a.name}</h2>
+        <p class="lead">{a.span} · {a.events.length} événements</p>
+      </div>
+    </header>
+    <ol class="wrap evs">
+      {a.events.map(e=><li class="ev rv">
+        <span class="date">{e[1]}</span>
+        <div class="body"><h3>{e[2]}</h3><p set:html={linkify(e[3])}/></div>
+      </li>)}
+    </ol>
+  </section>)}
+
+  <section class="wrap sec">
+    <a class="card cta rv" href="/histoire/lignees/">
+      <img src="/img/portraits/elros-800.webp" alt="" loading="lazy">
+      <div><p class="eyebrow">Pour aller plus loin</p><h2 class="d2">Les lignées</h2><p class="lead">Qui descend de qui : les maisons de Finwë, d'Elros, de Durin, d'Eorl et des Hobbits.</p><span class="btn pri">Voir les arbres <Fragment set:html={I.arrow}/></span></div>
+    </a>
+  </section>
+</Base>
+<style>
+.agenav{position:sticky;top:84px;z-index:20;height:0;pointer-events:none}
+.agenav .wrap{padding-top:14px}
+.agenav .chip{background:rgb(20 17 14 / .72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.agenav .chips{pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.agenav .chip{flex:none}
+.age{scroll-margin-top:60px}
+.age-h{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:120px 0 56px;isolation:isolate;overflow:hidden}
+.age-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.age-h::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink) 0%,rgb(11 9 8 / .2) 30%,rgb(11 9 8 / .55) 70%,var(--ink) 100%)}
+.age-h h2{margin:6px 0 10px}
+.evs{list-style:none;padding-top:24px;padding-bottom:72px;position:relative}
+.ev{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:28px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.date{font:600 13px/1.4 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);padding-top:8px}
+.ev h3{font:500 clamp(1.5rem,2.4vw,2rem)/1.15 var(--display);margin:0 0 10px}
+.ev p{margin:0;color:var(--text-2);font-size:1.1rem;line-height:1.7;max-width:62ch}
+.ev :global(.nl){color:var(--text);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.ev :global(.nl:hover){color:var(--gold-2)}
+.cta{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;gap:clamp(24px,5vw,72px);padding:0;background:var(--ink-2)}
+.cta img{width:100%;aspect-ratio:4/5;object-fit:cover;max-height:460px}
+.cta>div{padding:32px clamp(20px,4vw,48px) 32px 0}
+.cta .btn{margin-top:22px}
+@media(max-width:760px){.ev{grid-template-columns:1fr;gap:6px}.date{padding:0}.cta{grid-template-columns:1fr}.cta>div{padding:0 22px 28px}.cta img{aspect-ratio:16/10}}
+</style>

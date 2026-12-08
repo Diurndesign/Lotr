@@ -1,0 +1,134 @@
+---
+import Base from "../../layouts/Base.astro";
+import {FILMS,SCENES,yt,nrm} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+const hero=SCENES.find(s=>s.id==="balrog")||SCENES[0];
+const count=f=>SCENES.filter(s=>s.f===f).length;
+const ideas=["précieux","roi","passer","Mordor","anneau","porter","soleil","hobbit"];
+---
+<Base title="Les films" description="Tous les films et la série de la Terre du Milieu, et leurs scènes : tapez un mot, l'extrait apparaît." image={yt(hero.v,"maxresdefault")}>
+  <section class="fhero">
+    <div class="bg"><img src="/img/lieux/moria-1536.webp" srcset="/img/lieux/moria-768.webp 768w, /img/lieux/moria-1536.webp 1536w" sizes="100vw" alt="" fetchpriority="high"></div>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span style="opacity:1">Films</span></nav>
+      <p class="eyebrow">Cinémathèque</p>
+      <h1 class="d1">Tapez un mot,<br><span class="it gold">la scène apparaît</span></h1>
+      <p class="lead">{FILMS.length-1} films, une série, {SCENES.length} extraits officiels. Une réplique, un nom, un lieu : on vous montre le moment.</p>
+      <label class="field big"><Fragment set:html={I.search}/><span class="sr">Chercher une réplique ou une scène</span><input id="fq" type="search" placeholder="« Vous ne passerez pas »…" autocomplete="off" enterkeyhint="search"></label>
+      <div class="ideas">Essayez : {ideas.map(w=><button type="button" class="chip" data-w={w}>{w}</button>)}</div>
+    </div>
+  </section>
+
+  <section class="wrap" id="hit-wrap" hidden>
+    <a class="hit" id="hit" href="#" data-play="" data-title="" data-meta="">
+      <span class="im"><img id="hit-img" alt=""><span class="play" aria-hidden="true"><Fragment set:html={I.play}/></span></span>
+      <span class="tx"><span class="eyebrow" id="hit-meta"></span><span class="d3" id="hit-title"></span><span class="hq" id="hit-q"></span><span class="hvo" id="hit-vo"></span><span class="ht" id="hit-t"></span><span class="btn pri">Voir l'extrait <Fragment set:html={I.play}/></span></span>
+    </a>
+  </section>
+
+  <section class="wrap sec-s" id="scenes">
+    <div class="sec-head"><div><p class="eyebrow">Dans l'ordre du récit</p><h2 class="d2" id="scount">{SCENES.length} scènes</h2></div></div>
+    <div class="chips fchips" role="group" aria-label="Filtrer par film">
+      <button class="chip" type="button" data-f="" aria-pressed="true">Tous</button>
+      {FILMS.filter(f=>count(f.id)).map(f=><button class="chip" type="button" data-f={f.id} aria-pressed="false">{f.n.replace("Le Hobbit : ","")} <span class="n">{count(f.id)}</span></button>)}
+    </div>
+    <div class="grid g3 sgrid" id="sgrid">
+      {SCENES.map(s=><a class="card scard" href={`https://www.youtube.com/watch?v=${s.v}`} data-play={s.v} data-title={s.n} data-meta={`${s.film.n} (${s.film.y})`} data-f={s.f} data-id={s.id}
+        data-s={nrm([s.n,s.q,s.fr,s.t,(s.pp||[]).join(" "),s.place?.n,s.film.n].filter(Boolean).join(" "))}>
+        <div class="im"><img src={yt(s.v,"mqdefault")} srcset={`${yt(s.v,"mqdefault")} 320w, ${yt(s.v,"maxresdefault")} 1280w`} sizes="(max-width:620px) 92vw, 380px" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><Fragment set:html={I.play}/></span></div>
+        <div class="tx"><h3>{s.n}</h3>{s.q&&<p class="q" data-q={s.fr||s.q} data-vo={s.q}>« {s.fr||s.q} »</p>}<p class="meta">{s.film.n} · {s.place?s.place.n.split(",")[0]:""}{s.d?` · ${s.d}`:""}</p><p class="t" hidden>{s.t}</p></div>
+      </a>)}
+    </div>
+    <p class="none" id="snone" hidden>Aucune scène ne contient ce mot. Essayez « anneau », « roi » ou un nom de personnage.</p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head"><div><p class="eyebrow">Les œuvres</p><h2 class="d2">{FILMS.filter(f=>f.kind!=="Série").length} films, une série</h2></div></div>
+    <div class="films">
+      {FILMS.map(f=><article class="film rv">
+        <a class="im" href={`https://www.youtube.com/watch?v=${f.tr}`} data-play={f.tr} data-title={`${f.n} : bande-annonce`} data-meta={`${f.by} · ${f.y}`}><img src={yt(f.tr,"mqdefault")} srcset={`${yt(f.tr,"mqdefault")} 320w, ${yt(f.tr,"maxresdefault")} 1280w`} sizes="(max-width:760px) 92vw, 440px" alt="" loading="lazy"><span class="play" aria-hidden="true"><Fragment set:html={I.play}/></span><span class="tag">Bande-annonce</span></a>
+        <div class="tx">
+          <p class="eyebrow">{f.kind||"Film"} · {f.y}{f.min?` · ${Math.floor(f.min/60)} h ${String(f.min%60).padStart(2,"0")}`:""}{f.aw?` · ${f.aw}`:""}</p>
+          <h3 class="d4">{f.n}</h3>
+          <p class="vo">{f.vo} · {f.by}</p>
+          <p>{f.s}</p>
+          {count(f.id)>0&&<button class="link" type="button" data-goto={f.id}>{count(f.id)} scènes à revoir <Fragment set:html={I.arrow}/></button>}
+        </div>
+      </article>)}
+    </div>
+  </section>
+</Base>
+<style>
+.fhero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:140px 0 64px;isolation:isolate;overflow:hidden}
+.fhero .bg{position:absolute;inset:0;z-index:-1}
+.fhero .bg img{width:100%;height:100%;object-fit:cover;animation:kb 30s ease-out both}
+.fhero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(11 9 8 / .92),rgb(11 9 8 / .55) 60%,rgb(11 9 8 / .3)),linear-gradient(transparent 50%,var(--ink))}
+.fhero h1{margin:8px 0 18px}
+.big{height:64px;max-width:640px;margin-top:30px;font-size:18px;background:rgb(20 17 14 / .75);backdrop-filter:blur(12px)}
+.big input{font-size:18px}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font:400 14px var(--ui);color:var(--muted)}
+.ideas .chip{height:34px;padding:0 14px}
+.hit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:48px;padding:16px;border-radius:26px;background:var(--ink-2);border:1px solid var(--line-2);animation:hitin .6s var(--ease)}
+@keyframes hitin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.hit .im{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--ink-3)}
+.hit .im img{width:100%;height:134%;object-fit:cover;object-position:50% 50%}
+.hit .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgb(11 9 8 / .55);backdrop-filter:blur(8px);border:1px solid rgb(255 255 255 / .25);transition:transform .4s var(--ease),background .3s}
+.hit .play svg{width:30px;height:30px;margin-left:4px}
+.hit:hover .play{transform:scale(1.08);background:var(--gold);color:var(--ink)}
+.hit .tx{display:flex;flex-direction:column;gap:10px;padding-right:12px}
+.hq{font:italic 500 clamp(1.4rem,2.4vw,2rem)/1.25 var(--display);color:var(--text)}
+.hvo{font:400 14px var(--ui);color:var(--muted)}
+.ht{color:var(--text-2);line-height:1.6}
+.hit .btn{align-self:flex-start;margin-top:8px}
+:global(.hit mark),:global(.sgrid mark){background:rgb(214 173 98 / .28);color:var(--gold-2);border-radius:3px;padding:0 2px}
+.fchips{margin-bottom:24px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.fchips .chip{flex:none}
+.none{padding:48px 0;text-align:center;color:var(--muted);font:400 16px var(--ui)}
+.films{display:grid;gap:20px}
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center;padding:14px;border-radius:22px;background:var(--ink-2);border:1px solid var(--line)}
+.film .im{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--ink-3)}
+.film .im img{width:100%;height:134%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.film .im:hover img{transform:scale(1.05)}
+.film .im .tag{position:absolute;left:12px;top:12px}
+.film .im .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgb(11 9 8 / .55);backdrop-filter:blur(8px);border:1px solid rgb(255 255 255 / .25)}
+.film .im .play svg{margin-left:3px}
+.film .tx{padding-right:16px}
+.film h3{margin:6px 0 4px}
+.film .vo{font:italic 400 14px var(--serif);color:var(--muted);margin:0 0 12px}
+.film .tx>p:not(.eyebrow):not(.vo){color:var(--text-2);line-height:1.6;margin:0 0 14px}
+.film button.link{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+@media(max-width:760px){.hit,.film{grid-template-columns:1fr}.hit .tx,.film .tx{padding:0 8px 10px}.fhero{min-height:80vh}}
+</style>
+<script>
+const nrm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const q=document.getElementById("fq"),grid=document.getElementById("sgrid"),cards=[...grid.children],none=document.getElementById("snone"),cnt=document.getElementById("scount");
+const wrap=document.getElementById("hit-wrap"),hit=document.getElementById("hit");
+const $=id=>document.getElementById(id);
+let film="";
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const mark=(txt,words)=>{if(!words.length)return esc(txt);const n=nrm(txt);let out="",i=0;const hits=[];words.forEach(w=>{let k=n.indexOf(w);while(k>=0){hits.push([k,k+w.length]);k=n.indexOf(w,k+w.length)}});hits.sort((a,b)=>a[0]-b[0]);hits.forEach(([a,b])=>{if(a<i)return;out+=esc(txt.slice(i,a))+"<mark>"+esc(txt.slice(a,b))+"</mark>";i=b});return out+esc(txt.slice(i))};
+function run(){
+  const words=nrm(q.value.trim()).split(/\s+/).filter(w=>w.length>1);
+  let shown=[];
+  cards.forEach(c=>{const ok=(!film||c.dataset.f===film)&&words.every(w=>c.dataset.s.includes(w));c.hidden=!ok;if(ok)shown.push(c);
+    const qe=c.querySelector(".q");if(qe)qe.innerHTML="« "+mark(qe.dataset.q,words)+" »"});
+  none.hidden=shown.length>0;cnt.textContent=`${shown.length} scène${shown.length>1?"s":""}`;
+  /* La meilleure réponse : d'abord une scène dont la réplique contient le mot */
+  if(words.length&&shown.length){
+    const best=shown.find(c=>{const qe=c.querySelector(".q");return qe&&words.every(w=>nrm(qe.dataset.q+" "+qe.dataset.vo).includes(w))})||shown[0];
+    const qe=best.querySelector(".q");
+    hit.dataset.play=best.dataset.play;hit.dataset.title=best.dataset.title;hit.dataset.meta=best.dataset.meta;hit.href=best.href;
+    $("hit-img").src=best.querySelector("img").src.replace("mqdefault","maxresdefault");
+    $("hit-meta").textContent=best.dataset.meta;$("hit-title").textContent=best.querySelector("h3").textContent;
+    $("hit-q").innerHTML=qe?"« "+mark(qe.dataset.q,words)+" »":"";$("hit-vo").textContent=qe&&qe.dataset.vo!==qe.dataset.q?qe.dataset.vo:"";
+    $("hit-t").textContent=best.querySelector(".t").textContent;
+    if(wrap.hidden){wrap.hidden=false}else{hit.style.animation="none";hit.offsetWidth;hit.style.animation=""}
+  }else wrap.hidden=true;
+}
+let tm;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(run,120)});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!wrap.hidden){e.preventDefault();hit.click()}});
+document.querySelectorAll("[data-w]").forEach(b=>b.addEventListener("click",()=>{q.value=b.dataset.w;run();wrap.scrollIntoView({behavior:"smooth",block:"center"})}));
+document.querySelectorAll(".fchips .chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".fchips .chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));film=b.dataset.f;const go=()=>run();document.startViewTransition?document.startViewTransition(go):go()}));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>{document.querySelector(`.fchips [data-f="${b.dataset.goto}"]`)?.click();document.getElementById("scenes").scrollIntoView({behavior:"smooth"})}));
+const u=new URLSearchParams(location.search).get("q");if(u){q.value=u;run()}
+</script>

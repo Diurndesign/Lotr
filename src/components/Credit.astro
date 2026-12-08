@@ -1,0 +1,10 @@
+---
+import {credit} from "../lib/site.js";
+const {p}=Astro.props;const c=credit(p);
+---
+{c&&<p class="credit meta">
+  {c.kind==="film"&&<>Image : <a class="u" href={c.href} target="_blank" rel="noopener">{c.text}</a>, {c.by}</>}
+  {c.kind==="ai"&&<>{c.text} : {c.by}.</>}
+  {c.kind==="libre"&&<>Illustration : <a class="u" href={c.href} target="_blank" rel="noopener">{c.text}</a>, {c.by}, <a class="u" href={c.licHref} target="_blank" rel="noopener">{c.lic}</a></>}
+</p>}
+<style>.credit{font-size:12.5px;color:var(--faint)}.u{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}.u:hover{color:var(--text)}</style>

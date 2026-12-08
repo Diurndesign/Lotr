@@ -1,0 +1,68 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CharCard from "../../components/CharCard.astro";
+import SceneCard from "../../components/SceneCard.astro";
+import {PLACES,PLACE,ROUTE,BYNAME,land} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+export function getStaticPaths(){return PLACES.map(p=>({params:{slug:p.slug},props:{id:p.id}}))}
+const p=PLACE[Astro.props.id];
+const ri=ROUTE.indexOf(p.id);
+const order=ri>=0?ROUTE:PLACES.map(x=>x.id);const oi=order.indexOf(p.id);
+const prev=PLACE[order[(oi-1+order.length)%order.length]],next=PLACE[order[(oi+1)%order.length]];
+const chars=(p.pp||[]).map(n=>BYNAME[n]).filter(Boolean);
+---
+<Base title={p.n} description={p.t.slice(0,180)} image={land(p.img,1536)}>
+  <PageHero title={p.n.replace(/,(.*)$/,`<span class="sub">,$1</span>`)} eyebrow={ri>=0?`Étape ${ri+1} du voyage de l'Anneau`:"Atlas"} img={p.img} lead={p.s} crumbs={[{label:"Lieux",href:"/lieux/"},{label:p.n.split(",")[0]}]}/>
+
+  <section class="wrap sec lgrid">
+    <div class="ltext">
+      <p class="drop">{p.t}</p>
+      {p.pe&&<p class="who"><Fragment set:html={I.user}/><span><b>Qui y vit</b>{p.pe}</span></p>}
+    </div>
+    {p.ev?.length>0&&<aside class="tl">
+      <h2 class="eyebrow">Ce qui s'y est passé</h2>
+      <ol>{p.ev.map(([d,t])=><li class="rv"><span class="d">{d}</span><span class="t">{t}</span></li>)}</ol>
+    </aside>}
+  </section>
+
+  {chars.length>0&&<section class="wrap sec-s">
+    <div class="sec-head"><div><p class="eyebrow">On y croise</p><h2 class="d3">{chars.length>1?`${chars.length} personnages`:"Un personnage"}</h2></div></div>
+    <div class="grid gauto" style="--min:190px">{chars.map(c=><CharCard c={c} sizes="240px"/>)}</div>
+  </section>}
+
+  {p.scenes.length>0&&<section class="wrap sec-s">
+    <div class="sec-head"><div><p class="eyebrow">Au cinéma</p><h2 class="d3">Les scènes tournées ici</h2></div><a class="link" href="/films/">Tous les films <Fragment set:html={I.arrow}/></a></div>
+    <div class="grid g3">{p.scenes.map(s=><SceneCard s={s}/>)}</div>
+  </section>}
+
+  <nav class="wrap pn" aria-label="Lieu précédent ou suivant">
+    <a href={`/lieux/${prev.slug}/`}><span class="th"><img src={land(prev.img,768)} alt="" loading="lazy"></span><span><small>{ri>=0?"Étape précédente":"Précédent"}</small>{prev.n.split(",")[0]}</span></a>
+    <a href={`/lieux/${next.slug}/`} class="nx"><span><small>{ri>=0?"Étape suivante":"Suivant"}</small>{next.n.split(",")[0]}</span><span class="th"><img src={land(next.img,768)} alt="" loading="lazy"></span></a>
+  </nav>
+</Base>
+<style>
+:global(.phero h1 .sub){display:block;font-size:.42em;font-style:italic;color:var(--text-2);margin-top:.2em}
+.lgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start}
+.drop{font-size:clamp(1.2rem,1.7vw,1.4rem);line-height:1.7;margin:0;max-width:44ch}
+.drop::first-letter{float:left;font:500 4.6em/.8 var(--display);color:var(--gold);margin:.06em .1em 0 0}
+.who{display:flex;gap:14px;margin-top:32px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--ink-2);font:400 15px/1.5 var(--ui);color:var(--text-2)}
+.who svg{color:var(--gold);margin-top:2px}
+.who b{display:block;color:var(--text);font-weight:500;margin-bottom:2px}
+.tl{position:sticky;top:110px;padding:28px;border-radius:20px;background:var(--ink-2);border:1px solid var(--line)}
+.tl ol{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.tl ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line-2)}
+.tl li{position:relative;padding:0 0 22px 28px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--gold)}
+.tl .d{display:block;font:600 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin-bottom:4px}
+.tl .t{display:block;font-size:1.02rem;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:16px;padding:48px 0;border-top:1px solid var(--line);margin-top:48px}
+.pn a{display:flex;align-items:center;gap:16px;font:500 clamp(1.3rem,2vw,1.7rem) var(--display);transition:color .25s}
+.pn a:hover{color:var(--gold-2)}
+.pn .th{width:96px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;flex:none;background:var(--ink-3)}
+.pn .th img{width:100%;height:100%;object-fit:cover}
+.pn small{display:block;font:500 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pn .nx{text-align:right}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr}.tl{position:relative;top:0}.pn .th{display:none}}
+</style>

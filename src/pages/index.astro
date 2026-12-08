@@ -1,0 +1,154 @@
+---
+import Base from "../layouts/Base.astro";
+import CharCard from "../components/CharCard.astro";
+import SceneCard from "../components/SceneCard.astro";
+import {CHARS,FEATURED,PLACES,PLACE,ROUTE,SCENES,AGE_EV,ENCYCLO,land,landSet,sceneThumb} from "../lib/site.js";
+import {I} from "../lib/icons.js";
+const hero=SCENES.find(s=>s.id==="balrog")||SCENES[0];
+const picks=["communaute","je-ne-suis-pas-un-homme","montagne-du-destin"].map(id=>SCENES.find(s=>s.id===id)).filter(Boolean);
+const more=SCENES.filter(s=>s.q&&s.id!==hero.id&&!picks.includes(s)).slice(0,3-Math.min(3,picks.length));
+const sc=[...picks,...more].slice(0,3);
+const route=ROUTE.map(k=>PLACE[k]).filter(Boolean);
+const stats=[[CHARS.length,"personnages, chacun avec son visage"],[PLACES.length,"lieux peints, de la Comté à Aman"],[SCENES.length,"scènes des films à revoir"],["7 000","ans d'histoire, de la Musique au IVe Âge"]];
+---
+<Base>
+  <section class="home-hero">
+    <div class="bg"><img src={land("hero")} srcset={landSet("hero")} sizes="100vw" alt="" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Encyclopédie illustrée de l'œuvre de Tolkien</p>
+      <h1 class="d1 rv w1">Le Livre <span class="it gold">Rouge</span></h1>
+      <p class="lead rv w2">De la Musique des Ainur à la Guerre de l'Anneau : les personnages, les lieux, les âges et les films de la Terre du Milieu, réunis dans un seul livre que l'on feuillette.</p>
+      <div class="hero-act rv w3">
+        <button class="field fake" type="button" data-search><Fragment set:html={I.search}/><span>Gandalf, Moria, « mon précieux »…</span><span class="kbd">⌘K</span></button>
+        <a class="btn pri" href="/personnages/">Découvrir les personnages <Fragment set:html={I.arrow}/></a>
+      </div>
+    </div>
+    <a class="cue" href="#entrer" aria-label="Descendre"><span></span></a>
+  </section>
+
+  <section class="stats" id="entrer">
+    <div class="wrap grid g4">
+      {stats.map(([n,t],i)=><div class={`rv w${i%3+1}`}><b>{n}</b><span>{t}</span></div>)}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">Par où commencer</p><h2 class="d2 rv">Quatre portes vers<br><span class="it">la Terre du Milieu</span></h2></div></div>
+      <div class="bento">
+        <a class="door tall rv" href="/personnages/"><img src="/img/portraits/p/gandalf-800.webp" alt="" loading="lazy"><div class="tx"><span class="tag">{CHARS.length} fiches</span><h3 class="d3">Les personnages</h3><p>Des Valar aux Hobbits : qui ils sont, qui ils aiment, qui ils combattent.</p><span class="link">Entrer <Fragment set:html={I.arrow}/></span></div></a>
+        <a class="door rv w1" href="/lieux/"><img src={land("comte",768)} alt="" loading="lazy"><div class="tx"><span class="tag">{PLACES.length} lieux</span><h3 class="d3">Les lieux</h3><p>Voyager de la Comté jusqu'au Mordor, et au-delà de la mer.</p></div></a>
+        <a class="door rv w2" href="/histoire/"><img src={land("aman",768)} alt="" loading="lazy"><div class="tx"><span class="tag">5 âges</span><h3 class="d3">L'histoire</h3><p>La création du monde, les Silmarils, Númenor, l'Anneau.</p></div></a>
+        <a class="door wide rv w3" href="/films/"><img src={sceneThumb(hero,"maxresdefault")} alt="" loading="lazy" class="film"><div class="tx"><span class="tag">{SCENES.length} extraits</span><h3 class="d3">Les films</h3><p>Tapez un mot, la scène apparaît.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">Les visages</p><h2 class="d2 rv">Ceux dont on retient le nom</h2></div>
+        <div class="rail-nav" data-rail="faces"><button type="button" data-prev aria-label="Précédent"><Fragment set:html={I.left}/></button><button type="button" data-next aria-label="Suivant"><Fragment set:html={I.right}/></button></div></div>
+      <div class="rail" id="faces">{FEATURED.map(c=><CharCard c={c} sizes="300px"/>)}<a class="card more" href="/personnages/"><span>Les {CHARS.length} personnages</span><Fragment set:html={I.arrow}/></a></div>
+    </div>
+  </section>
+
+  <section class="sec voyage">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">Le voyage de l'Anneau</p><h2 class="d2 rv">De Cul-de-Sac<br><span class="it">à la Montagne du Destin</span></h2><p class="lead rv">Onze étapes, des collines de la Comté aux Havres Gris. Suivez la Communauté, lieu après lieu.</p></div>
+        <div class="rail-nav" data-rail="road"><button type="button" data-prev aria-label="Précédent"><Fragment set:html={I.left}/></button><button type="button" data-next aria-label="Suivant"><Fragment set:html={I.right}/></button></div></div>
+      <ol class="rail road" id="road" style="--col:clamp(260px,30vw,380px)">
+        {route.map((p,i)=><li><a class="card lcard" href={`/lieux/${p.slug}/`}><div class="im"><img src={land(p.img,768)} alt="" loading="lazy"><span class="step">{String(i+1).padStart(2,"0")}</span></div><div class="tx"><h3>{p.n.split(",")[0]}</h3><p>{p.s}</p></div></a></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec cine">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">Au cinéma</p><h2 class="d2 rv">Revoir les scènes<br><span class="it">qui ont tout changé</span></h2></div><a class="link rv" href="/films/">Toutes les scènes <Fragment set:html={I.arrow}/></a></div>
+      <a class="feature rv" href={`https://www.youtube.com/watch?v=${hero.v}`} data-play={hero.v} data-title={hero.n} data-meta={`${hero.film.n} (${hero.film.y})`}>
+        <img src={sceneThumb(hero,"maxresdefault")} alt="" loading="lazy">
+        <div class="tx"><span class="tag">{hero.film.n} · {hero.film.y}</span><p class="q">« {hero.fr||hero.q||hero.n} »</p><p class="lead">{hero.t}</p><span class="btn pri"><Fragment set:html={I.play}/>Voir l'extrait</span></div>
+      </a>
+      <div class="grid g3" style="margin-top:24px">{sc.map(s=><SceneCard s={s}/>)}</div>
+    </div>
+  </section>
+
+  <section class="sec ages">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">Les âges du monde</p><h2 class="d2 rv">Sept mille ans d'histoire</h2></div><a class="link rv" href="/histoire/">La chronologie complète <Fragment set:html={I.arrow}/></a></div>
+      <div class="agerow">{AGE_EV.map((a,i)=><a class={`age rv w${i%3+1}`} href={`/histoire/#${a.k}`}><img src={land(a.img,768)} alt="" loading="lazy"><div class="tx"><span class="n">{["✦","I","II","III","IV"][i]}</span><h3>{a.name}</h3><p>{a.span}</p></div></a>)}</div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow rv">L'encyclopédie</p><h2 class="d2 rv">Pour aller plus loin</h2></div></div>
+      <div class="grid g4">{ENCYCLO.map((e,i)=><a class={`card ecard rv w${i%3+1}`} href={e.href}><div class="im"><img src={e.img} alt="" loading="lazy"></div><div class="tx"><h3>{e.label}</h3><p>{e.sub}</p></div></a>)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.home-hero{position:relative;min-height:100svh;display:flex;align-items:end;padding:140px 0 clamp(56px,9vh,110px);isolation:isolate;overflow:hidden}
+.home-hero .bg{position:absolute;inset:0;z-index:-1}
+.home-hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:kb 30s var(--ease) both}
+.home-hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 9 8 / .5),transparent 28%,rgb(11 9 8 / .25) 55%,var(--ink) 98%),radial-gradient(ellipse 70% 80% at 0% 100%,rgb(11 9 8 / .85),transparent 70%)}
+.home-hero h1{margin-bottom:6px}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.fake{width:min(440px,100%);cursor:text;color:var(--faint);font:400 16px var(--ui);text-align:left;background:rgb(18 16 14 / .7);backdrop-filter:blur(12px)}
+.fake span:nth-of-type(1){flex:1}
+.cue{position:absolute;left:50%;bottom:28px;width:26px;height:42px;margin-left:-13px;border:1.5px solid var(--line-2);border-radius:999px}
+.cue span{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:3px;background:var(--gold);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}80%{opacity:0;transform:translateY(14px)}100%{opacity:0}}
+@media(max-width:700px){.cue{display:none}.hero-act .btn{width:100%;justify-content:center}}
+
+.stats{border-block:1px solid var(--line);padding:clamp(28px,4vw,44px) 0}
+.stats b{display:block;font:500 clamp(2.4rem,4vw,3.4rem)/1 var(--display);color:var(--gold-2)}
+.stats span{display:block;margin-top:8px;font:400 14px/1.45 var(--ui);color:var(--muted);max-width:22ch}
+
+.bento{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:repeat(2,minmax(260px,34vh));gap:clamp(14px,2vw,22px)}
+.door{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;display:flex;align-items:end;background:var(--ink-3)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.door img.film{height:134%;object-position:50% 0}
+.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgb(11 9 8 / .9))}
+.door:hover img{transform:scale(1.05)}
+.door .tx{padding:clamp(20px,2.5vw,32px)}
+.door .tag{margin-bottom:14px}
+.door p{color:var(--text-2);font-size:15.5px;margin:10px 0 0;max-width:34ch}
+.door .link{margin-top:18px}
+.door.tall{grid-row:span 2}
+.door.tall img{object-position:50% 20%}
+.door.wide{grid-column:span 2}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}.door{min-height:300px}.door.tall{grid-row:auto;grid-column:span 2;min-height:440px}.door.wide{grid-column:span 2}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.door.tall,.door.wide{grid-column:auto}}
+
+.more{display:grid;place-content:center;justify-items:center;gap:14px;aspect-ratio:3/4;border:1px dashed var(--line-2);background:transparent;font:500 1.4rem var(--display);color:var(--text-2)}
+.more svg{width:24px;height:24px;color:var(--gold)}
+.road{list-style:none;margin-top:0}
+.step{position:absolute;left:16px;top:14px;font:500 2.6rem/1 var(--display);color:#fff;text-shadow:0 2px 20px rgb(0 0 0 / .6)}
+
+.feature{position:relative;display:grid;align-items:end;min-height:min(70vh,620px);border-radius:var(--r);overflow:hidden;isolation:isolate}
+.feature img{position:absolute;inset:0;width:100%;height:134%;object-fit:cover;object-position:50% 0;z-index:-2;transition:transform 1.4s var(--ease)}
+.feature:hover img{transform:scale(1.03)}
+.feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(11 9 8 / .92),rgb(11 9 8 / .4) 60%,transparent),linear-gradient(0deg,rgb(11 9 8 / .6),transparent 50%)}
+.feature .tx{padding:clamp(24px,4vw,56px);max-width:640px}
+.feature .q{font:italic 500 clamp(2rem,4vw,3.4rem)/1.05 var(--display);margin:18px 0 14px}
+.feature .lead{font-size:1.05rem}
+.feature .btn{margin-top:14px}
+
+.agerow{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,18px)}
+.age{position:relative;aspect-ratio:3/5;border-radius:var(--r);overflow:hidden;isolation:isolate;display:flex;align-items:end}
+.age img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.age::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgb(11 9 8 / .92))}
+.age:hover img{transform:scale(1.06)}
+.age .tx{padding:18px}
+.age .n{font:500 1.1rem var(--display);color:var(--gold)}
+.age h3{font-size:1.5rem;margin-top:4px}
+.age p{font:400 13px var(--ui);color:var(--muted);margin:6px 0 0}
+@media(max-width:900px){.agerow{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(200px,44vw);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}.age{scroll-snap-align:start}}
+
+.ecard .im{aspect-ratio:16/10}
+.ecard .tx{padding:16px 18px 20px}
+.ecard h3{font-size:1.45rem}
+.ecard p{font:400 14px/1.5 var(--ui);color:var(--muted);margin:6px 0 0}
+</style>

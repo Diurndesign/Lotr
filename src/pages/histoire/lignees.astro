@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {TR} from "../../data/lignees.js";
+import {CHARS,imgSrc,slug} from "../../lib/site.js";
+const find=n=>{const k=n.replace(/^⚭\s*/,"").split(" ⚭ ")[0].trim();return CHARS.find(c=>c.name===k)||CHARS.find(c=>c.name.startsWith(k+" ")&&k.length>3)};
+const parse=t=>{const root=[null,null,[]],st=[[-1,root]];t.split("\n").filter(l=>l.trim()).forEach(l=>{const d=l.search(/\S/),[n,x]=l.trim().split(" | ");const nd=[n,x||"",[]];while(st[st.length-1][0]>=d)st.pop();st[st.length-1][1][2].push(nd);st.push([d,nd])});return root[2]};
+const trees=Object.entries(TR).map(([name,[note,txt]])=>({name,id:slug(name),note,roots:parse(txt)}));
+const render=(n)=>{const [name,note,kids]=n;const c=find(name);const spouse=name.startsWith("⚭");
+  const label=name.replace(/^⚭\s*/,"");
+  return `<li${spouse?' class="sp"':""}><span class="nd">${c?.pic?`<img src="${imgSrc(c.pic,200)}" alt="" loading="lazy">`:""}${c?`<a href="/personnages/${c.slug}/">${label}</a>`:`<b>${spouse?"⚭ ":""}${label}</b>`}${note?`<em>${note}</em>`:""}</span>${kids.length?`<ul>${kids.map(render).join("")}</ul>`:""}</li>`};
+---
+<Base title="Les lignées" description="Arbres généalogiques de la Terre du Milieu : Finwë, les Semi-Elfes, les Dúnedain, Durin, Eorl, les Hobbits.">
+  <PageHero short title={`Les <span class="it gold">lignées</span>`} eyebrow="Histoire" lead="Qui descend de qui. Les noms soulignés ouvrent la fiche du personnage." crumbs={[{label:"Histoire",href:"/histoire/"},{label:"Lignées"}]}>
+    <div class="chips" style="margin-top:24px">{trees.map(t=><a class="chip" href={`#${t.id}`}>{t.name}</a>)}</div>
+  </PageHero>
+  <div class="wrap trees">
+    {trees.map(t=><section class="tree rv" id={t.id}>
+      <header><h2 class="d3">{t.name}</h2><p>{t.note}</p></header>
+      <ul class="tr" set:html={t.roots.map(render).join("")}/>
+    </section>)}
+  </div>
+</Base>
+<style>
+.trees{display:grid;gap:28px;padding-bottom:100px}
+.tree{scroll-margin-top:100px;padding:clamp(22px,3vw,40px);border:1px solid var(--line);border-radius:22px;background:var(--ink-2)}
+.tree header{margin-bottom:22px;max-width:70ch}
+.tree header p{color:var(--text-2);margin:8px 0 0}
+.tr,.tr :global(ul){list-style:none;margin:0;padding:0}
+.tr :global(ul){margin-left:22px;padding-left:20px;border-left:1px solid var(--line-2)}
+.tr :global(li){position:relative;padding:5px 0}
+.tr :global(ul>li)::before{content:"";position:absolute;left:-20px;top:24px;width:16px;height:1px;background:var(--line-2)}
+.tr :global(.nd){display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px 6px 6px;border-radius:999px;background:var(--ink-3);font:500 15px var(--ui)}
+.tr :global(.nd img){width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.tr :global(.nd b){font-weight:500;padding-left:6px}
+.tr :global(.nd a){color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgb(214 173 98 / .4)}
+.tr :global(.nd a:only-child),.tr :global(.nd a:first-child){padding-left:6px}
+.tr :global(.nd em){font:italic 400 14px var(--serif);color:var(--muted)}
+.tr :global(.sp>.nd){background:none;border:1px dashed var(--line-2)}
+</style>

@@ -1,0 +1,15 @@
+---
+/* En-tête de page : grande image peinte en fond, titre, chapeau, fil d'Ariane. */
+import {land,landSet} from "../lib/site.js";
+const {title,eyebrow,lead,img,crumbs=[],short=false,pos="50% 50%"}=Astro.props;
+---
+<section class={`phero${short?" short":""}`}>
+  {img&&<div class="bg"><img src={img.startsWith("/")?img:land(img)} srcset={img.startsWith("/")?undefined:landSet(img)} sizes="100vw" alt="" fetchpriority="high" decoding="async" style={`object-position:${pos}`}></div>}
+  <div class="wrap">
+    {crumbs.length>0&&<nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a>{crumbs.map(c=><><span>/</span>{c.href?<a href={c.href}>{c.label}</a>:<span style="opacity:1">{c.label}</span>}</>)}</nav>}
+    {eyebrow&&<p class="eyebrow">{eyebrow}</p>}
+    <h1 class="d1" set:html={title}/>
+    {lead&&<p class="lead">{lead}</p>}
+    <slot/>
+  </div>
+</section>

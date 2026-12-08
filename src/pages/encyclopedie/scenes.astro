@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {SC} from "../../data/scenes.js";
+---
+<Base title="Les grandes scènes" description="Les moments clés des livres de Tolkien, racontés avec leur contexte et leur enjeu.">
+  <PageHero title={`Les grandes <span class="it gold">scènes</span>`} eyebrow="Encyclopédie" img="moria" lead={`${SC.length} moments des livres qui ont tout changé : ce qui s'y passe, et pourquoi cela compte.`} crumbs={[{label:"Encyclopédie",href:"/encyclopedie/"},{label:"Les grandes scènes"}]}/>
+  <section class="wrap sec">
+    <ol class="sc">{SC.map(([t,src,who,story,stake],i)=><li class="rv">
+      <span class="n">{String(i+1).padStart(2,"0")}</span>
+      <div><p class="eyebrow">{src} · {who}</p><h2 class="d3">{t}</h2><p class="st">{story}</p>{stake&&<p class="stake"><b>L'enjeu</b>{stake}</p>}</div>
+    </li>)}</ol>
+  </section>
+</Base>
+<style>
+.sc{list-style:none;margin:0 auto;padding:0;max-width:900px}
+.sc li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:24px;padding:40px 0;border-top:1px solid var(--line)}
+.sc li:first-child{border-top:0}
+.n{font:300 3.4rem/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--gold);opacity:.7}
+.sc h2{margin:6px 0 14px}
+.st{font-size:1.15rem;line-height:1.7;color:var(--text-2);margin:0}
+.stake{margin:18px 0 0;padding:16px 20px;border-left:2px solid var(--gold);background:var(--ink-2);border-radius:0 12px 12px 0;line-height:1.6}
+.stake b{display:block;font:600 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin-bottom:4px}
+@media(max-width:600px){.sc li{grid-template-columns:1fr;gap:4px}.n{font-size:2.4rem}}
+</style>

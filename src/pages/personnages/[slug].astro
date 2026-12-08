@@ -1,0 +1,114 @@
+---
+import Base from "../../layouts/Base.astro";
+import SceneCard from "../../components/SceneCard.astro";
+import Credit from "../../components/Credit.astro";
+import {CHARS,BYNAME,imgSrc,initials,PLACES} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+export function getStaticPaths(){return CHARS.map((c,i)=>({params:{slug:c.slug},props:{i}}))}
+const {i}=Astro.props;const c=CHARS[i];const p=c.pic;
+const prev=CHARS[(i-1+CHARS.length)%CHARS.length],next=CHARS[(i+1)%CHARS.length];
+const kin=CHARS.filter(x=>x.people===c.people&&x.name!==c.name&&!c.rels.some(r=>r.name===x.name)).slice(0,6);
+const places=PLACES.filter(pl=>pl.pp?.includes(c.name));
+const big=p?imgSrc(p,800):null;
+const vt=`view-transition-name:p-${c.slug}`;
+---
+<Base title={c.name} description={`${c.name}${c.aka?" ("+c.aka+")":""} : ${c.bio}`} image={p&&!p.r?big:undefined}>
+  <article class="fiche">
+    {big&&<div class="ambient" aria-hidden="true"><img src={p.yt?big:imgSrc(p,400)} alt=""></div>}
+    <div class="wrap fgrid">
+      <figure class={`fpic${p?.yt?" film":""}`}>
+        {p?<img src={big} srcset={p.yt?undefined:`${imgSrc(p,400)} 400w, ${big} 800w`} sizes="(max-width:900px) 92vw, 480px" alt={`${c.name}`} style={`${vt};object-position:${p.pos||"50% 22%"}`} fetchpriority="high">
+          :<span class="ini" style="position:absolute">{initials(c.name)}</span>}
+        {p?.yt&&<span class="tag">Image du film</span>}
+        <figcaption><Credit p={p}/></figcaption>
+      </figure>
+      <div class="fbody">
+        <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/personnages/">Personnages</a><span>/</span><a href={`/personnages/?peuple=${c.people}`}>{c.peopleLabel}</a></nav>
+        <p class="eyebrow">{c.peopleLabel}</p>
+        <h1 class="d2">{c.name}</h1>
+        {c.aka&&<p class="aka">{c.aka}</p>}
+        <p class="bio">{c.bio}</p>
+        {places.length>0&&<div class="where"><Fragment set:html={I.pin}/>On le croise à {places.map((pl,k)=><>{k>0&&(k===places.length-1?" et ":", ")}<a class="link" href={`/lieux/${pl.slug}/`}>{pl.n.split(",")[0]}</a></>)}</div>}
+
+        {c.rels.length>0&&<section class="blk">
+          <h2 class="d4">Ses liens <span class="n">{c.rels.length}</span></h2>
+          <ul class="rels">{c.rels.map(r=>{const o=BYNAME[r.name];return <li><a href={o?`/personnages/${o.slug}/`:undefined}>
+            <span class="av">{o?.pic?<img src={imgSrc(o.pic,200)} alt="" loading="lazy" style={o.pic.yt?`object-position:${o.pic.pos||"50% 30%"}`:"object-position:50% 20%"}>:<span>{initials(r.name)}</span>}</span>
+            <span><b>{r.name}</b><em>{r.role}</em></span></a></li>})}</ul>
+        </section>}
+
+        {c.alts.length>0&&<section class="blk">
+          <h2 class="d4">Autres regards</h2>
+          <p class="meta">Le portrait ci-contre a été peint pour ce site. Voici comment d'autres l'ont vu.</p>
+          <div class="alts">{c.alts.map(a=><figure class={`alt${a.yt?" film":""}`}>
+            <span class="im"><img src={imgSrc(a,a.yt?800:400)} alt={`${c.name}, ${a.yt?"au cinéma":"illustration"}`} loading="lazy" style={`object-position:${a.pos||"50% 22%"}`}></span>
+            <figcaption><b>{a.yt?"Au cinéma":"Illustration libre"}</b><Credit p={a}/></figcaption>
+          </figure>)}</div>
+        </section>}
+      </div>
+    </div>
+
+    {c.scenes.length>0&&<section class="wrap sec-s">
+      <div class="sec-head"><div><p class="eyebrow">À l'écran</p><h2 class="d3">{c.scenes.length>1?`${c.scenes.length} scènes avec ${c.name.split(" ")[0]}`:`Une scène avec ${c.name.split(" ")[0]}`}</h2></div></div>
+      <div class="grid g3">{c.scenes.map(s=><SceneCard s={s}/>)}</div>
+    </section>}
+
+    {kin.length>0&&<section class="wrap sec-s">
+      <div class="sec-head"><div><p class="eyebrow">Du même peuple</p><h2 class="d3">D'autres {c.peopleLabel.toLowerCase()}</h2></div><a class="link" href={`/personnages/?peuple=${c.people}`}>Tous <Fragment set:html={I.arrow}/></a></div>
+      <div class="grid kin">{kin.map(k=><a class="card mini-p" href={`/personnages/${k.slug}/`}><span class="im">{k.pic?<img src={imgSrc(k.pic,k.pic.yt?800:400)} alt="" loading="lazy" style={k.pic.yt?`height:134%;object-position:${k.pic.pos||"50% 30%"}`:"object-position:50% 20%"}>:<span class="ini">{initials(k.name)}</span>}</span><b>{k.name}</b></a>)}</div>
+    </section>}
+
+    <nav class="wrap pn" aria-label="Personnage précédent ou suivant">
+      <a href={`/personnages/${prev.slug}/`}><Fragment set:html={I.left}/><span><small>Précédent</small>{prev.name}</span></a>
+      <a href={`/personnages/${next.slug}/`} class="nx"><span><small>Suivant</small>{next.name}</span><Fragment set:html={I.right}/></a>
+    </nav>
+  </article>
+</Base>
+<style>
+.fiche{position:relative;padding-top:120px;isolation:isolate}
+.ambient{position:absolute;inset:0 0 auto;height:900px;z-index:-1;overflow:hidden;opacity:.35;mask-image:linear-gradient(#000,transparent)}
+.ambient img{width:100%;height:100%;object-fit:cover;filter:blur(80px) saturate(1.4);transform:scale(1.3)}
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.fpic{position:sticky;top:100px;margin:0;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--ink-3);box-shadow:var(--shadow)}
+.fpic img{width:100%;height:100%;object-fit:cover}
+.fpic.film img{height:134%}
+.fpic .tag{position:absolute;left:16px;top:16px}
+.fpic figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 14px;background:linear-gradient(transparent,rgb(11 9 8 / .85))}
+.fpic figcaption :global(.credit){margin:0;color:var(--text-2)}
+.fbody{padding-top:clamp(0px,3vw,40px)}
+.fbody h1{margin-bottom:10px}
+.aka{font:italic 500 clamp(1.2rem,2vw,1.5rem)/1.3 var(--display);color:var(--gold-2);margin:0 0 26px}
+.bio{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.65;color:var(--text);max-width:40ch}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;font:400 15px var(--ui);color:var(--muted)}
+.where svg{width:18px;height:18px;color:var(--gold)}
+.blk{margin-top:52px;padding-top:32px;border-top:1px solid var(--line)}
+.blk h2{margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.blk h2 .n{font:500 13px var(--ui);color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:3px 9px}
+.rels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.rels a{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;transition:background .25s}
+.rels a[href]:hover{background:var(--ink-3)}
+.av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;background:var(--ink-4);display:grid;place-items:center;font:500 1.2rem var(--display);color:var(--gold-2)}
+.av img{width:100%;height:100%;object-fit:cover}
+.rels b{display:block;font:500 15px/1.3 var(--ui)}
+.rels em{display:block;font:italic 400 14px/1.3 var(--serif);color:var(--muted);margin-top:2px}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:18px}
+.alt{margin:0}
+.alt .im{display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--ink-3)}
+.alt .im img{width:100%;height:100%;object-fit:cover}
+.alt.film .im img{height:134%}
+.alt figcaption{margin-top:10px}
+.alt b{display:block;font:500 13px var(--ui);color:var(--text-2);margin-bottom:2px}
+.kin{grid-template-columns:repeat(6,minmax(0,1fr))}
+.mini-p{background:none}
+.mini-p .im{display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;background:var(--ink-3)}
+.mini-p .im img{width:100%;height:100%;object-fit:cover;opacity:1}
+.mini-p b{display:block;font:500 1.15rem/1.15 var(--display);margin-top:10px}
+.mini-p:hover{transform:none;box-shadow:none}
+.pn{display:flex;justify-content:space-between;gap:16px;padding:48px 0 32px;border-top:1px solid var(--line);margin-top:48px}
+.pn a{display:flex;align-items:center;gap:14px;font:500 clamp(1.3rem,2vw,1.7rem) var(--display);transition:color .25s}
+.pn a:hover{color:var(--gold-2)}
+.pn small{display:block;font:500 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pn .nx{text-align:right}
+.pn svg{width:22px;height:22px;flex:none}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}.fpic{position:relative;top:0;max-width:520px}.kin{grid-template-columns:repeat(3,1fr)}}
+</style>

@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import {ENCYCLO} from "../../lib/site.js";
+import {I} from "../../lib/icons.js";
+---
+<Base title="L'encyclopédie" description="Dieux, peuples, objets, lignées, langues, grandes scènes, Tolkien et quiz : l'encyclopédie de la Terre du Milieu.">
+  <PageHero short title={`L'<span class="it gold">encyclopédie</span>`} eyebrow="Pour aller plus loin" img="livre" lead="Tout ce qui fait la profondeur du monde de Tolkien : ses puissances, ses peuples, ses objets légendaires, ses langues, et l'homme qui l'a inventé." crumbs={[{label:"Encyclopédie"}]}/>
+  <section class="wrap sec">
+    <div class="ency">
+      {ENCYCLO.map((e,i)=><a class={`card ec rv${i===0||i===5?" wide":""}`} href={e.href}>
+        <div class="im"><img src={e.img} alt="" loading="lazy"></div>
+        <div class="tx"><h2 class="d3">{e.label}</h2><p>{e.sub}</p><span class="link">Ouvrir <Fragment set:html={I.arrow}/></span></div>
+      </a>)}
+    </div>
+  </section>
+</Base>
+<style>
+.ency{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ec{min-height:380px;display:flex;align-items:flex-end}
+.ec.wide{grid-column:span 2}
+.ec .im{position:absolute;inset:0}
+.ec .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 9 8 / .05) 30%,rgb(11 9 8 / .92))}
+.ec .im img{object-position:50% 25%}
+.ec .tx{position:relative;padding:28px}
+.ec p{color:var(--text-2);margin:8px 0 14px;max-width:40ch}
+@media(max-width:900px){.ency{grid-template-columns:1fr 1fr}.ec.wide{grid-column:span 2}}
+@media(max-width:600px){.ency{grid-template-columns:1fr}.ec.wide{grid-column:auto}.ec{min-height:300px}}
+</style>

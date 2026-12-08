@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import {QZ} from "../../data/quiz.js";
+import {I} from "../../lib/icons.js";
+---
+<Base title="Le quiz" description={`${QZ.length} questions pour savoir si vous siégeriez au Conseil d'Elrond.`}>
+  <section class="qz">
+    <div class="bg"><img src="/img/lieux/fondcombe-1536.webp" alt=""></div>
+    <div class="wrap-n">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/encyclopedie/">Encyclopédie</a><span>/</span><span style="opacity:1">Quiz</span></nav>
+      <div class="panel" id="qz" data-total={QZ.length}>
+        <div class="top"><span class="eyebrow" id="qn">Question 1 / {QZ.length}</span><span class="score" id="qs">0 point</span></div>
+        <div class="prog"><span id="qp"></span></div>
+        {QZ.map(([q,opts,ok,ex],i)=><div class="q" data-ok={ok} hidden={i!==0}>
+          <h1 class="d3">{q}</h1>
+          <div class="opts">{opts.map((o,j)=><button type="button" class="opt" data-j={j}><span class="l">{"ABCD"[j]}</span>{o}</button>)}</div>
+          <p class="ex" hidden>{ex}</p>
+          <button class="btn pri next" type="button" hidden>{i<QZ.length-1?"Question suivante":"Voir mon résultat"} <Fragment set:html={I.arrow}/></button>
+        </div>)}
+        <div class="end" hidden>
+          <p class="eyebrow">Résultat</p>
+          <h1 class="d2" id="qt"></h1>
+          <p class="lead" id="qd"></p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn pri" type="button" id="qr">Rejouer</button><a class="btn" href="/personnages/">Réviser avec les personnages</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+.qz{position:relative;min-height:100vh;padding:130px 0 80px;isolation:isolate;overflow:hidden}
+.qz .bg{position:absolute;inset:0;z-index:-1}
+.qz .bg img{width:100%;height:100%;object-fit:cover;filter:blur(6px) brightness(.5);transform:scale(1.08)}
+.qz .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--ink))}
+.panel{margin-top:24px;padding:clamp(24px,4vw,48px);border-radius:28px;background:rgb(20 17 14 / .78);backdrop-filter:blur(18px);border:1px solid var(--line-2);box-shadow:var(--shadow)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.score{font:500 14px var(--ui);color:var(--gold-2)}
+.prog{height:3px;background:var(--line);border-radius:3px;margin:14px 0 30px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--gold);transition:width .6s var(--ease)}
+.q{animation:qin .5s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateX(20px)}}
+.q h1{margin:0 0 26px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--ink-2);color:var(--text);font:500 16px var(--ui);cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateX(4px)}
+.opt .l{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);font-size:13px;color:var(--muted);flex:none}
+.opt.good{border-color:#7dbb7d;background:rgb(125 187 125 / .14)}
+.opt.good .l{background:#7dbb7d;color:var(--ink);border-color:#7dbb7d}
+.opt.bad{border-color:#d47a6a;background:rgb(212 122 106 / .14)}
+.opt:disabled{cursor:default}
+.ex{margin:22px 0 0;padding:16px 18px;border-left:2px solid var(--gold);background:var(--ink-2);border-radius:0 12px 12px 0;line-height:1.6;color:var(--text-2)}
+.next{margin-top:22px}
+</style>
+<script>
+const root=document.getElementById("qz"),qs=[...root.querySelectorAll(".q")],T=qs.length,end=root.querySelector(".end");
+let i=0,score=0;
+const $=id=>document.getElementById(id);
+const upd=()=>{$("qn").textContent=`Question ${Math.min(i+1,T)} / ${T}`;$("qs").textContent=`${score} point${score>1?"s":""}`;$("qp").style.width=`${i/T*100}%`};
+qs.forEach(q=>{const ok=+q.dataset.ok;q.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+  const j=+b.dataset.j;q.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===ok)x.classList.add("good")});
+  if(j===ok)score++;else b.classList.add("bad");
+  q.querySelector(".ex").hidden=false;const n=q.querySelector(".next");n.hidden=false;n.focus();upd()}));
+  q.querySelector(".next").addEventListener("click",()=>{q.hidden=true;i++;if(i<T){qs[i].hidden=false}else{
+    const r=score/T;$("qt").textContent=r>=.9?"Digne du Conseil d'Elrond":r>=.7?"Un sage de Fondcombe":r>=.4?"Un Rôdeur prometteur":"Un Hobbit qui découvre le monde";
+    $("qd").textContent=`${score} bonne${score>1?"s":""} réponse${score>1?"s":""} sur ${T}.`;end.hidden=false}
+    upd();root.scrollIntoView({behavior:"smooth",block:"start"})})});
+$("qr").addEventListener("click",()=>{i=0;score=0;end.hidden=true;qs.forEach((q,k)=>{q.hidden=k!==0;q.querySelectorAll(".opt").forEach(x=>{x.disabled=false;x.classList.remove("good","bad")});q.querySelector(".ex").hidden=true;q.querySelector(".next").hidden=true});upd()});
+upd();
+</script>

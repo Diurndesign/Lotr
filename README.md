@@ -1,113 +1,55 @@
 # Le Livre Rouge de la Terre du Milieu
 
-Encyclopédie illustrée et animée de l'œuvre de J.R.R. Tolkien, en français.
-Un théâtre d'ombres à explorer (le monde en coupe, la création, les dieux, les peuples, les objets),
-une galerie de personnages illustrés, les films (tapez une réplique, l'extrait apparaît) et une bibliothèque
-(chronologie, lignées, langues, scènes, Tolkien, quiz).
+Encyclopédie illustrée de l'œuvre de J.R.R. Tolkien, en français : personnages, lieux, histoire, films et encyclopédie.
+Chaque personnage a un portrait, chaque lieu un paysage peint, et les scènes des films se retrouvent en tapant une réplique.
 
 ## Lancer le site
 
-Aucune dépendance, aucune compilation. Servez le dossier (les modules ES exigent un serveur, pas `file://`) :
+Le site est construit avec [Astro](https://astro.build) : chaque page est générée en HTML statique au moment de la construction.
 
 ```bash
-python3 -m http.server 8000
-# puis http://localhost:8000
+npm install
+npm run dev      # développement : http://localhost:4321
+npm run build    # construction : le site final est dans dist/
+npm run preview  # aperçu du site construit
 ```
 
-Le site se déploie tel quel sur n'importe quel hébergement statique (GitHub Pages, Netlify, Vercel…).
+Le dossier `dist/` se déploie tel quel sur n'importe quel hébergement statique (GitHub Pages, Netlify, Vercel…).
+L'hébergeur doit lancer `npm run build` et publier `dist/`.
 
-## Choix techniques
+## Organisation
 
-Le site est écrit dans les langages natifs du navigateur, sans framework ni bibliothèque :
-c'est ce qui donne le moins de code à télécharger et le plus de fluidité.
+| Adresse | Contenu |
+| --- | --- |
+| `/` | Accueil : les quatre portes, les visages, le voyage de l'Anneau, le cinéma, les âges |
+| `/personnages/` et `/personnages/<nom>/` | Galerie filtrable, puis une fiche par personnage : portrait, liens, lieux, scènes, « Autres regards » |
+| `/lieux/` et `/lieux/<lieu>/` | Le voyage de l'Anneau en 11 étapes, puis une page par lieu : récit, événements, personnages, scènes |
+| `/histoire/` et `/histoire/lignees/` | Chronologie âge par âge et arbres généalogiques |
+| `/films/` | Recherche de répliques (un mot, la scène apparaît), toutes les scènes, les films |
+| `/encyclopedie/…` | Dieux, peuples (à l'échelle), objets, langues (lexique), grandes scènes, Tolkien, quiz |
+| `/credits/` | Origine de chaque image |
 
-- **HTML sémantique** : sections, `<dialog>` natif pour les fiches, navigation au clavier, lien d'évitement.
-- **CSS moderne** : toutes les animations passent par `transform` et `opacity` (calculées par le GPU),
-  `@font-face` locales, `color-mix`, `backdrop-filter`, `clip-path`.
-- **JavaScript en modules ES** (`import` / `export`) chargés en différé, un module par vue.
-- **View Transitions API** : rideau de théâtre entre les chapitres (orienté selon le sens de navigation),
-  cartes qui glissent à leur place quand on filtre la galerie, portrait qui s'agrandit en fiche.
-- **Navigation morphing** : sur ordinateur, l'en-tête se resserre en barre flottante au défilement, une pastille
-  « liquide » glisse d'un onglet à l'autre (chaque bord a sa propre vitesse) et « Bibliothèque » se déploie depuis
-  son bouton (`clip-path`). Sur mobile, une île en haut de l'écran affiche le chapitre en cours, se réduit quand on
-  descend et se transforme en menu complet. Ressort physique en CSS (`linear()`), le JS ne fait que mesurer.
-- **Cinéma** : 46 scènes et 8 bandes-annonces officielles (YouTube, chaînes des ayants droit), reliées aux personnages,
-  aux lieux de la carte et aux dates du récit. Recherche de répliques, lecteur avec frise de la saga, bannière de scène
-  en tête de chapitre, carton de titre entre deux chapitres, et « mots-scènes » : un mot repéré dans un texte
-  (Balrog, Edoras…) ou un mot que l'on surligne ouvre un aperçu de l'extrait.
-- **IntersectionObserver** : apparitions au défilement, compteurs, braises suspendues hors écran.
-- **Canvas 2D** pour les braises du héros, un seul `requestAnimationFrame`, arrêté quand l'onglet est caché.
-- **Images WebP** en deux tailles (400 et 800 px) avec `srcset`, `loading="lazy"` et `decoding="async"`.
-- **Accessibilité** : `prefers-reduced-motion` coupe les animations, focus visible, rôles ARIA sur la recherche.
-- **Référencement** : description, Open Graph, données structurées JSON-LD, manifeste, favicon SVG.
+Une recherche globale (bouton « Rechercher », ⌘K ou `/`) couvre personnages, lieux, scènes, dieux, objets, mots et événements.
 
-## Arborescence
+## Le code
 
-```
-index.html              Structure des chapitres + silhouettes partagées (<symbol>)
-site.webmanifest        Manifeste d'application
-css/theatre.css         Théâtre d'ombres : palette, écrans, animations des décors
-css/site.css            Couche site : polices, navigation morphing, accueil, galerie, fiche, transitions
-css/cine.css            Cinéma : vue « Les films », lecteur, aperçus, bannières, carton de titre, anneau
-fonts/                  IM Fell English, Source Serif 4, Cinzel (woff2, SIL Open Font License)
-img/portraits/          Portraits WebP (400 et 800 px)
-js/app.js               Démarrage, navigation, recherche globale (/ ou Ctrl+K)
-js/core.js              Outils communs, routeur (#vue ou #vue/argument), index de recherche
-js/ui.js                Portrait d'un personnage (illustration ou silhouette de repli)
-js/fx.js                Effets : apparitions, cartes 3D, lanterne, braises, parallaxe
-js/nav.js               Navigation morphing (pastille, panneau Bibliothèque, île mobile)
-js/data/                Le contenu, un fichier par thème
-  portraits.js          Portraits : fichier, auteur, licence, source, cadrage
-  films.js              Films (FILMS) et scènes (SCN) : vidéo YouTube, lieu, date, personnages, réplique
-  personnages.js        Fiches personnages (PP) et peuples (PPK)
-  relations.js          Liens entre personnages (RELS)
-  histoire.js           Âges et événements (EV)
-  stations.js           Lieux du théâtre du monde (ST) et voyage de l'Anneau (ROUTE)
-  lieux.js              Lieux de la bibliothèque (PL)
-  peuples.js            Bestiaire (PE) et peuples à l'échelle (LINE)
-  dieux.js              Valar et Maiar (GODS)
-  objets.js             Objets (OB) et vitrine animée (OBJ)
-  langues.js            Lexique (LX) et langues (LG)
-  scenes.js             Grandes scènes résumées (SC)
-  tolkien.js            Vie, anecdotes, bibliographie (LIFE, AN, BIB)
-  lignees.js            Arbres généalogiques (TR)
-  quiz.js               Questions (QZ)
-js/vues/                Une vue par chapitre
-  accueil.js            Héros animé, chiffres clés, chapitres, défilé de portraits
-  personnages.js        Galerie filtrable et fiche (#personnages/gandalf)
-  monde.js              Le monde en coupe : dessin, caméra, zoom, voyage
-  creation.js           Les sept actes de la création
-  emblemes.js           Emblèmes animés des dieux et des objets
-  dieux.js              Vues « Les dieux » et « Les objets »
-  peuples.js            Peuples à l'échelle et toile des liens
-  bibliotheque.js       Chronologie, lignées, langues, scènes, Tolkien, quiz
-  films.js              Films, répliques, lecteur, mots-scènes, bannières, carton de titre
-  credits.js            Crédits des portraits
-```
+- `src/data/` : toutes les données (personnages, portraits, relations, films, lieux, histoire, lignées…), à compléter en suivant les commentaires de chaque fichier.
+- `src/lib/site.js` : relie les données entre elles (un personnage connaît ses lieux, ses scènes, ses liens).
+- `src/pages/` : une page Astro par adresse ; `src/components/` : cartes et en-têtes réutilisés.
+- `src/styles/global.css` : le système de design (couleurs, typographie, cartes, en-tête, animations).
+- `src/scripts/app.js` : le seul JavaScript commun (en-tête, menu mobile, recherche, lecteur vidéo, apparitions au défilement).
 
-## Agrandir le site
+Choix techniques :
 
-- **Un personnage** : une ligne dans `js/data/personnages.js`, ses liens dans `js/data/relations.js` (noms identiques).
-- **Un portrait** : une image sous licence libre (Wikimedia Commons), convertie en `img/portraits/<slug>-400.webp`
-  et `-800.webp`, puis une entrée dans `js/data/portraits.js` avec l'auteur, la licence et la page d'origine.
-  Sans portrait, le personnage garde la silhouette de son peuple.
-- **Un lieu du monde** : une entrée dans `js/data/stations.js`, puis son dessin dans `drawWorld()` de `js/vues/monde.js`.
-- **Une scène de film** : une entrée dans `SCN` de `js/data/films.js`. Ne prenez que des vidéos publiées par
-  les ayants droit et dont l'intégration est autorisée (l'adresse `https://www.youtube.com/oembed?url=…` répond 200).
-- **Un dieu ou un objet** : une ligne dans `js/data/dieux.js` ou `OBJ` de `js/data/objets.js`, et un emblème de même clé dans `js/vues/emblemes.js`.
-- **Une silhouette** : un `<symbol>` dans `index.html`, réutilisable avec `<use href="#id">`.
-- **Un chapitre** : une `<section class="view" data-v="nom">` dans `index.html`, un lien `data-nav` dans la navigation,
-  le nom dans `VIEWS` (`js/core.js`), un module dans `js/vues/` importé par `js/app.js`.
+- HTML statique, et du JavaScript seulement pour ce qui est interactif.
+- Images en WebP à deux tailles (`srcset`), chargées à la demande.
+- Transitions de page natives : le portrait d'une carte s'agrandit en fiche.
+- Polices locales.
 
-## Droits
+## Images
 
-- **Portraits** : œuvres d'illustrateurs publiées sur Wikimedia Commons sous licence Creative Commons ou dans le domaine public.
-  Chaque portrait est crédité dans sa fiche et dans le chapitre « Crédits » (auteur, licence, lien vers l'original).
-  Les licences CC BY-SA imposent de créditer l'auteur et de partager les modifications sous la même licence.
-- **Silhouettes, décors animés et textes** : originaux. Les dialogues du livre sont résumés, jamais recopiés : l'œuvre de Tolkien est protégée.
-- **Films** : rien n'est hébergé ici. Les extraits et bandes-annonces sont ceux que Warner Bros., New Line Cinema et
-  Prime Video publient sur YouTube, lus dans le lecteur YouTube sans cookies ; les répliques sont de courtes citations.
-- **Polices** : SIL Open Font License.
-- Site non officiel, sans lien avec le Tolkien Estate, HarperCollins, Middle-earth Enterprises, Warner Bros., New Line Cinema ou Amazon.
+- **Portraits peints, paysages et objets** : peints par IA (Figma AI) pour ce site, d'après les descriptions des livres, dans un style commun.
+- **Illustrations libres** : œuvres d'artistes sous licence libre (Wikimedia Commons), créditées sur chaque fiche et sur `/credits/`.
+- **Films** : vignettes et extraits officiels publiés sur YouTube par les studios, lus avec le lecteur YouTube sans cookies.
 
-Sources de vérification : Tolkien Gateway, The Encyclopedia of Arda, Tolkiendil, Ardalambion, concordance Ledoux-Lauzon de JRRVF.
+Projet de fan, non commercial. Œuvres de J.R.R. Tolkien © The Tolkien Estate ; films © New Line Cinema / Warner Bros., Amazon MGM Studios.
