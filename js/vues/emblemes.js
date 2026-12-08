@@ -1,9 +1,11 @@
 /* Emblèmes animés en ombre (boîte 120 × 120), pour les dieux et les objets.
    Chaque clé correspond à une entrée de data/dieux.js ou data/objets.js. Encre : #140907 ; lumière : #fff3d6. */
-const L="#fff3d6",K="#140907";
-const em=(inner)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="${K}">${inner}</g></svg>`;
-const wavy=(y,a,cls="")=>`<path d="M-20 ${y}q10 -${a} 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="${K}" stroke-width="4" class="wave ${cls}"/>`;
-const EMB={
+import {star4} from "../core.js";
+import {smoke} from "./monde.js";
+export const L="#fff3d6",K="#140907";
+export const em=(inner)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="${K}">${inner}</g></svg>`;
+export const wavy=(y,a,cls="")=>`<path d="M-20 ${y}q10 -${a} 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="${K}" stroke-width="4" class="wave ${cls}"/>`;
+export const EMB={
 eru:`<circle cx="60" cy="60" r="54" fill="url(#glow)" class="pulse"/><g class="spin" style="animation-duration:40s" stroke="${K}" stroke-width="2">${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M${60+Math.cos(a)*24} ${60+Math.sin(a)*24}L${60+Math.cos(a)*(i%2?40:52)} ${60+Math.sin(a)*(i%2?40:52)}"/>`}).join("")}</g><circle cx="60" cy="60" r="14" fill="${L}"/>`,
 manwe:`<g class="bob"><use href="#eagle" x="8" y="30" width="104" height="44"/></g><path d="M8 92q14-8 28 0t28 0t28 0" fill="none" stroke="${K}" stroke-width="3" class="flow"/><path d="M20 104q12-6 24 0t24 0t24 0" fill="none" stroke="${K}" stroke-width="3" class="flow" style="animation-delay:-.5s"/>`,
 varda:`${[[60,22,10],[30,40,7],[90,40,7],[20,70,5],[100,70,5],[45,62,8],[75,62,8],[60,92,6]].map(([x,y,r],i)=>`<path d="${star4(x,y,r)}" fill="${L}" class="tw" style="animation-delay:${-i*.35}s"/>`).join("")}<path d="M10 110Q60 70 110 110" fill="none" stroke="${K}" stroke-width="3"/>`,

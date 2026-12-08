@@ -1,0 +1,10 @@
+{
+  "name": "Le Livre Rouge de la Terre du Milieu",
+  "short_name": "Livre Rouge",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#120c0a",
+  "theme_color": "#120c0a",
+  "icons": [{"src": "img/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

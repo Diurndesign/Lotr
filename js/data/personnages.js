@@ -1,6 +1,6 @@
 /* Données : personnages. Ajoutez des entrées en suivant le format indiqué en commentaire. */
 /* [nom, peuple, variantes, notice] */
-const PP=[
+export const PP=[
 ["Eru Ilúvatar","ainur","L'Unique, le Père de Tout","Le Dieu unique de l'œuvre. Il crée les Ainur, donne l'être à leur musique et se réserve la création des Elfes et des Hommes."],
 ["Manwë Súlimo","ainur","Roi des Valar","Seigneur des vents et de l'air, le plus proche de la pensée d'Eru. Les Aigles sont ses messagers. Frère de Melkor dans la pensée d'Ilúvatar."],
 ["Varda Elentári","ainur","Elbereth, Gilthoniel","Reine des Étoiles, épouse de Manwë. Les Elfes l'invoquent plus que tout autre Vala ; même les Nazgûl craignent son nom."],
@@ -62,5 +62,5 @@ const PP=[
 ["Smaug","autre","Le Doré, le Terrible","Dernier grand dragon de la Terre du Milieu, couché sur l'or d'Erebor pendant près de deux siècles."],
 ["Le Roi-Sorcier","autre","Seigneur des Nazgûl, Roi d'Angmar","Chef des Neuf. Il poignarde Frodon à Montagne-Venteuse et brise la porte de Minas Tirith."]
 ];
-const PPK={ainur:"Ainur",elfe:"Elfes",homme:"Hommes",hobbit:"Hobbits",nain:"Nains",autre:"Autres êtres"};
+export const PPK={ainur:"Ainur",elfe:"Elfes",homme:"Hommes",hobbit:"Hobbits",nain:"Nains",autre:"Autres êtres"};
 

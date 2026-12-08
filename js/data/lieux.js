@@ -1,6 +1,6 @@
 /* Données : lieux. Ajoutez des entrées en suivant le format indiqué en commentaire. */
 /* [nom, région, sens, notice] */
-const PL=[
+export const PL=[
 ["Valinor","Aman","terre des Valar","Royaume des Valar au-delà de la mer, retiré des cercles du monde après la Chute de Númenor."],
 ["Tirion","Aman","grande tour de guet","Cité des Noldor et des Vanyar sur la colline de Túna."],
 ["Tol Eressëa","Aman","l'Île Solitaire","Île au large de Valinor où vivent les Teleri ; Avallónë est son port."],

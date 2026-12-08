@@ -1,5 +1,5 @@
 /* Données : tolkien. Ajoutez des entrées en suivant le format indiqué en commentaire. */
-const LIFE=[
+export const LIFE=[
 ["1892","Naissance le 3 janvier à Bloemfontein, dans l'État libre d'Orange, où son père dirige une banque."],
 ["1895","Retour en Angleterre avec sa mère Mabel et son frère Hilary. Ils vivent ensuite à Sarehole, près de Birmingham, futur modèle de la Comté."],
 ["1896","Mort de son père en Afrique du Sud."],
@@ -22,7 +22,7 @@ const LIFE=[
 ["1973","Meurt le 2 septembre. Il repose avec Edith à Wolvercote, à Oxford."]
 ];
 
-const AN=[
+export const AN=[
 ["Lúthien et Beren sur la tombe","En 1917, dans un bois près de Roos, Edith danse pour lui dans une clairière de ciguë. Il en tire la rencontre de Beren et Lúthien. Sur leur tombe, sous leurs noms, sont gravés Lúthien et Beren."],
 ["Une phrase sur une copie","Vers 1930, en corrigeant des copies d'examen, il trouve une page laissée blanche et y griffonne la première phrase du Hobbit, sur un trou où vivait un hobbit. Il dit ne pas savoir alors ce qu'était un hobbit."],
 ["Le rapport d'un enfant","L'éditeur Stanley Unwin fait lire le manuscrit du Hobbit à son fils Rayner, 10 ans, payé un shilling. Son avis enthousiaste décide de la publication."],
@@ -49,7 +49,7 @@ const AN=[
 ["Les Aigles","La question de savoir pourquoi les Aigles n'ont pas porté l'Anneau en Mordor revient sans cesse. Chez Tolkien, ce sont des envoyés de Manwë qui n'agissent pas sur commande, et Sauron surveillait le ciel."]
 ];
 
-const BIB=[
+export const BIB=[
 ["1937","Le Hobbit","The Hobbit","Retraduit par Lauzon en 2012."],
 ["1945","Feuille, de Niggle","Leaf by Niggle",""],
 ["1949","Le Fermier Gilles de Ham","Farmer Giles of Ham",""],

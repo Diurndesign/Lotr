@@ -1,10 +1,10 @@
 /* Données : histoire. Ajoutez des entrées en suivant le format indiqué en commentaire. */
-const AGES={M:["Avant le Soleil","Musique, Lampes et Arbres"],F:["Premier Âge","590 ans"],S:["Deuxième Âge","3441 ans"],T:["Troisième Âge","3021 ans"],Q:["Quatrième Âge","ouvert"]};
-const RN={F:"I",S:"II",T:"III",Q:"IV"};
-const OFF={F:0,S:590,T:4031,Q:7052},TOT=7272;
+export const AGES={M:["Avant le Soleil","Musique, Lampes et Arbres"],F:["Premier Âge","590 ans"],S:["Deuxième Âge","3441 ans"],T:["Troisième Âge","3021 ans"],Q:["Quatrième Âge","ouvert"]};
+export const RN={F:"I",S:"II",T:"III",Q:"IV"};
+export const OFF={F:0,S:590,T:4031,Q:7052},TOT=7272;
 
 /* [âge, date, titre, texte, année dans l'âge, repère sur la frise] */
-const EV=[
+export const EV=[
 ["M","Avant le temps","L'Ainulindalë","Eru Ilúvatar propose aux Ainur des thèmes de musique. Melkor y mêle sa propre discorde ; Eru en tire un troisième thème plus grand encore, puis donne l'être à la vision : Eä, le Monde qui Est.",null],
 ["M","Les premiers jours","Les Valar entrent en Arda","Une partie des Ainur descend dans le Monde pour le façonner. Melkor défait sans cesse leur travail, jusqu'à ce que Tulkas le Fort vienne en riant et le fasse fuir.",null],
 ["M","Années des Lampes","Illuin et Ormal","Aulë forge deux grandes Lampes pour éclairer la Terre ; les Valar vivent sur l'île d'Almaren. Melkor renverse les Lampes, la terre se brise et les Valar se retirent à l'Ouest.",null],

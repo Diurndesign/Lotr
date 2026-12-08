@@ -1,6 +1,6 @@
 /* Données : langues. Ajoutez des entrées en suivant le format indiqué en commentaire. */
 /* [mot, langue, sens, remarque] */
-const LX=[
+export const LX=[
 ["Arda","Q","le royaume, la Terre","Le monde des Elfes et des Hommes."],
 ["Eä","Q","qu'elle soit ; l'Univers","Le mot d'Eru qui donne l'être au Monde."],
 ["Ainur","Q","les Saints","Sing. Ainu. Esprits nés de la pensée d'Eru."],
@@ -149,5 +149,5 @@ const LX=[
 ["Ezellohar","V","la colline verte","Où poussaient les Deux Arbres ; quenya Corollairë."],
 ["Mahanaxar","V","le Cercle du Jugement","Où siègent les Valar."]
 ];
-const LG={Q:["Quenya","Haut-elfique des Noldor exilés, langue savante et cérémonielle. Inspiré du finnois, du latin et du grec. S'écrit en Tengwar."],S:["Sindarin","Gris-elfique, langue courante des Elfes de la Terre du Milieu. Inspiré du gallois et de ses mutations de consonnes."],K:["Khuzdul","Langue secrète des Nains, à racines de trois consonnes comme les langues sémitiques. Écrite en runes Cirth."],N:["Noir Parler","Inventé par Sauron pour tous ses serviteurs. Dur, agglutinant, très peu attesté."],A:["Adûnaïque","Langue des Hommes de Númenor, ancêtre de la Langue commune."],W:["Westron","La Langue commune. Tolkien la « traduit » en anglais dans tout le livre."],R:["Rohirrique","Langue du Rohan, rendue par le vieil anglais pour montrer sa parenté avec le parler hobbit."],V:["Valarin","Langue des Valar, étrange aux oreilles des Elfes. Quelques mots seulement."]};
+export const LG={Q:["Quenya","Haut-elfique des Noldor exilés, langue savante et cérémonielle. Inspiré du finnois, du latin et du grec. S'écrit en Tengwar."],S:["Sindarin","Gris-elfique, langue courante des Elfes de la Terre du Milieu. Inspiré du gallois et de ses mutations de consonnes."],K:["Khuzdul","Langue secrète des Nains, à racines de trois consonnes comme les langues sémitiques. Écrite en runes Cirth."],N:["Noir Parler","Inventé par Sauron pour tous ses serviteurs. Dur, agglutinant, très peu attesté."],A:["Adûnaïque","Langue des Hommes de Númenor, ancêtre de la Langue commune."],W:["Westron","La Langue commune. Tolkien la « traduit » en anglais dans tout le livre."],R:["Rohirrique","Langue du Rohan, rendue par le vieil anglais pour montrer sa parenté avec le parler hobbit."],V:["Valarin","Langue des Valar, étrange aux oreilles des Elfes. Quelques mots seulement."]};
 

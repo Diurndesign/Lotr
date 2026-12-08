@@ -1,6 +1,6 @@
 /* Les puissances. [clé d'emblème, nom, titre, groupe, domaine, demeure, conjoint, récit]
    L'emblème correspondant est dessiné dans js/vues/emblemes.js (EMB[clé]). */
-const GODS=[
+export const GODS=[
 ["eru","Eru Ilúvatar","L'Unique, Père de Tout","Eru","Créateur de toutes choses","Hors du monde, dans les Salles Intemporelles","—","Il crée les Ainur par la pensée et leur donne des thèmes de musique. Après la Création, il n'intervient en personne que rarement : il adopte les Nains d'Aulë, et il change la forme du monde à la Chute de Númenor. Le secret de la Flamme Impérissable, qui donne l'être, n'appartient qu'à lui."],
 ["manwe","Manwë Súlimo","Roi des Valar, le Roi Ancien","Aratar","Les airs, les vents, les nuages","Le sommet du Taniquetil","Varda","Le plus proche de la pensée d'Eru, frère de Melkor dans cette pensée. Depuis son trône, il voit plus loin que tous, et les Aigles lui rapportent ce qui se passe en Terre du Milieu. Son défaut : il ne comprend pas le mal, d'où sa clémence envers Melkor."],
 ["varda","Varda Elentári","Reine des Étoiles, Elbereth","Aratar","La lumière, les étoiles","Le Taniquetil, avec Manwë","Manwë","Elle a allumé les étoiles, puis les a ravivées pour l'éveil des Elfes. Melkor la craint plus que tous les autres. Les Elfes l'invoquent dans leurs chants, et son nom fait reculer les Nazgûl."],

@@ -1,6 +1,6 @@
 /* Données : lignees. Ajoutez des entrées en suivant le format indiqué en commentaire. */
 /* arbres : texte indenté, « nom | note » ; « … » = générations résumées */
-const TR={
+export const TR={
 "Maison de Finwë":["Les rois des Noldor. Gil-galad est ici fils de Fingon, comme dans Le Silmarillion ; Tolkien l'a ensuite rattaché à la lignée de Finarfin.",`
 Finwë | premier roi des Noldor, tué par Morgoth
   ⚭ Míriel
@@ -154,5 +154,5 @@ Eru Ilúvatar
   Melkor | rayé des Valar
     Les Balrogs, Gothmog`]
 };
-const parseTree=t=>{const root=[null,null,[]],st=[[-1,root]];t.split("\n").filter(l=>l.trim()).forEach(l=>{const d=l.search(/\S/),[n,x]=l.trim().split(" | ");const nd=[n,x||"",[]];while(st[st.length-1][0]>=d)st.pop();st[st.length-1][1][2].push(nd);st.push([d,nd])});return root[2][0]};
+export const parseTree=t=>{const root=[null,null,[]],st=[[-1,root]];t.split("\n").filter(l=>l.trim()).forEach(l=>{const d=l.search(/\S/),[n,x]=l.trim().split(" | ");const nd=[n,x||"",[]];while(st[st.length-1][0]>=d)st.pop();st[st.length-1][1][2].push(nd);st.push([d,nd])});return root[2][0]};
 
