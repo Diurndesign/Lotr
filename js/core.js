@@ -10,6 +10,9 @@ export const rnd=()=>(_sd=_sd*16807%2147483647)/2147483647;
 export const rr=(a,b)=>a+rnd()*(b-a);
 export const star4=(x,y,r)=>`M${x} ${y-r}L${x+r*.22} ${y-r*.22}L${x+r} ${y}L${x+r*.22} ${y+r*.22}L${x} ${y+r}L${x-r*.22} ${y+r*.22}L${x-r} ${y}L${x-r*.22} ${y-r*.22}Z`;
 export const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Mode allégé : téléphones, petites machines ou économiseur de données. Les décors animés en continu s'arrêtent. */
+export const lite=matchMedia("(pointer:coarse)").matches||(navigator.hardwareConcurrency||8)<=4||!!navigator.connection?.saveData;
+if(lite)document.documentElement.classList.add("lite");
 
 export const VIEWS=["accueil","monde","creation","dieux","personnages","peuples","objets","films","histoire","lignees","langues","scenes","tolkien","quiz","credits"];
 const TITLES={accueil:"",monde:"Le monde",creation:"La création",dieux:"Les dieux",personnages:"Personnages",peuples:"Qui est qui",objets:"Les objets",films:"Les films",histoire:"Chronologie",lignees:"Lignées",langues:"Langues",scenes:"Scènes",tolkien:"Tolkien",quiz:"Quiz",credits:"Crédits"};
@@ -20,9 +23,21 @@ const route=()=>location.hash.slice(1).split("/");
 export const curView=()=>VIEWS.includes(route()[0])?route()[0]:"accueil";
 export const hashArg=()=>decodeURIComponent(route()[1]||"");
 export const slug=s=>nrm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+/* Construction différée : chaque vue n'est bâtie qu'au moment où on l'ouvre (ou pendant un temps mort du navigateur). */
+const LAZY=new Map();
+export const lazy=(views,fn)=>{const w={fn,done:false};views.forEach(v=>LAZY.set(v,w))};
+const run=w=>{if(w&&!w.done){w.done=true;w.fn()}};
+export const ensure=v=>run(LAZY.get(v));
+export const ensureAll=()=>new Set(LAZY.values()).forEach(run);
+/* Bâtit les vues restantes une à une, sans bloquer l'affichage. */
+export function buildIdle(){
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,120));
+  const step=()=>{const w=[...new Set(LAZY.values())].find(w=>!w.done);if(!w)return;run(w);idle(step,{timeout:4000})};
+  setTimeout(()=>idle(step,{timeout:4000}),1500);
+}
 let shown="";
 export function show(){
-  const v=curView(),same=v===shown;shown=v;
+  const v=curView(),same=v===shown;shown=v;ensure(v);
   $$(".view").forEach(s=>s.hidden=s.dataset.v!==v);
   document.documentElement.dataset.view=v;
   $$("[data-nav]").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});

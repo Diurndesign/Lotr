@@ -1,7 +1,7 @@
 /* Effets visuels : apparitions au défilement, cartes inclinables, lanterne, compteurs, braises du héros,
    parallaxe, en-tête et barre de lecture. Tout passe par CSS (transform/opacity, composités par le GPU)
    et un seul requestAnimationFrame par effet, suspendu dès qu'il n'est plus visible. */
-import {$,$$,reduced} from "./core.js";
+import {$,$$,reduced,lite} from "./core.js";
 
 /* ---------- Apparitions au défilement ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
@@ -57,7 +57,7 @@ export function embers(canvas){
   const ctx=canvas.getContext("2d");let W=0,H=0,dpr=1,run=false,raf=0;const P=[];
   const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
   const spawn=(p={})=>Object.assign(p,{x:W*(.45+Math.random()*.6),y:H+Math.random()*H*.3,r:.6+Math.random()*2.2,vy:.25+Math.random()*.9,vx:-.15+Math.random()*.3,ph:Math.random()*6.28,life:0,max:300+Math.random()*500});
-  const N=()=>Math.round(Math.min(90,W/16));
+  const N=()=>Math.round(lite?Math.min(28,W/26):Math.min(90,W/16));
   const tick=()=>{
     ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation="lighter";
     while(P.length<N())P.push(spawn());
@@ -79,12 +79,12 @@ export function embers(canvas){
 
 /* ---------- Parallaxe du héros : pointeur et défilement ---------- */
 export function parallax(hero){
-  if(reduced)return;
+  if(reduced||lite)return;
   let px=0,py=0,sy=0,queued=false;
   const apply=()=>{queued=false;hero.style.setProperty("--px",px.toFixed(1)+"px");hero.style.setProperty("--py",py.toFixed(1)+"px");hero.style.setProperty("--sy",sy.toFixed(1)+"px")};
   const q=()=>{if(!queued){queued=true;requestAnimationFrame(apply)}};
   hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*-40;py=((e.clientY-r.top)/r.height-.5)*-16;q()},{passive:true});
-  addEventListener("scroll",()=>{if(hero.offsetParent===null)return;sy=Math.min(scrollY,innerHeight)*.5;q()},{passive:true});
+  addEventListener("scroll",()=>{const n=Math.round(Math.min(scrollY,innerHeight)*.5);if(n===sy||hero.offsetParent===null)return;sy=n;q()},{passive:true});
 }
 
 /* ---------- Ouverture : l'anneau se forge, puis le rideau se lève ---------- */
@@ -93,7 +93,7 @@ export function intro(){
   if(reduced||sessionStorage.getItem("intro")){el.remove();return}
   sessionStorage.setItem("intro","1");
   const root=document.documentElement,t0=performance.now();root.classList.add("intro-on");
-  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{
-    setTimeout(()=>{el.classList.add("done");root.classList.remove("intro-on");setTimeout(()=>el.remove(),900)},Math.max(0,1300-(performance.now()-t0)));
+  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]).then(()=>{
+    setTimeout(()=>{el.classList.add("done");root.classList.remove("intro-on");setTimeout(()=>el.remove(),900)},Math.max(0,650-(performance.now()-t0)));
   });
 }

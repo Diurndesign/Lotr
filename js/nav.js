@@ -90,12 +90,12 @@ export function initNav(){
   addEventListener("resize",()=>{measure();moveInd(active(),true);if(libOpen)setLib(true)},{passive:true});
 
   /* défilement : en-tête flottant, île réduite quand on descend, anneau du logo = progression */
-  let y0=scrollY,queued=false;const root=document.documentElement,totop=$("#totop");
+  let y0=scrollY,queued=false,lastP=-1;const root=document.documentElement,totop=$("#totop"),ring=$(".brand .logo .pr");
   const upd=()=>{queued=false;const y=scrollY,max=root.scrollHeight-innerHeight;
     top.classList.toggle("scrolled",y>24);
     const mini=mobile.matches&&!isOpen&&y>140&&y>y0;if(mini!==top.classList.contains("mini")){top.classList.toggle("mini",mini);requestAnimationFrame(measure)}
     if(Math.abs(y-y0)>6)y0=y;
-    root.style.setProperty("--p",max>0?(y/max).toFixed(4):0);totop.classList.toggle("on",y>innerHeight*.9);
+    const pc=max>0?Math.round(y/max*200)/2:0;if(ring&&pc!==lastP){lastP=pc;ring.style.strokeDashoffset=100-pc}totop.classList.toggle("on",y>innerHeight*.9);
     if(libOpen&&!reduced)setLib(true);
   };
   addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(upd)}},{passive:true});

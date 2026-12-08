@@ -19,7 +19,7 @@ img{max-width:100%;display:block}
 .skip:focus{top:12px}
 
 /* ---------- Boutons ---------- */
-.btn{--b:var(--line);display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid #f3d39a55;color:var(--ink);text-decoration:none;font:600 13px/1 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;background:#140907a6;backdrop-filter:blur(6px);cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),border-color .3s,color .3s}
+.btn{--b:var(--line);display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid #f3d39a55;color:var(--ink);text-decoration:none;font:600 13px/1 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;background:#140907a6;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),border-color .3s,color .3s}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,var(--gold2),var(--gold) 45%,#b4442c);transform:translateX(-101%);transition:transform .5s var(--ease)}
 .btn:hover{transform:translateY(-2px);border-color:var(--gold2);color:#140907}
 .btn:hover::before{transform:none}
@@ -40,7 +40,7 @@ main{padding-top:var(--hh)}
 .top.scrolled .shell{width:min(1240px,100% - 28px);height:60px;margin-top:10px;border-radius:999px;padding:0 10px 0 16px;background:#160e0bd9;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-color:#f3d39a26;box-shadow:0 18px 50px -16px #000e,inset 0 1px 0 #fff1}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;flex:none}
 .brand .logo{width:40px;height:40px;flex:none;transition:transform 1.2s var(--ease),width .5s var(--ease),height .5s var(--ease);overflow:visible}
-.brand .logo .pr{stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0) * 100);filter:drop-shadow(0 0 3px #ff7a3c)}
+.brand .logo .pr{stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 3px #ff7a3c)}
 .brand:hover .logo{transform:rotate(180deg)}
 .brand b{display:block;font:400 clamp(21px,2vw,26px)/1 "IM Fell English",serif;white-space:nowrap}
 .brand i{display:block;font:400 10.5px/1.4 Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-style:normal;margin-top:3px;white-space:nowrap;transition:opacity .3s,max-height .4s var(--ease);max-height:20px;overflow:hidden}
@@ -120,6 +120,7 @@ nav.tabs a.film{color:var(--gold2)}
   .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .mgrid a{position:relative;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px;border-radius:16px;background:#ffffff08;border:1px solid #f3d39a1c;color:var(--ink);text-decoration:none;overflow:hidden}
   .mgrid a svg{grid-row:1/3;width:34px;height:34px;fill:var(--gold);opacity:.9}
+  .mgrid a img{grid-row:1/3;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid #f3d39a55}
   .mgrid a b{font:400 17px/1.1 "IM Fell English",serif;color:var(--lit)}
   .mgrid a small{font-size:12.5px;color:var(--mut);line-height:1.25}
   .mgrid a.wide{grid-column:1/-1;background:linear-gradient(110deg,#7e1b2155,#d9a95b22);border-color:#f3d39a40}
@@ -192,7 +193,9 @@ h2 .em{color:var(--gold2);font-style:italic}
 .chap p{font-size:15px;color:var(--mut);margin:0}
 .chap::after{content:"→";position:absolute;right:18px;bottom:18px;color:var(--gold2);font-size:20px;opacity:0;transform:translateX(-8px);transition:.4s var(--ease)}
 .chap:hover{transform:translateY(-6px);border-color:#f3d39a66;box-shadow:0 30px 60px -30px #ff6a2a66}
-.chap:hover .art svg{transform:scale(1.07)}
+.chap:hover .art svg,.chap:hover .art img{transform:scale(1.07)}
+.chap .art.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.chap .art.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#1a110ecc)}
 .chap:hover::after{opacity:1;transform:none}
 .marquee{--gap:16px;overflow:hidden;padding:12px 0 clamp(40px,6vw,80px);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee .track{display:flex;gap:var(--gap);width:max-content;animation:marq 70s linear infinite}
@@ -207,7 +210,18 @@ h2 .em{color:var(--gold2);font-style:italic}
 .ph{position:relative;overflow:hidden;background:var(--paper);color:#140907}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .6s;opacity:0}
 .ph img.ok{opacity:1}
-.ph>svg{position:absolute;left:50%;bottom:0;height:86%;width:auto;transform:translateX(-50%)}
+/* sans image : un médaillon peint aux couleurs du peuple, avec les initiales (plus de silhouettes) */
+.ph.none{display:grid;place-items:center;background:radial-gradient(ellipse 80% 70% at 50% 35%,#ffd79a 0,#e08a3c 38%,#7a2416 78%,#2a0d09 100%)}
+.ph.none.g-elfe{background:radial-gradient(ellipse 80% 70% at 50% 35%,#f4f0da 0,#9fb7a0 40%,#2f4a3b 80%,#101a14 100%)}
+.ph.none.g-ainur{background:radial-gradient(ellipse 80% 70% at 50% 35%,#fffbe8 0,#d8c48c 38%,#5a4a2a 80%,#1a140a 100%)}
+.ph.none.g-nain{background:radial-gradient(ellipse 80% 70% at 50% 35%,#ffd27a 0,#b0662a 40%,#4a2410 80%,#160a05 100%)}
+.ph.none.g-homme{background:radial-gradient(ellipse 80% 70% at 50% 35%,#e9e2d0 0,#8d97a8 40%,#2e3646 80%,#0e1118 100%)}
+.ph .ini{font:400 clamp(44px,9vw,96px)/1 "IM Fell English",serif;color:#fff6e4;text-shadow:0 2px 18px #0008;letter-spacing:.02em;margin-top:-12%}
+.ph.film .ftag{position:absolute;left:10px;top:10px;z-index:2;padding:3px 8px;border-radius:999px;background:#0b0706cc;color:#f3d39a;font:600 10px/1.4 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
+/* images de film : on garde les trois quarts du haut (le visage), la bande du bas porte souvent le logo de la chaîne */
+.ph.film img{height:134%;object-fit:cover}
+.dlg .ph.film img{bottom:auto;height:134%}
+.mq .ph.film .ftag,.mini .ftag,#pcard .ftag{display:none}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#120c0acc);pointer-events:none}
 
 /* ---------- Galerie des personnages ---------- */

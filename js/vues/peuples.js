@@ -3,14 +3,29 @@ import {$,$$,addSearch,esc,goto,onShow,reduced} from "../core.js";
 import {PP,PPK} from "../data/personnages.js";
 import {LINE} from "../data/peuples.js";
 import {RELS} from "../data/relations.js";
-import {DUN,symOf,portrait,portraitOf,imgSrc,ficheHash} from "../ui.js";
-export const SYM_W={ent:150/430,troll:140/300,dun:60/195,elf:60/200,man:60/190,orc:80/160,dwarf:80/140,hob:50/110};
+import {DUN,portrait,portraitOf,imgSrc,ficheHash,initials} from "../ui.js";
+import {yt} from "../data/films.js";
+/* Chaque peuple est montré par un de ses visages, à sa taille réelle : 100 px pour un mètre. */
+const REP={ent:"Sylvebarbe",troll:{yt:"TeSzBaedb2Y",pos:"33% 30%"},dun:"Aragorn II",elf:"Galadriel",man:"Théoden",orc:{yt:"F2lYEznydXE",pos:"72% 30%"},dwarf:"Gimli",hob:"Frodon"};
 export let lineK="hob";
+/* Image cadrée dans une forme (cercle ou carte) : illustration ou vignette de film centrée sur le visage. */
+/* Les <image> SVG ne se chargent pas paresseusement : tant que la vue est cachée, l'adresse attend dans data-h. */
+const shown=()=>!document.querySelector('.view[data-v="peuples"]')?.hidden;
+const H_=()=>shown()?"href":"data-h";
+const hydrate=()=>document.querySelectorAll('.view[data-v="peuples"] image[data-h]').forEach(i=>{i.setAttribute("href",i.dataset.h);i.removeAttribute("data-h")});
+addEventListener("viewchange",e=>{if(e.detail==="peuples")hydrate()});
+export function svgPic(p,x,y,w,h,clip,small){
+  if(p.yt){const H=h*1.34,W=H*16/9,fx=parseFloat(p.pos||"50")/100,ix=Math.min(x,Math.max(x+w-W,x+w/2-fx*W));
+    return `<image ${H_()}="${small?yt(p.yt,"mqdefault"):yt(p.yt)}" x="${ix.toFixed(1)}" y="${y}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="none" clip-path="url(#${clip})"/>`}
+  return `<image ${H_()}="${imgSrc(p,small?400:800)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${clip})"/>`;
+}
 export function drawLine(){
-  let x=90,figs="";const g=470;
-  LINE.forEach((p,i)=>{const h=p[2]*100,w=h*SYM_W[p[0]];figs+=`<g class="fig" data-k="${p[0]}"><use href="#${p[0]}" x="${x}" y="${g-h}" width="${w}" height="${h}" class="bob" style="animation-delay:${-i*.4}s;animation-duration:${3+i*.3}s"/><text x="${x+w/2}" y="494" text-anchor="middle">${esc(p[1])}</text></g>`;x+=w+(i<2?30:38)});
+  let x=90,figs="",defs="";const g=470;
+  LINE.forEach((p,i)=>{const h=p[2]*100,w=Math.max(50,h*.42),r=REP[p[0]],pic=typeof r==="string"?portraitOf(r):r;
+    defs+=`<clipPath id="lc${i}"><rect x="${x}" y="${g-h}" width="${w}" height="${h}" rx="${Math.min(18,w/3)}"/></clipPath>`;
+    figs+=`<g class="fig" data-k="${p[0]}"><rect class="fr" x="${x}" y="${g-h}" width="${w}" height="${h}" rx="${Math.min(18,w/3)}"/>${pic?svgPic(pic,x,g-h,w,h,"lc"+i,!pic.yt):""}<rect class="bd" x="${x}" y="${g-h}" width="${w}" height="${h}" rx="${Math.min(18,w/3)}"/><text x="${x+w/2}" y="494" text-anchor="middle">${esc(p[1])}</text></g>`;x+=w+(i<2?30:34)});
   let ticks="";for(let m=0;m<=4;m++)ticks+=`<path d="M34 ${g-m*100}h14" stroke="#140907" stroke-width="2"/><text x="56" y="${g-m*100+7}">${m} m</text>`;
-  $("#line").innerHTML=`<svg viewBox="0 0 1050 500" preserveAspectRatio="xMidYMid meet"><rect x="0" y="${g}" width="1050" height="40" fill="#140907"/><path d="M40 ${g}V${g-430}" stroke="#140907" stroke-width="2"/>${ticks}<g fill="#140907" class="drift" style="--d:-260px;animation-duration:20s"><use href="#eagle" x="900" y="40" width="110" height="44" class="bob"/></g><g fill="#140907">${figs}</g></svg>`;
+  $("#line").innerHTML=`<svg viewBox="0 0 1050 500" preserveAspectRatio="xMidYMid meet"><defs>${defs}</defs><rect x="0" y="${g}" width="1050" height="40" fill="#140907"/><path d="M40 ${g}V${g-430}" stroke="#140907" stroke-width="2"/>${ticks}<g>${figs}</g></svg>`;
   $("#linechips").innerHTML=LINE.map(p=>`<button class="chip" type="button" data-k="${p[0]}">${esc(p[1])}</button>`).join("");
 }
 export function lineCard(k){
@@ -31,8 +46,8 @@ export function egoDraw(anim){
   const svg=$("#net"),W=svg.clientWidth||800,H=svg.clientHeight||560;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const cx=W/2,cy=H/2-8,nb=nbrs(egoN).slice(0,10),sm=W<560,rn=sm?22:28,rc=sm?40:54,Rx=W*.5-(sm?48:100),Ry=H*.5-58;
   const pos=nb.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(nb.length,1);return [cx+Math.cos(a)*Rx,cy+Math.sin(a)*Ry]});
-  const node=(n,r,rel,c)=>`<g class="nd${c?" c":""}" data-pp="${esc(n)}" style="transform:translate(${cx}px,${cy}px)"><circle r="${r}"/>${portraitOf(n)?`<image href="${imgSrc(portraitOf(n),400)}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMin slice" clip-path="url(#cpc)"/><circle r="${r}" fill="none"/>`:`<use href="#${symOf(n)}" x="${-r*.72}" y="${-r*.8}" width="${r*1.44}" height="${r*1.5}" fill="#140907"/>`}<text y="${r+17}" text-anchor="middle"${c?' style="font-size:17px;font-weight:600"':""}>${esc(shortN(n))}</text>${rel?`<text class="r" y="${r+32}" text-anchor="middle">${esc(rel)}</text>`:""}</g>`;
-  svg.innerHTML=`<defs><clipPath id="cpc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs>`+pos.map(p=>`<line class="edge" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(0)}" y2="${p[1].toFixed(0)}" style="opacity:0"/>`).join("")+nb.map(x=>node(x[0],rn,x[1])).join("")+node(egoN,rc,"",1);
+  const node=(n,r,rel,c)=>{const p=portraitOf(n);return `<g class="nd${c?" c":""}" data-pp="${esc(n)}" style="transform:translate(${cx}px,${cy}px)"><circle r="${r}"/>${p?svgPic(p,-r,-r,2*r,2*r,"c"+r,!c):`<text class="ini" y="${r*.3}" text-anchor="middle" style="font-size:${r*.8}px">${esc(initials(n))}</text>`}<circle class="o" r="${r}"/><text y="${r+17}" text-anchor="middle"${c?' style="font-size:17px;font-weight:600"':""}>${esc(shortN(n))}</text>${rel?`<text class="r" y="${r+32}" text-anchor="middle">${esc(rel)}</text>`:""}</g>`};
+  svg.innerHTML=`<defs><clipPath id="c${rn}"><circle r="${rn}"/></clipPath><clipPath id="c${rc}"><circle r="${rc}"/></clipPath></defs>`+pos.map(p=>`<line class="edge" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(0)}" y2="${p[1].toFixed(0)}" style="opacity:0"/>`).join("")+nb.map(x=>node(x[0],rn,x[1])).join("")+node(egoN,rc,"",1);
   const go=()=>{$$("#net .edge").forEach(e=>e.style.opacity=".55");$$("#net .nd:not(.c)").forEach((g,i)=>g.style.transform=`translate(${pos[i][0].toFixed(0)}px,${pos[i][1].toFixed(0)}px)`)};
   if(anim&&!reduced)requestAnimationFrame(()=>requestAnimationFrame(go));else{$$("#net .nd").forEach(g=>g.style.transition="none");go()}
 }

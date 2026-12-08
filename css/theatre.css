@@ -208,12 +208,18 @@ nav.tabs .sep{flex:none;align-self:center;font-size:13px;color:#f3d6d2;padding:0
 #line svg{width:100%;height:100%;display:block}
 #line text{font-size:22px}
 .fig{cursor:pointer}
-.fig:hover use,.fig.on use{fill:#3b0c0c}
+.fig .fr{fill:#140907}
+.fig .bd{fill:none;stroke:#140907;stroke-width:3;transition:stroke .3s,stroke-width .3s}
+.fig:hover .bd,.fig.on .bd{stroke:#b3261e;stroke-width:5}
+.fig image{transition:opacity .3s}
+#line .fig:not(.on) image{opacity:.86}
 #netbox{height:min(68svh,620px);min-height:440px}
 #net{width:100%;height:100%;display:block}
 .nd{transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .nd circle{fill:#ffe1a8;stroke:#140907;stroke-width:2}
 .nd.c circle{stroke-width:3}
+.nd circle.o{fill:none}
+.nd text.ini{font-family:"IM Fell English",serif;fill:#7a2416;stroke:none}
 .nd text{font-family:"Source Serif 4",Georgia,serif;font-size:14px;fill:#140907;stroke:#f7c58a;stroke-width:4px;paint-order:stroke}
 .nd text.r{font-size:13px;font-style:italic}
 .edge{stroke:#140907;stroke-width:1.6;opacity:.55;transition:opacity .6s}
@@ -295,3 +301,12 @@ td.w{font:20px "IM Fell English",Georgia,serif;white-space:nowrap}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 footer a{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Mode allégé (mobile, petites machines) : les décors du théâtre restent immobiles, seule l'action choisie s'anime. */
+.lite :is(.pulse,.tw,.bob,.spin,.flow,.rise,.rock,.drift,.walk,.gallop,.leaf,.flag,.sway,.hammer,.spark,.grow,.ripple,.drop,.leap,.wave,.alt,.glint){animation:none}
+/* Puissances avec portrait : l'image remplit l'écran et le disque. */
+.feat .screen.has-pic{display:block;padding:0;min-height:0;aspect-ratio:3/4;max-height:560px}
+.feat .screen.has-pic .ph{position:absolute;inset:0}
+.feat .screen.has-pic .ph img{object-position:50% 25%}
+.lan .disc .ph{width:100%;height:100%;border-radius:50%}
+.lan .disc .ph::after,.lan .disc .ph .ftag{display:none}

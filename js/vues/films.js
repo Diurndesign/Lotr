@@ -153,8 +153,11 @@ function titleCard(v){
 
 /* ---------- La vue ---------- */
 let slide=0,slideT=0,bgOn=0;
+let pendingBg=null;
+addEventListener("viewchange",e=>{if(e.detail==="films"&&pendingBg){const s=pendingBg;pendingBg=null;setBg(s)}});
 function setBg(s){
   const bg=$("#fhbg");if(!bg)return;
+  if($('.view[data-v="films"]')?.hidden){pendingBg=s;return}
   let layers=bg.querySelectorAll("img");
   if(layers.length<2){bg.innerHTML=`<img alt=""><img alt="">`;layers=bg.querySelectorAll("img")}
   const nx=layers[1-bgOn];if(nx.dataset.v===s.v&&nx.classList.contains("on"))return;
@@ -192,7 +195,7 @@ function reel(){
   $("#reel").innerHTML=FILMS.map((f,i)=>`<li><button type="button" class="poster" data-sc="ba-${f.id}"><img src="${yt(f.tr)}" alt="" loading="lazy" decoding="async" onerror="this.src='${yt(f.tr,"hqdefault")}'"><span class="ov"><span class="k">${f.kind?esc(f.kind)+" · ":""}${f.y}${f.min?` · ${f.min} min`:""}</span><b>${esc(f.n)}</b><span class="s">${esc(f.s)}</span><span class="by">${esc(f.by)}${f.aw?` · ${esc(f.aw)}`:""}</span><span class="play">▶ Bande-annonce</span></span></button></li>`).join("");
 }
 
-export function initFilms(){
+export function initFilmsView(){
   reel();saga();results();now(QUOTED[0]);
   const sug=["précieux","passer","roi","feu","Mordor","promesse","mort","porter","Gandalf","Smaug"];
   $("#qsug").innerHTML=sug.map(w=>`<button type="button" class="chip" data-q="${w}">${w}</button>`).join("");
@@ -200,6 +203,8 @@ export function initFilms(){
   let qt=0;$("#qq").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(results,90)});
   $("#qq").addEventListener("keydown",e=>{if(e.key==="Enter"){const s=find($("#qq").value)[0];if(s){e.preventDefault();playScene(s.id)}}});
   $("#sfil").addEventListener("click",e=>{const b=e.target.closest("[data-sf]");if(!b)return;stFilter=b.dataset.sf;saga()});
+}
+export function initFilms(){
 
   /* tout élément data-sc lance sa scène ; data-st montre le lieu sur la carte */
   document.addEventListener("click",e=>{
@@ -230,8 +235,10 @@ export function initFilms(){
 
   /* mots-scènes dans le texte des chapitres, des fiches et des panneaux de la carte */
   let mt=0;const later=()=>{clearTimeout(mt);mt=setTimeout(()=>{markVisible();const dd=$("#dlg");if(dd.open)markWords(dd.querySelector(".body")||dd)},250)};
-  new MutationObserver(()=>{if(!marking)later()}).observe($("#main"),{childList:true,subtree:true});
-  new MutationObserver(()=>{if(!marking)later()}).observe($("#dlg"),{childList:true,subtree:true});
+  /* on ne réagit qu'aux blocs ajoutés (pas aux compteurs ni aux animations de texte) */
+  const grew=rs=>!marking&&rs.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.closest?.(".mot,.cine,#peek")));
+  new MutationObserver(rs=>{if(grew(rs))later()}).observe($("#main"),{childList:true,subtree:true});
+  new MutationObserver(rs=>{if(grew(rs))later()}).observe($("#dlg"),{childList:true,subtree:true});
   addEventListener("viewchange",e=>{hidePeek();banner(e.detail);later();slides(e.detail==="films")});
   addEventListener("beforeview",e=>titleCard(e.detail));
 

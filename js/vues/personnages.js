@@ -39,7 +39,7 @@ function fiche(name){
     ${(()=>{const L=scenesOf(p[0]);return L.length?`<p class="k" style="margin-top:18px">À l'écran · ${L.length} scène${L.length>1?"s":""}</p>${sceneThumbs(L,8)}`:""})()}
     ${rel.length?`<p class="k" style="margin-top:18px">Ses liens (${rel.length})</p><ul class="rels">${rel.map(([n,r])=>`<li><a class="linkp" href="${ficheHash(n)}">${esc(n)}</a> <span class="small">${esc(r)}</span></li>`).join("")}</ul>`:""}
     <div class="btnrow" style="margin-top:18px"><button class="btn" type="button" data-ego="${esc(p[0])}">Voir dans la toile des liens</button></div>
-    ${pt?creditLine(pt):`<p class="credit">Pas d'illustration libre de droits trouvée : silhouette de son peuple.</p>`}
+    ${pt?creditLine(pt):`<p class="credit">Aucune illustration libre ni image de film pour ce personnage pour l'instant.</p>`}
     <div class="nav2"><a class="chip" href="${ficheHash(prev)}" aria-label="Personnage précédent : ${esc(prev)}">← ${esc(prev)}</a><a class="chip" href="${ficheHash(next)}" aria-label="Personnage suivant : ${esc(next)}">${esc(next)} →</a></div>
   </div></div>`;
 }

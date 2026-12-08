@@ -150,4 +150,6 @@ export const SCN=[
 ];
 
 export const FILM=Object.fromEntries(FILMS.map(f=>[f.id,f]));
-export const yt=(v,q="maxresdefault")=>`https://i.ytimg.com/vi/${v}/${q}.jpg`;
+/* Vignettes officielles de YouTube, en WebP (deux fois plus légères) sauf pour les rares vidéos qui n'en ont pas. */
+const NOWEBP=new Set(["Os1G8RtqY2c","SDnYMbYB-nU","UC6sKTqfgg8","V75dMMIW2B4","Y4neBR0h39c","khK3EggW2DY","r5X-hFf6Bwo","tnwarNcu3fc","tb9kVTItw3I"]);
+export const yt=(v,q="maxresdefault")=>NOWEBP.has(v)?`https://i.ytimg.com/vi/${v}/${q}.jpg`:`https://i.ytimg.com/vi_webp/${v}/${q}.webp`;

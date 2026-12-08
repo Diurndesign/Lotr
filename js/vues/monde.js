@@ -33,8 +33,6 @@ export function drawWorld(){
   fx.push(`<circle cx="2060" cy="888" r="18" fill="url(#pale)" class="pulse"/>`);
   far.push(P("M2300 958L2352 800L2378 742L2398 712L2420 748L2446 790L2500 958Z"));
   far.push(P("M2470 958h44v-4h-44zM2474 954v-10h8v10zM2488 954v-14h10v14zM2502 954v-9h7v9z"));
-  fx.push(`<g fill="#7a3024"><use href="#dragon" x="-36" y="-18" width="72" height="36"><animateMotion dur="22s" repeatCount="indefinite" path="M2278 700a120 46 0 1 0 240 0a120 46 0 1 0 -240 0"/></use></g>`);
-  far.push(`<use href="#king" x="2958" y="898" width="18" height="60"/><use href="#king" x="2982" y="898" width="18" height="60"/>`);
   far.push(P("M3170 958L3176 900L3182 958ZM3230 958L3236 896L3242 958ZM3182 940h48v18h-48z"));
   far.push(P(ridge(3260,3600,965,60,170,40).d));
 
@@ -76,7 +74,6 @@ export function drawWorld(){
   [[985,993],[1020,992],[1196,994],[1262,990],[1007,989]].forEach(([x,y])=>fx.push(`<circle cx="${x}" cy="${y}" r="4.5" fill="#ffcf7a"/>`));
   [[1078,948],[1126,960],[1006,974],[1268,948]].forEach(([x,y],i)=>{near.push(P(`M${x} ${y+8}v-10h4v10z`));fx.push(`<g opacity=".45">${smoke(x+2,y-4,4,"#3a1410",8,12+i*3,2.2)}</g>`)});
   fx.push(`<g class="spin" style="animation-duration:8s"><circle cx="1284" cy="986" r="11" fill="none" stroke="#140907" stroke-width="3"/><path d="M1273 986h22M1284 975v22M1276 978l16 16M1292 978l-16 16" stroke="#140907" stroke-width="2"/></g>`);
-  [[1000,26,12],[1060,-30,15],[1140,34,11],[1205,-22,13],[1228,18,9],[1150,-18,10]].forEach(([x,d,t])=>near.push(`<use href="#hob" x="${x}" y="979" width="10" height="22" class="walk" style="--d:${d}px;animation-duration:${t}s"/>`));
 
   /* ---------- Bree et Montagne-Venteuse ---------- */
   near.push(P("M1305 1000Q1370 920 1440 1000Z"),P("M1360 972V940L1382 922L1404 940V972Z"));
@@ -84,14 +81,12 @@ export function drawWorld(){
   fx.push(lit(1366,946,5,6)+lit(1376,946,5,6)+lit(1388,946,5,6)+lit(1396,946,5,6)+lit(1370,958,5,6)+lit(1392,958,5,6));
   near.push(P("M1440 1000L1472 870L1478 862L1490 862L1496 870L1530 1000Z"),P("M1474 862v-9h4v9zM1486 862v-13h4v13z"));
   fx.push(`<circle cx="1483" cy="858" r="14" fill="url(#fire)" class="pulse"/>`);
-  [[1450,972],[1458,958],[1505,950],[1512,962],[1520,976]].forEach(([x,y],i)=>near.push(`<use href="#spectre" x="${x}" y="${y}" width="9" height="22" class="sway" style="animation-delay:${-i}s"/>`));
 
   /* ---------- Fondcombe ---------- */
   near.push(P("M1530 1000L1532 850L1556 838L1570 1000Z"),P("M1640 1000L1650 830L1690 820L1700 1000Z"),conifer(1544,842,34),conifer(1674,824,40),conifer(1688,824,30));
   near.push(P("M1585 1000V958L1600 944L1615 958V1000Z"),P("M1615 1000V966L1628 956L1641 966V1000Z"));
   fx.push(lit(1590,962,4,8)+lit(1597,962,4,8)+lit(1604,962,4,8)+lit(1621,970,4,7)+lit(1631,970,4,7));
   fx.push(`<path d="M1562 860Q1567 930 1567 1000" stroke="#ffe7b8" stroke-width="3" fill="none" class="flow"/><path d="M1652 850Q1646 930 1646 1000" stroke="#ffe7b8" stroke-width="3" fill="none" class="flow" style="animation-delay:-.5s"/><path d="M1570 998H1640" stroke="#ffe7b8" stroke-width="2" fill="none" class="flow"/>`);
-  near.push(`<use href="#elf" x="1574" y="977" width="8" height="22"/><use href="#elf" x="1618" y="978" width="8" height="22" class="sway"/>`);
 
   /* ---------- la Moria (dessus et dessous) ---------- */
   near.push(P("M1688 1000L1694 930L1730 902L1752 1000Z"),roundtree(1684,1000,26),roundtree(1756,1000,24));
@@ -102,7 +97,7 @@ export function drawWorld(){
   near.push(P("M1700 1300h200v8h-200z"),P("M1752 1170h30v-12h-30z"),P("M1720 1010h-30v8h30z"));
   fx.push(`<path d="M1755 1010L1744 1160L1792 1160L1772 1010Z" fill="url(#shaft)"/><path d="M1752 1158h30" stroke="#ffe7b8" stroke-width="1.5"/>`);
   fx.push(`<ellipse cx="1945" cy="1362" rx="70" ry="34" fill="url(#fire)" class="pulse"/><circle cx="1912" cy="1204" r="44" fill="url(#fire)" class="pulse" style="animation-duration:1.8s"/>`);
-  near.push(`<path d="M1870 1232Q1935 1218 2000 1232" fill="none" stroke="#140907" stroke-width="5"/><use href="#demon" x="1890" y="1176" width="44" height="54"/><path d="M2000 1232h40v-30h20v168h-60z"/>`);
+  near.push(`<path d="M1870 1232Q1935 1218 2000 1232" fill="none" stroke="#140907" stroke-width="5"/><path d="M2000 1232h40v-30h20v168h-60z"/>`);
   fx.push(`<circle cx="1990" cy="1222" r="2.4" fill="#fff6dc" class="pulse"/>`);
   for(let i=0;i<7;i++){const x=1720+i*40,y=1330+rr(0,30);fx.push(`<path d="M${x} ${y.toFixed(0)}l6-4l5 5l7-3" fill="none" stroke="#eaf4ff" stroke-width="1.6" class="glint" style="animation-delay:${(-i*.6).toFixed(1)}s"/>`)}
 
@@ -113,7 +108,6 @@ export function drawWorld(){
   for(let i=0;i<18;i++){const x=rr(2020,2260),y=rr(720,820);fx.push(`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="3" ry="1.6" fill="#ffd06a" class="leaf" style="--dx:${rr(-30,30).toFixed(0)}px;--dy:${rr(120,240).toFixed(0)}px;animation-delay:${rr(-9,0).toFixed(1)}s"/>`)}
 
   /* ---------- Fangorn et Isengard ---------- */
-  near.push(`<use href="#ent" x="2282" y="926" width="24" height="74" class="walk" style="--d:28px;animation-duration:24s"/><use href="#ent" x="2330" y="936" width="20" height="64" class="walk" style="--d:-22px;animation-duration:20s"/>`);
   near.push(P("M2385 1000Q2385 984 2430 984Q2475 984 2475 1000h-6Q2470 990 2430 990Q2390 990 2391 1000Z"),P("M2421 1000L2423 800L2417 788L2423 786L2426 768L2430 782L2434 768L2437 786L2443 788L2437 800L2439 1000Z"));
   fx.push(`<ellipse cx="2402" cy="996" rx="7" ry="2.4" fill="#ff7a33" class="pulse"/><ellipse cx="2458" cy="996" rx="7" ry="2.4" fill="#ff7a33" class="pulse" style="animation-delay:-1s"/>`+smoke(2402,986,5,"#1d0a08",9,10,7)+smoke(2458,986,5,"#1d0a08",10,-8,7));
 
@@ -121,8 +115,6 @@ export function drawWorld(){
   near.push(P(hills(2480,2800,1000,4,14,6)),P("M2540 1000Q2585 930 2640 1000Z"),P("M2570 958L2572 942L2590 930L2608 942L2610 958Z"),P("M2588 932L2583 920L2590 929ZM2592 932L2597 920L2590 929Z"),P("M2615 942v-26h1.6v26z"));
   let pal="";for(let x=2548;x<2634;x+=5){const y=1000-Math.max(0,62-Math.abs(x-2588)*1.25);pal+=`M${x} ${y.toFixed(0)}l2-7l2 7z`}near.push(P(pal));
   fx.push(`<path d="M2616.6 916l15 4l-15 4z" fill="#140907" class="flag"/>`);
-  let riders="";for(let i=0;i<7;i++)riders+=`<use href="#rider" x="${2480+i*15+(i%2)*6}" y="${976-(i%2)*4}" width="26" height="26" class="gallop" style="animation-delay:${-i*.13}s"/>`;
-  near.push(`<g class="drift" style="--d:250px;animation-duration:18s">${riders}</g>`);
 
   /* ---------- le Gondor ---------- */
   near.push(P("M2780 1000v-6h80v6z"));
@@ -142,9 +134,6 @@ export function drawWorld(){
   fx.push(`<circle cx="3427" cy="816" r="46" fill="url(#fire)" class="pulse"/><ellipse cx="3427" cy="819" rx="14" ry="4.5" fill="#ffb05a"/><path d="M3420 824Q3400 880 3380 952" stroke="#ff7a33" stroke-width="3" fill="none" class="flow"/><path d="M3434 824Q3452 890 3470 962" stroke="#ff7a33" stroke-width="3" fill="none" class="flow" style="animation-delay:-.6s"/>`+smoke(3427,806,7,"#1a0a08",11,34,11));
   near.push(P("M3505 1000L3512 760L3500 740L3518 735L3522 690L3532 700L3536 640L3546 700L3556 690L3560 735L3578 740L3566 760L3574 1000Z"));
   fx.push(`<circle cx="3540" cy="702" r="28" fill="url(#fire)" class="pulse" style="animation-duration:2.2s"/><ellipse cx="3540" cy="702" rx="7" ry="2.6" fill="#ffb05a"/>`);
-  [0,-5,-11].forEach(b=>fx.push(`<g fill="#140907"><use href="#wing" x="-14" y="-7" width="28" height="14"><animateMotion dur="15s" begin="${b}s" repeatCount="indefinite" path="M3450 690a90 30 0 1 0 180 0a90 30 0 1 0 -180 0"/></use></g>`));
-  let orcs="";for(let i=0;i<10;i++)orcs+=`<use href="#orc" x="${3470+i*11}" y="984" width="8" height="16" class="gallop" style="animation-delay:${-i*.1}s;animation-duration:.7s"/>`;
-  near.push(`<g class="drift" style="--d:-150px;animation-duration:22s">${orcs}</g>`);
 
   /* zones cliquables quand on regarde de loin */
   ST.forEach(s=>hits.push(`<rect class="hit" data-st="${s.id}" x="${s.b[0]}" y="${s.b[1]}" width="${s.b[2]-s.b[0]}" height="${s.b[3]-s.b[1]}" fill="transparent"/>`));
