@@ -30,7 +30,7 @@ const vt=`view-transition-name:p-${c.slug}`;
         {c.aka&&<p class="aka">{c.aka}</p>}
         <p class="bio">{c.bio}</p>
         {works.length>0&&<div class="books" aria-label="Apparaît dans">{works.map(k=><a class="book" href={`/personnages/?livre=${k}`}>{WORKS[k]}</a>)}</div>}
-        {places.length>0&&<div class="where"><Fragment set:html={I.pin}/>On le croise à {places.map((pl,k)=><>{k>0&&(k===places.length-1?" et ":", ")}<a class="link" href={`/lieux/${pl.slug}/`}>{pl.n.split(",")[0]}</a></>)}</div>}
+        {places.length>0&&<div class="where"><Fragment set:html={I.pin}/><span>On le croise à {places.map((pl,k)=><>{k>0&&(k===places.length-1?" et ":", ")}<a class="link" href={`/lieux/${pl.slug}/`}>{pl.n.split(",")[0]}</a></>)}</span></div>}
 
         {c.lore.length>0&&<section class="blk lore">
           <h2 class="d4">Son histoire</h2>
